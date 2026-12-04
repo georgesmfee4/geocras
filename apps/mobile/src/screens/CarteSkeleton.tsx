@@ -100,8 +100,8 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
           </View>
 
           <View style={{ flexDirection: 'row', gap: theme.space.md, paddingVertical: theme.space.sm }}>
-            <Skeleton width={250} height={84} style={{ borderRadius: radius.sm }} />
-            <Skeleton width={250} height={84} style={{ borderRadius: radius.sm }} />
+            <Skeleton width={272} height={80} style={{ borderRadius: radius.sm }} />
+            <Skeleton width={272} height={80} style={{ borderRadius: radius.sm }} />
           </View>
         </View>
 

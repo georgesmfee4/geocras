@@ -57,10 +57,12 @@ const SCRIM_HEIGHT = 190;
  */
 const SHEET_HEIGHT_ESTIMATE = 268;
 
-const CARD_WIDTH = 250;
+const CARD_WIDTH = 272;
 const CARD_GAP = 12;
-/** Carte de lieu : vignette de 60 + rembourrage de 12 en haut et en bas. */
-const CARD_HEIGHT = 84;
+/** Carte de lieu : vignette de 56 + rembourrage de 12 en haut et en bas. */
+const CARD_HEIGHT = 80;
+/** Hauteur de la bulle posée au-dessus de l'écusson sélectionné. */
+const CALLOUT_ALLOWANCE = 40;
 /** Rangée du carrousel : la carte plus la marge qui laisse passer son ombre. */
 const CARD_ROW_HEIGHT = CARD_HEIGHT + 16;
 
@@ -396,7 +398,9 @@ export default function CarteScreen() {
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <MapCanvas
         ref={mapRef}
-        paddingTop={chromeHeight}
+        // La bulle du garage sélectionné monte au-dessus de son écusson : on
+        // réserve sa hauteur pour qu'elle ne passe pas sous la recherche.
+        paddingTop={chromeHeight + CALLOUT_ALLOWANCE}
         paddingBottom={sheetHeight}
         onPress={() => setSelectedId(null)}
         onUserGesture={releaseFollow}

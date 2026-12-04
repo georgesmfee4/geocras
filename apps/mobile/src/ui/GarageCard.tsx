@@ -70,7 +70,7 @@ export function GarageCard({ garage, onPress, width = 250, selected = false }: G
         <GarageThumb
           uri={garage.photos[0]}
           name={garage.name}
-          size={60}
+          size={56}
           style={{ borderRadius: theme.radius.md }}
         />
 

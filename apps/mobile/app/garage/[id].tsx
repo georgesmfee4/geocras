@@ -181,7 +181,14 @@ export default function GarageDetailScreen() {
           onPress={() => router.back()}
           accessibilityRole="button"
           hitSlop={10}
-          style={{ alignSelf: 'center', padding: theme.space.lg }}
+          // Au-dessus de la barre de navigation Android, jamais dessous.
+          style={{
+            alignSelf: 'center',
+            paddingHorizontal: theme.space.lg,
+            paddingTop: theme.space.lg,
+            paddingBottom: theme.space.lg + insets.bottom,
+            minHeight: MIN_TOUCH_TARGET,
+          }}
         >
           <Text variant="label" tone="primary">
             {t('sos.back')}
@@ -312,8 +319,18 @@ export default function GarageDetailScreen() {
       </ScrollView>
 
       {/*
-        Retour posé sur la photo : voile encre translucide, jamais un rond blanc
-        — sur une photo d'atelier claire, un bouton blanc disparaît.
+        Bande opaque sous la barre d'état : sans elle, le contenu qui défile
+        passe sous l'heure et la batterie et les deux se mélangent.
+      */}
+      <View
+        pointerEvents="none"
+        style={[styles.backLayer, { height: insets.top, backgroundColor: theme.colors.overlay }]}
+      />
+
+      {/*
+        Retour flottant : rond de surface surélevé, le contrôle flottant des
+        références carte. L'ombre le détache aussi bien d'une photo claire que
+        du texte qui défile dessous.
       */}
       <SafeAreaView edges={['top']} style={styles.backLayer} pointerEvents="box-none">
         <Pressable
@@ -328,12 +345,14 @@ export default function GarageDetailScreen() {
             height: MIN_TOUCH_TARGET,
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: theme.colors.overlay,
+            backgroundColor: theme.colors.surface,
             borderRadius: theme.radius.pill,
+            shadowColor: theme.colors.shadow,
+            ...theme.elevation.e2,
             opacity: pressed ? 0.8 : 1,
           })}
         >
-          <ChevronLeftIcon color={theme.colors.onPrimary} />
+          <ChevronLeftIcon color={theme.colors.ink} />
         </Pressable>
       </SafeAreaView>
 

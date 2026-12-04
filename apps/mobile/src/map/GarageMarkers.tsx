@@ -107,18 +107,20 @@ export function GarageMarkers({ garages, onSelect, selectedId = null }: GarageMa
                 <View
                   style={{
                     backgroundColor: theme.colors.ink,
+                    borderRadius: theme.radius.pill,
                     paddingHorizontal: theme.space.md,
-                    paddingVertical: theme.space.sm,
+                    paddingVertical: theme.space.xs + 2,
                     marginBottom: theme.space.sm,
+                    maxWidth: 220,
                     flexDirection: 'row',
                     alignItems: 'center',
                     gap: theme.space.sm,
                   }}
                 >
-                  <Text variant="h3" tone="onInk" numberOfLines={1}>
+                  <Text variant="labelSm" tone="onInk" numberOfLines={1} style={{ flexShrink: 1 }}>
                     {garage.name}
                   </Text>
-                  <Text variant="dataSm" tone="primary">
+                  <Text variant="dataSm" tone="onInk" style={{ opacity: 0.75 }}>
                     {formatDistance(garage.distanceM)}
                   </Text>
                 </View>
