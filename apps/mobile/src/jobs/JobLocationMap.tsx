@@ -121,7 +121,7 @@ export function JobLocationMap({ origin, precise }: JobLocationMapProps) {
           }}
         >
           <ShieldLockIcon color={theme.colors.muted} size={15} />
-          <Text variant="txt" tone="muted" style={{ flex: 1 }}>
+          <Text variant="body" tone="muted" style={{ flex: 1 }}>
             {t('jobs.areaOnly')}
           </Text>
         </View>

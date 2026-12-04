@@ -88,7 +88,7 @@ function StatCell({
 
   return (
     <View style={{ flex: 1, paddingVertical: theme.space.md, alignItems: 'center', gap: 2 }}>
-      <Text variant="num" tone={valueTone} numberOfLines={1}>
+      <Text variant="data" tone={valueTone} numberOfLines={1}>
         {value}
       </Text>
       <Text variant="caption" tone={labelTone} numberOfLines={1}>
@@ -151,7 +151,7 @@ export function OpeningHoursTable({ hours }: { hours: OpeningHours | null }) {
                 {range}
               </Text>
             ) : (
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {t('garage.closed')}
               </Text>
             )}

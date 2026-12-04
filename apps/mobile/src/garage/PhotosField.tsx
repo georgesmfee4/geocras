@@ -195,11 +195,11 @@ export function PhotosField({
       </View>
 
       {failed ? (
-        <Text variant="txt" tone="warning">
+        <Text variant="body" tone="warning">
           {t('account.photoFailed')}
         </Text>
       ) : (
-        <Text variant="txt" tone="muted">
+        <Text variant="body" tone="muted">
           {t('becomeGarage.photosHint')}
         </Text>
       )}

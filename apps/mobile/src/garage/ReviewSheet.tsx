@@ -169,11 +169,11 @@ function SheetBody({
       >
         <View style={{ gap: theme.space.md }}>
           <SectionLabel>{t('review.label')}</SectionLabel>
-          <Text variant="h1b">{t('review.title')}</Text>
-          <Text variant="h2b" tone="secondary" numberOfLines={2}>
+          <Text variant="h1">{t('review.title')}</Text>
+          <Text variant="h3" tone="secondary" numberOfLines={2}>
             {garageName}
           </Text>
-          <Text variant="txt" tone="muted">
+          <Text variant="body" tone="muted">
             {t('review.lead')}
           </Text>
         </View>
@@ -217,7 +217,7 @@ function SheetBody({
           {/* Hauteur réservée : sans elle, la première étoile touchée pousse
               tout le formulaire vers le bas d'une ligne. */}
           <View style={{ minHeight: 21, justifyContent: 'center' }}>
-            <Text variant={rating > 0 ? 'bodyStrong' : 'small'} tone={rating > 0 ? 'ink' : 'muted'}>
+            <Text variant={rating > 0 ? 'bodyStrong' : 'bodySm'} tone={rating > 0 ? 'ink' : 'muted'}>
               {rating > 0
                 ? t(RATING_LABELS[rating] as TranslationKey)
                 : t('review.ratingRequired')}
@@ -235,7 +235,7 @@ function SheetBody({
             {/* Le compteur décompte ce qui **reste**, pas ce qui est écrit :
                 c'est la seule des deux valeurs sur laquelle on décide de
                 couper une phrase. */}
-            <Text variant="numSm" tone={tight ? 'primary' : 'muted'}>
+            <Text variant="dataSm" tone={tight ? 'primary' : 'muted'}>
               {remaining}
             </Text>
           </View>
@@ -282,7 +282,7 @@ function SheetBody({
       >
         {error ? (
           <View style={{ backgroundColor: theme.colors.primary, padding: theme.space.md }}>
-            <Text variant="txt" tone="inverse">
+            <Text variant="body" tone="onPrimary">
               {error}
             </Text>
           </View>

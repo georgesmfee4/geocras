@@ -22,7 +22,7 @@ import { GarageMarkers } from '../../../src/map/GarageMarkers';
 import { MapCanvas, type MapCanvasRef } from '../../../src/map/MapCanvas';
 import { UserPuck } from '../../../src/map/UserPuck';
 import { useTheme } from '../../../src/theme/ThemeProvider';
-import { radius, chromeShadow, mapControlSize, MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
+import { chromeShadow, mapControlSize, MIN_TOUCH_TARGET, radius, space } from '../../../src/theme/tokens';
 import { CarteSkeleton } from '../../../src/screens/CarteSkeleton';
 import { EmptyRadius } from '../../../src/ui/EmptyRadius';
 import { ActiveRequestSearch } from '../../../src/sos/ActiveRequestSearch';
@@ -59,6 +59,10 @@ const SHEET_HEIGHT_ESTIMATE = 268;
 
 const CARD_WIDTH = 250;
 const CARD_GAP = 12;
+/** Carte de lieu : vignette de 60 + rembourrage de 12 en haut et en bas. */
+const CARD_HEIGHT = 84;
+/** Rangée du carrousel : la carte plus la marge qui laisse passer son ombre. */
+const CARD_ROW_HEIGHT = CARD_HEIGHT + 16;
 
 /**
  * Distance au-delà de laquelle on ne cadre plus l'utilisateur avec le garage
@@ -448,11 +452,11 @@ export default function CarteScreen() {
                 gap: theme.space.sm,
               }}
             >
-              <Text variant="lblb" style={{ color: theme.colors.ink }}>
+              <Text variant="overline" style={{ color: theme.colors.ink }}>
                 Position simulée
               </Text>
               {origin ? (
-                <Text variant="numSm" style={{ color: theme.colors.ink }}>
+                <Text variant="dataSm" style={{ color: theme.colors.ink }}>
                   {origin.lat.toFixed(4)} · {origin.lng.toFixed(4)}
                 </Text>
               ) : null}
@@ -472,17 +476,17 @@ export default function CarteScreen() {
             style={{
               height: 48,
               backgroundColor: theme.colors.surface,
-              // 2 px : le rayon que la charte réserve aux champs de saisie.
-              // La barre était à angle vif, ce qui la faisait lire comme une
-              // dalle posée plutôt que comme un champ.
-              borderRadius: theme.radius.field,
+              // Pilule : la barre de recherche des références carte. Elle se
+              // lit tout de suite comme un champ flottant, distinct des
+              // cartes de contenu à angle presque vif.
+              borderRadius: theme.radius.pill,
               flexDirection: 'row',
               alignItems: 'center',
-              paddingLeft: theme.space.md,
-              paddingRight: theme.space.sm,
+              paddingLeft: theme.space.lg,
+              paddingRight: theme.space.xs,
               gap: theme.space.md,
               shadowColor: theme.colors.shadow,
-              ...chromeShadow,
+              ...theme.elevation.e2,
             }}
           >
             {/* Encre secondaire et non « discret » : à `#A39D91` sur blanc, la
@@ -494,7 +498,7 @@ export default function CarteScreen() {
               value={query}
               onChangeText={setQuery}
               placeholder={t('map.searchPlaceholder')}
-              placeholderTextColor={theme.colors.muted}
+              placeholderTextColor={theme.colors.inkSecondary}
               returnKeyType="search"
               autoCorrect={false}
               accessibilityLabel={t('map.searchPlaceholder')}
@@ -517,7 +521,7 @@ export default function CarteScreen() {
               <Pressable
                 onPress={() => setQuery('')}
                 accessibilityRole="button"
-                accessibilityLabel={t('common.close')}
+                accessibilityLabel={t('common.clear')}
                 hitSlop={10}
                 style={{ paddingHorizontal: theme.space.xs }}
               >
@@ -563,7 +567,7 @@ export default function CarteScreen() {
                 hitSlop={8}
                 style={styles.centered36}
               >
-                <AccountGearIcon color={theme.colors.primary} size={20} />
+                <AccountGearIcon color={theme.colors.primaryText} size={20} />
               </Pressable>
             </ChamferView>
           </View>
@@ -687,11 +691,20 @@ export default function CarteScreen() {
             backgroundColor: theme.colors.background,
             borderTopLeftRadius: theme.radius.sheet,
             borderTopRightRadius: theme.radius.sheet,
+            shadowColor: theme.colors.shadow,
+            ...theme.elevation.e4,
           },
         ]}
       >
         <View style={{ alignItems: 'center', paddingVertical: theme.space.md }}>
-          <View style={{ width: 34, height: 3, backgroundColor: theme.colors.rule }} />
+          <View
+            style={{
+              width: 36,
+              height: 4,
+              borderRadius: theme.radius.pill,
+              backgroundColor: theme.colors.fieldBorder,
+            }}
+          />
         </View>
 
         <View style={{ paddingHorizontal: theme.space.lg, gap: theme.space.lg }}>
@@ -703,7 +716,7 @@ export default function CarteScreen() {
             onRetry={retry}
           />
 
-          <View style={{ height: 78, justifyContent: 'center' }}>
+          <View style={{ height: CARD_ROW_HEIGHT, justifyContent: 'center' }}>
             {loadingCards ? (
               <ScrollView
                 horizontal
@@ -712,7 +725,12 @@ export default function CarteScreen() {
                 contentContainerStyle={{ gap: CARD_GAP }}
               >
                 {[0, 1, 2].map((index) => (
-                  <Skeleton key={index} width={CARD_WIDTH} height={78} />
+                  <Skeleton
+                    key={index}
+                    width={CARD_WIDTH}
+                    height={CARD_HEIGHT}
+                    style={{ borderRadius: theme.radius.sm }}
+                  />
                 ))}
               </ScrollView>
             ) : mapped.length > 0 ? (
@@ -725,7 +743,13 @@ export default function CarteScreen() {
                 // coupée en deux au repos donne l'impression d'un rendu raté.
                 snapToInterval={CARD_WIDTH + CARD_GAP}
                 decelerationRate="fast"
-                contentContainerStyle={{ gap: CARD_GAP, paddingRight: theme.space.lg }}
+                // Rembourrage vertical : l'ombre e3 des cartes déborde de leur
+                // boîte, le défilement la rognerait sans lui.
+                contentContainerStyle={{
+                  gap: CARD_GAP,
+                  paddingRight: theme.space.lg,
+                  paddingVertical: theme.space.sm,
+                }}
               >
                 {mapped.map((garage) => (
                   <GarageCard
@@ -742,7 +766,7 @@ export default function CarteScreen() {
               // plutôt que de le dire en petit texte gris.
               <EmptyRadius radiusKm={nearby.data?.meta.radiusKm ?? searchRadiusKm} />
             ) : (
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {emptyMessage}
               </Text>
             )}
@@ -821,11 +845,11 @@ function ContextLine({
         <View
           style={{ width: 8, height: 8, borderRadius: radius.pill, backgroundColor: theme.colors.primary }}
         />
-        <Text variant="txt" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
+        <Text variant="body" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
           {errorLabel ?? t('map.loadFailed')}
         </Text>
         <Pressable onPress={onRetry} accessibilityRole="button" hitSlop={8}>
-          <Text variant="btn" tone="primary">
+          <Text variant="label" tone="primary">
             {t('common.retry')}
           </Text>
         </Pressable>
@@ -838,7 +862,7 @@ function ContextLine({
       {/* La pastille passe au rouge pendant un rechargement : elle signale une
           donnée vivante, sa couleur dit si elle est à jour. */}
       <BlinkingDot color={loading ? theme.colors.primary : theme.colors.success} />
-      <Text variant="txt" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
+      <Text variant="body" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
         {!hasOrigin ? (
           // Sans position, il n'y a pas de « autour de vous » : annoncer
           // « 0 garages » attribuerait au parc de garages ce qui relève du GPS.
@@ -911,6 +935,7 @@ function PositionRow({
           width: 40,
           height: 40,
           backgroundColor: `${theme.colors.userPosition}26`,
+          borderRadius: theme.radius.pill,
           alignItems: 'center',
           justifyContent: 'center',
         }}
@@ -927,7 +952,7 @@ function PositionRow({
       </View>
 
       <View style={{ flex: 1 }}>
-        <Text variant="lblb" style={{ color: theme.colors.sectionLabel }}>
+        <Text variant="overline" style={{ color: theme.colors.sectionLabel }}>
           {t('map.exactPosition')}
         </Text>
 
@@ -966,19 +991,20 @@ function PositionRow({
             alignItems: 'center',
             gap: theme.space.xs,
             backgroundColor: `${theme.colors.success}1A`,
+            borderRadius: theme.radius.pill,
             paddingHorizontal: theme.space.md,
             paddingVertical: theme.space.sm,
           }}
         >
           <BlinkingDot size={6} />
           {/* Précision réelle du GPS, jamais une valeur décorative. */}
-          <Text variant="numSm" tone="success">
+          <Text variant="dataSm" tone="success">
             ±{accuracyM === null ? '—' : Math.round(accuracyM)}m
           </Text>
         </View>
       ) : blocked ? (
         <Pressable onPress={onRetry} accessibilityRole="button" hitSlop={8}>
-          <Text variant="btn" tone="primary">
+          <Text variant="label" tone="primary">
             {t('location.retry')}
           </Text>
         </Pressable>
@@ -995,7 +1021,7 @@ const styles = StyleSheet.create({
   scrim: { position: 'absolute', top: 0, left: 0, right: 0 },
   chrome: { position: 'absolute', top: 0, left: 0, right: 0 },
   centered36: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  sideControls: { position: 'absolute', right: 16, gap: 12 },
+  sideControls: { position: 'absolute', right: space.lg, gap: space.md },
   sideButton: {
     width: mapControlSize,
     height: mapControlSize,
@@ -1003,7 +1029,8 @@ const styles = StyleSheet.create({
     minHeight: MIN_TOUCH_TARGET,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.xs,
+    // Ronds, comme tous les contrôles flottants des références carte.
+    borderRadius: radius.pill,
     // Même couche que la recherche et les filtres : tout ce qui flotte sur la
     // carte porte la même ombre, sinon la hiérarchie se lit de travers.
     ...chromeShadow,

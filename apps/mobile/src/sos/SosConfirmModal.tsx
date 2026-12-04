@@ -214,14 +214,14 @@ function ConfirmSheet({
                 justifyContent: 'center',
               }}
             >
-              <Text variant="rank" tone="inverse">
+              <Text variant="rank" tone="onInk">
                 {garage.rank}
               </Text>
             </ChamferView>
           </View>
 
           <View style={{ flex: 1, gap: 4 }}>
-            <Text variant="h2b" numberOfLines={1}>
+            <Text variant="h3" numberOfLines={1}>
               {garage.name}
             </Text>
             <Text variant="mono" tone="secondary" numberOfLines={1}>
@@ -241,8 +241,8 @@ function ConfirmSheet({
               }}
             >
               {/* Bebas ne contient pas ✓ : icône vectorielle plutôt que tofu. */}
-              <CheckIcon color={theme.colors.surface} size={11} />
-              <Text variant="lblb" tone="inverse">
+              <CheckIcon color={theme.colors.onPrimary} size={11} />
+              <Text variant="overline" tone="onPrimary">
                 {t('garage.certified')}
               </Text>
             </View>
@@ -252,12 +252,12 @@ function ConfirmSheet({
         <View style={{ gap: theme.space.md }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
             <ShieldLockIcon color={theme.colors.ink} size={18} />
-            <Text variant="heading" style={{ flex: 1 }}>
+            <Text variant="h3" style={{ flex: 1 }}>
               {t('confirm.privacy')}
             </Text>
           </View>
 
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {t('confirm.privacyLead')}
           </Text>
 
@@ -289,7 +289,7 @@ function ConfirmSheet({
           </View>
 
           {problemLabel ? (
-            <Text variant="txt" tone="muted" numberOfLines={1}>
+            <Text variant="body" tone="muted" numberOfLines={1}>
               {t('results.forProblem')} {problemLabel}
             </Text>
           ) : null}
@@ -312,10 +312,10 @@ function ConfirmSheet({
           >
             <AlertIcon color={theme.colors.primary} size={18} />
             <View style={{ flex: 1, gap: 4 }}>
-              <Text variant="h2b" tone="primary">
+              <Text variant="h3" tone="primary">
                 {t('confirm.irreversible')}
               </Text>
-              <Text variant="txt" tone="secondary">
+              <Text variant="body" tone="secondary">
                 {t('confirm.irreversibleLead')}
               </Text>
             </View>
@@ -338,7 +338,7 @@ function ConfirmSheet({
             envoi refusé qu'on ne voit pas se termine en second appui. */}
         {error ? (
           <View style={{ backgroundColor: theme.colors.primary, padding: theme.space.md }}>
-            <Text variant="txt" tone="inverse">
+            <Text variant="body" tone="onPrimary">
               {error}
             </Text>
           </View>
@@ -392,7 +392,7 @@ function VisibilityCell({
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
         {icon}
         <Text
-          variant="lblb"
+          variant="overline"
           numberOfLines={1}
           style={{ color: theme.colors.sectionLabel, flexShrink: 1 }}
         >

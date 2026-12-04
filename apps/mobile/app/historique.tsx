@@ -189,7 +189,7 @@ export default function HistoriqueScreen() {
         title={t('history.title')}
         action={
           total > 0 ? (
-            <Text variant="numSm" tone="muted">
+            <Text variant="dataSm" tone="muted">
               {total} {t(plural(total) === 'one' ? 'history.requestsOne' : 'history.requestsMany')}
             </Text>
           ) : null
@@ -328,19 +328,19 @@ function OngoingCard({ request, onPress }: { request: HistoryRequest; onPress: (
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
           <BlinkingDot size={8} color={statusColor(request.status, theme.colors)} />
-          <Text variant="h2b" style={{ flex: 1 }} numberOfLines={1}>
+          <Text variant="h3" style={{ flex: 1 }} numberOfLines={1}>
             {REQUEST_STATUS_LABELS[request.status][locale]}
           </Text>
           {/* Ancienneté en mono : c'est une mesure, et elle se lit d'un coup. */}
-          <Text variant="numSm" tone="muted">
+          <Text variant="dataSm" tone="muted">
             {formatAge(request.createdAt)}
           </Text>
         </View>
 
         <View style={{ gap: 2 }}>
-          <Text variant="txt">{PROBLEM_LABELS[request.problemType][locale]}</Text>
+          <Text variant="body">{PROBLEM_LABELS[request.problemType][locale]}</Text>
           {request.garageName ? (
-            <Text variant="txt" tone="secondary" numberOfLines={1}>
+            <Text variant="body" tone="secondary" numberOfLines={1}>
               {request.garageName}
             </Text>
           ) : null}
@@ -364,7 +364,7 @@ function OngoingCard({ request, onPress }: { request: HistoryRequest; onPress: (
               paddingRight: theme.space.xxl,
             }}
           >
-            <Text variant="btn" tone="inverse">
+            <Text variant="label" tone="onPrimary">
               {t('history.resume')}
             </Text>
             <ChevronRightSmallIcon color={theme.colors.onPrimary} size={16} />
@@ -417,11 +417,11 @@ function EmptyHistory({
       */}
       <View style={{ width: 1, height: 46, backgroundColor: theme.colors.rule }} />
 
-      <Text variant="h1b" style={{ textAlign: 'center' }}>
+      <Text variant="h1" style={{ textAlign: 'center' }}>
         {t('history.emptyTitle')}
       </Text>
 
-      <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+      <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
         {!signedIn
           ? t('drawer.guestLead')
           : asGarage

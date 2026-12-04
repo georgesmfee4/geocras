@@ -90,7 +90,8 @@ const lightColors = {
   userPositionDeep: '#8A5E00',
   /** Libellé des intitulés de section — ni encre, ni discret. */
   sectionLabel: '#8A8578',
-  tabInactive: '#B5AFA3',
+  /** Onglet inactif : 3,98:1, l'ancien `#B5AFA3` tombait sous 2:1. */
+  tabInactive: '#857F73',
   /** Voile du haut de carte, pour que la recherche reste lisible. */
   scrim: 'rgba(246, 244, 239, 0.92)',
   /**
@@ -230,7 +231,7 @@ const darkColors: Colors = {
   // disparaîtrait. On éclaircit au lieu d'assombrir.
   userPositionDeep: '#FFCB4D',
   sectionLabel: '#8A8578',
-  tabInactive: '#565149',
+  tabInactive: '#8C867A',
   scrim: 'rgba(18, 17, 16, 0.92)',
   // Plus dense qu’en clair : sur un fond déjà sombre, un voile à 55 % ne
   // détache plus la feuille de ce qui reste derrière.

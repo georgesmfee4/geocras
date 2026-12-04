@@ -201,7 +201,7 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
       // Numéro en mono : c'est ce qu'on lit à voix haute pour le composer
       // depuis un autre téléphone quand la batterie lâche.
       trailing={
-        <Text variant="numSm" tone="muted">
+        <Text variant="dataSm" tone="muted">
           {env.supportPhone}
         </Text>
       }
@@ -238,7 +238,7 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
         <View style={{ width: MIN_TOUCH_TARGET }} />
 
         <Text
-          variant="numSm"
+          variant="dataSm"
           tone="secondary"
           numberOfLines={1}
           style={{ flex: 1, textAlign: 'center' }}
@@ -290,7 +290,7 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
             }}
           >
             {initials ? (
-              <Text variant="h1b" tone="inverse">
+              <Text variant="h1" tone="onPrimary">
                 {initials}
               </Text>
             ) : (
@@ -306,18 +306,6 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
           */}
           {status === 'loading' ? null : signedIn ? (
             <>
-              {/*
-                Plex Sans et non Bebas, contrairement à tous les autres titres
-                du produit — c'est la règle de la famille, pas une exception :
-                **si c'est une phrase, ce n'est pas Bebas.** « Bonjour Jean ! »
-                en est une, et Bebas n'a pas de bas-de-casse : elle la
-                rendrait « BONJOUR JEAN ! », c'est-à-dire criée, avec un prénom
-                qui perd sa majuscule initiale au passage — un nom propre écrit
-                tout en capitales n'est plus un nom propre.
-
-                « Mode invité » juste en dessous reste en Bebas : c'est une
-                étiquette d'état, pas une adresse à quelqu'un.
-              */}
               <Text variant="h1">
                 {firstName ? `${t('drawer.hello')} ${firstName} !` : t('drawer.account')}
               </Text>
@@ -333,14 +321,14 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
             </>
           ) : (
             <>
-              <Text variant="h1b">{t('drawer.guest')}</Text>
+              <Text variant="h1">{t('drawer.guest')}</Text>
 
               {/*
                 Dire ce que l'invité n'a pas, et non seulement qu'il est
                 invité : la phrase justifie le bouton juste en dessous. Sans
                 elle, « Se connecter » est une porte sans panneau.
               */}
-              <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+              <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
                 {t('drawer.guestLead')}
               </Text>
 
@@ -393,18 +381,19 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
                   paddingRight: theme.space.xxl,
                 }}
               >
-                <DrivingTabIcon color={theme.colors.onPrimary} size={22} />
-                <Text variant="btn" tone="inverse" style={{ flex: 1 }}>
+                <DrivingTabIcon color={theme.colors.background} size={22} />
+                <Text variant="label" tone="onInk" style={{ flex: 1 }}>
                   {t('drawer.startDriving')}
                 </Text>
                 <View
                   style={{
-                    backgroundColor: theme.colors.warning,
+                    backgroundColor: theme.colors.highlight,
+                    borderRadius: theme.radius.xs,
                     paddingHorizontal: theme.space.sm,
                     paddingVertical: 3,
                   }}
                 >
-                  <Text variant="lblb" style={{ color: theme.colors.ink }}>
+                  <Text variant="overline" style={{ color: theme.colors.onHighlight }}>
                     {t('drawer.beta')}
                   </Text>
                 </View>
@@ -420,7 +409,7 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
                 // n'affiche rien plutôt qu'un zéro qui serait faux.
                 trailing={
                   history.data ? (
-                    <Text variant="numSm" tone="muted">
+                    <Text variant="dataSm" tone="muted">
                       {history.data.total}
                     </Text>
                   ) : null
@@ -434,7 +423,7 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
                 hint={t('drawer.loyaltyHint')}
                 trailing={
                   loyalty.data ? (
-                    <Text variant="numSm" tone="primary">
+                    <Text variant="dataSm" tone="primary">
                       {formatNumber(loyalty.data.balance, 0)} pts
                     </Text>
                   ) : null

@@ -293,7 +293,7 @@ export default function JobRouteScreen() {
           {jobs.isLoading ? (
             <ActivityIndicator color={theme.colors.primary} />
           ) : (
-            <Text variant="txt" tone="secondary">
+            <Text variant="body" tone="secondary">
               {t('jobs.gone')}
             </Text>
           )}
@@ -387,10 +387,10 @@ export default function JobRouteScreen() {
               paddingVertical: theme.space.sm,
             }}
           >
-            <Text variant="h2b" numberOfLines={1}>
+            <Text variant="h3" numberOfLines={1}>
               {job.client.fullName}
             </Text>
-            <Text variant="txt" tone="secondary" numberOfLines={1}>
+            <Text variant="body" tone="secondary" numberOfLines={1}>
               {PROBLEM_LABELS[job.problemType][locale]}
             </Text>
           </View>
@@ -443,7 +443,7 @@ export default function JobRouteScreen() {
       >
         <View
           style={{
-            backgroundColor: theme.colors.ink,
+            backgroundColor: theme.colors.hero,
             paddingHorizontal: theme.space.lg,
             paddingTop: theme.space.lg,
             paddingBottom: theme.space.lg,
@@ -452,7 +452,7 @@ export default function JobRouteScreen() {
         >
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: theme.space.lg }}>
             <View style={{ gap: 2 }}>
-              <Text variant="lblb" style={{ color: theme.colors.onHeroTertiary }}>
+              <Text variant="overline" style={{ color: theme.colors.onHeroTertiary }}>
                 {t('jobs.timeToArrive')}
               </Text>
               {/*
@@ -460,7 +460,7 @@ export default function JobRouteScreen() {
                 c'est celui que le garagiste lit en conduisant, et celui qu'il
                 annonce au téléphone.
               */}
-              <Text variant="dataHero" style={{ color: theme.colors.surface }}>
+              <Text variant="dataHero" style={{ color: theme.colors.onHero }}>
                 {leg ? formatRouteDuration(leg.durationS, locale) : '—'}
               </Text>
             </View>
@@ -488,20 +488,20 @@ export default function JobRouteScreen() {
           {leg && !leg.precise ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
               <AlertIcon color={theme.colors.highlight} size={14} />
-              <Text variant="txt" style={{ color: theme.colors.highlight, flex: 1 }}>
+              <Text variant="body" style={{ color: theme.colors.highlight, flex: 1 }}>
                 {t('jobs.roughEstimate')}
               </Text>
             </View>
           ) : null}
 
           {!origin ? (
-            <Text variant="txt" style={{ color: theme.colors.onHeroSecondary }}>
+            <Text variant="body" style={{ color: theme.colors.onHeroSecondary }}>
               {t('jobs.waitingGps')}
             </Text>
           ) : null}
 
           {error ? (
-            <Text variant="txt" style={{ color: theme.colors.primary }}>
+            <Text variant="body" style={{ color: theme.colors.primary }}>
               {error}
             </Text>
           ) : null}
@@ -576,10 +576,10 @@ function Metric({ label, value }: { label: string; value: string }) {
 
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-      <Text variant="lblb" style={{ color: theme.colors.onHeroTertiary, width: 74 }}>
+      <Text variant="overline" style={{ color: theme.colors.onHeroTertiary, width: 74 }}>
         {label}
       </Text>
-      <Text variant="num" style={{ color: theme.colors.surface }}>
+      <Text variant="data" style={{ color: theme.colors.onHero }}>
         {value}
       </Text>
     </View>

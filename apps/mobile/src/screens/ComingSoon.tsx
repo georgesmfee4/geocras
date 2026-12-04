@@ -52,7 +52,7 @@ export function ComingSoon({
         }}
         showsVerticalScrollIndicator={false}
       >
-        <Text variant="txt" tone="secondary">
+        <Text variant="body" tone="secondary">
           {lead}
         </Text>
 
@@ -65,11 +65,11 @@ export function ComingSoon({
           style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
         >
           <View style={{ gap: 2 }}>
-            <Text variant="btn" tone="primary">
+            <Text variant="label" tone="primary">
               {t('common.callSupport')}
             </Text>
             {/* Le numéro en mono : c'est ce qu'on lit à voix haute pour le composer. */}
-            <Text variant="numSm" tone="muted">
+            <Text variant="dataSm" tone="muted">
               {env.supportPhone}
             </Text>
           </View>

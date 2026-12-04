@@ -141,7 +141,7 @@ export function ProximitySheet({
           <View style={{ flex: 1 }} />
 
           {otherName ? (
-            <Text variant="txt" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
+            <Text variant="body" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
               {otherName}
             </Text>
           ) : null}
@@ -152,12 +152,12 @@ export function ProximitySheet({
             elle qui rend la question crédible : un chiffre qui descend dit
             qu'on cherche au bon endroit.
           */}
-          {distanceM !== null ? <Text variant="num">{formatDistance(distanceM)}</Text> : null}
+          {distanceM !== null ? <Text variant="data">{formatDistance(distanceM)}</Text> : null}
         </View>
 
         <View style={{ gap: theme.space.xs }}>
-          <Text variant="h1b">{question}</Text>
-          <Text variant="txt" tone="secondary">
+          <Text variant="h1">{question}</Text>
+          <Text variant="body" tone="secondary">
             {lead}
           </Text>
         </View>
@@ -213,7 +213,7 @@ export function ProximitySheet({
             opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Text variant="btnSm" tone="secondary">
+          <Text variant="labelSm" tone="secondary">
             {t('proximity.dismiss')}
           </Text>
         </Pressable>

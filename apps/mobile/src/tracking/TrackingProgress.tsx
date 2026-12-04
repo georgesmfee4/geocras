@@ -62,7 +62,7 @@ export function TrackingProgress({ status, clientArrived }: TrackingProgressProp
                   borderColor: theme.colors.onHeroTrack,
                 }}
               >
-                {done ? <CheckIcon color={theme.colors.surface} size={10} /> : null}
+                {done ? <CheckIcon color={theme.colors.onPrimary} size={10} /> : null}
               </View>
 
               {/* Pas de rail après le dernier jalon : un trait qui pend au bord
@@ -80,10 +80,10 @@ export function TrackingProgress({ status, clientArrived }: TrackingProgressProp
             </View>
 
             <Text
-              variant="lblb"
+              variant="overline"
               numberOfLines={2}
               style={{
-                color: active ? theme.colors.surface : theme.colors.onHeroTertiary,
+                color: active ? theme.colors.onHero : theme.colors.onHeroTertiary,
                 paddingRight: theme.space.sm,
               }}
             >

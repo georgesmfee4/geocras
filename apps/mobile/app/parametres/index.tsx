@@ -221,7 +221,7 @@ export default function ParametresScreen() {
               label={t('settings.support')}
               // Un numéro se relit chiffre par chiffre : donnée mesurée, donc mono.
               value={
-                <Text variant="numSm" tone="muted">
+                <Text variant="dataSm" tone="muted">
                   {env.supportPhone}
                 </Text>
               }
@@ -245,7 +245,7 @@ export default function ParametresScreen() {
           capitales, l'écart tient au seul espacement.
         */}
         <Text
-          variant="numSm"
+          variant="dataSm"
           tone="muted"
           style={{ textAlign: 'center', paddingTop: theme.space.lg }}
         >

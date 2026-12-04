@@ -67,10 +67,10 @@ export function SavedVehiclePicker({
               <Icon color={active ? theme.colors.surface : theme.colors.inkSecondary} size={22} />
             }
           >
-            <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+            <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
               {title}
             </Text>
-            <Text variant="numSm" tone="muted" numberOfLines={1}>
+            <Text variant="dataSm" tone="muted" numberOfLines={1}>
               {VEHICLE_LABELS[vehicle.type][locale]}
               {vehicle.year ? ` · ${vehicle.year}` : ''}
               {vehicle.isDefault ? ` · ${t('settings.vehicleDefault')}` : ''}
@@ -95,10 +95,10 @@ export function SavedVehiclePicker({
           />
         }
       >
-        <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+        <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
           {t('sos.otherVehicle')}
         </Text>
-        <Text variant="txt" tone="muted" numberOfLines={1}>
+        <Text variant="body" tone="muted" numberOfLines={1}>
           {t('sos.otherVehicleHint')}
         </Text>
       </Row>
@@ -173,7 +173,7 @@ function Row({
           borderColor: theme.colors.rule,
         }}
       >
-        {active ? <CheckIcon color={theme.colors.surface} size={13} /> : null}
+        {active ? <CheckIcon color={theme.colors.onPrimary} size={13} /> : null}
       </View>
     </Pressable>
   );

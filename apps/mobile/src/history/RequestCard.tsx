@@ -183,7 +183,7 @@ export function RequestCard({
         })}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-          <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail" style={{ flex: 1 }}>
+          <Text variant="h3" numberOfLines={1} ellipsizeMode="tail" style={{ flex: 1 }}>
             {PROBLEM_LABELS[request.problemType][locale]}
           </Text>
 
@@ -202,7 +202,7 @@ export function RequestCard({
         */}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
           <Text
-            variant="txt"
+            variant="body"
             tone={counterpart ? 'secondary' : 'muted'}
             numberOfLines={1}
             style={{ flexShrink: 1 }}
@@ -216,23 +216,23 @@ export function RequestCard({
 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
           {/* Date, heure et durée : trois mesures, donc mono et chiffres tabulaires. */}
-          <Text variant="numSm" tone="muted">
+          <Text variant="dataSm" tone="muted">
             {formatDate(request.createdAt)} · {formatTime(request.createdAt)}
           </Text>
 
           {durationMin !== null ? (
-            <Text variant="numSm" tone="muted">
+            <Text variant="dataSm" tone="muted">
               · {formatDuration(durationMin)}
             </Text>
           ) : null}
 
-          <Text variant="numSm" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
+          <Text variant="dataSm" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
             · {vehicle}
           </Text>
         </View>
 
         {request.status === 'cancelled' && request.cancelReason ? (
-          <Text variant="txt" tone="muted" numberOfLines={2}>
+          <Text variant="body" tone="muted" numberOfLines={2}>
             {t('history.cancelledBy')} : {request.cancelReason}
           </Text>
         ) : null}
@@ -264,7 +264,7 @@ export function RequestCard({
             })}
           >
             <StarIcon color={theme.colors.userPositionDeep} size={13} />
-            <Text variant="btnSm">{t('history.rate')}</Text>
+            <Text variant="labelSm">{t('history.rate')}</Text>
           </Pressable>
         ) : null}
       </Pressable>
@@ -316,7 +316,7 @@ function StatusBadge({
         paddingVertical: 2,
       }}
     >
-      <Text variant="lblb" style={{ color }}>
+      <Text variant="overline" style={{ color }}>
         {label}
       </Text>
     </View>

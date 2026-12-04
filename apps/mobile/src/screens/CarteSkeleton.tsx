@@ -59,7 +59,7 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
             <Wordmark size={15} />
           </View>
 
-          <Skeleton width="100%" height={48} />
+          <Skeleton width="100%" height={48} style={{ borderRadius: radius.pill }} />
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
             <Skeleton width={8} height={8} style={{ borderRadius: radius.pill }} />
@@ -67,9 +67,9 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
           </View>
 
           <View style={{ flexDirection: 'row', gap: theme.space.md }}>
-            <Skeleton width={104} height={34} />
-            <Skeleton width={92} height={34} />
-            <Skeleton width={128} height={34} />
+            <Skeleton width={104} height={36} style={{ borderRadius: radius.pill }} />
+            <Skeleton width={92} height={36} style={{ borderRadius: radius.pill }} />
+            <Skeleton width={128} height={36} style={{ borderRadius: radius.pill }} />
           </View>
         </View>
       </SafeAreaView>
@@ -86,12 +86,12 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
         ]}
       >
         <View style={{ alignItems: 'center', paddingVertical: theme.space.md }}>
-          <View style={{ width: 34, height: 3, backgroundColor: theme.colors.rule }} />
+          <View style={{ width: 36, height: 4, borderRadius: radius.pill, backgroundColor: theme.colors.fieldBorder }} />
         </View>
 
         <View style={{ paddingHorizontal: theme.space.lg, gap: theme.space.lg }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.md }}>
-            <Skeleton width={40} height={40} />
+            <Skeleton width={40} height={40} style={{ borderRadius: radius.pill }} />
             <View style={{ flex: 1, gap: 6 }}>
               <Skeleton width={92} height={9} />
               <Skeleton width={168} height={15} />
@@ -99,9 +99,9 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
             <Skeleton width={58} height={28} />
           </View>
 
-          <View style={{ flexDirection: 'row', gap: 12 }}>
-            <Skeleton width={250} height={78} />
-            <Skeleton width={250} height={78} />
+          <View style={{ flexDirection: 'row', gap: theme.space.md, paddingVertical: theme.space.sm }}>
+            <Skeleton width={250} height={84} style={{ borderRadius: radius.sm }} />
+            <Skeleton width={250} height={84} style={{ borderRadius: radius.sm }} />
           </View>
         </View>
 

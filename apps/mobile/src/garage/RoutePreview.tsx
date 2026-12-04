@@ -98,7 +98,7 @@ export function RoutePreview({ garage, origin }: RoutePreviewProps) {
               paddingHorizontal: theme.space.xl,
             }}
           >
-            <Text variant="txt" tone="muted" style={{ textAlign: 'center' }}>
+            <Text variant="body" tone="muted" style={{ textAlign: 'center' }}>
               {t('garage.routeNoPosition')}
             </Text>
           </View>

@@ -70,13 +70,13 @@ export function TrackingDone({ detail, onRate, onClose }: TrackingDoneProps) {
               justifyContent: 'center',
             }}
           >
-            <CheckIcon color={theme.colors.surface} size={26} />
+            <CheckIcon color={theme.colors.onPrimary} size={26} />
           </View>
 
           <Text variant="d1b" style={{ textAlign: 'center' }}>
             {t('live.doneTitle')}
           </Text>
-          <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+          <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
             {t('live.doneLead')}
           </Text>
         </View>
@@ -95,11 +95,11 @@ export function TrackingDone({ detail, onRate, onClose }: TrackingDoneProps) {
           <SectionLabel>{t('live.doneSummary')}</SectionLabel>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-            <Text variant="h2b" numberOfLines={1} style={{ flex: 1 }}>
+            <Text variant="h3" numberOfLines={1} style={{ flex: 1 }}>
               {detail?.garage?.name ?? '—'}
             </Text>
             {/* Mono : c'est une durée mesurée, pas un mot. */}
-            <Text variant="num">{minutes === null ? '—' : formatDuration(minutes)}</Text>
+            <Text variant="data">{minutes === null ? '—' : formatDuration(minutes)}</Text>
           </View>
         </View>
 

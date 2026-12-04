@@ -62,18 +62,18 @@ export function ReviewCard({ review }: ReviewCardProps) {
         </ChamferView>
 
         <View style={{ flex: 1, gap: 3 }}>
-          <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+          <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
             {review.authorName}
           </Text>
           <Stars value={review.rating} size={12} />
         </View>
 
-        <Text variant="numSm" tone="muted">
+        <Text variant="dataSm" tone="muted">
           {formatAge(review.createdAt)}
         </Text>
       </View>
 
-      {review.comment ? <Text variant="txt">{review.comment}</Text> : null}
+      {review.comment ? <Text variant="body">{review.comment}</Text> : null}
     </View>
   );
 }

@@ -133,7 +133,7 @@ export function DrivingControls({ phase, onPause, onResume, onStop }: DrivingCon
           />
         )}
 
-        <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+        <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
           {running ? t('driving.recording') : t('driving.pause')}
         </Text>
       </View>

@@ -86,7 +86,7 @@ export function GarageCard({ garage, onPress, width = 250, selected = false }: G
           style={{ position: 'absolute', top: 0, left: 0, width: 18, height: 18 }}
           contentStyle={{ width: 18, height: 18, alignItems: 'center', justifyContent: 'center' }}
         >
-          <Text variant="rank" tone="inverse">
+          <Text variant="rank" tone="onInk">
             {garage.rank}
           </Text>
         </ChamferView>

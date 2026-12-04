@@ -8,7 +8,7 @@ import { GhostMap } from '../ui/GhostMap';
 import { Logo } from '../ui/Logo';
 import { Text, Wordmark } from '../ui/Text';
 import { useReducedMotion } from '../ui/useReducedMotion';
-import { radius, splashGradient, fixedColors } from '../theme/tokens';
+import { fixedColors, radius, space, splashGradient } from '../theme/tokens';
 
 /**
  * Arrêts du dégradé radial, centré haut.
@@ -242,13 +242,13 @@ export function Splash() {
 
           <View style={styles.acquiringRow}>
             <PulsingDot reduced={reducedMotion} />
-            <Text variant="mono" style={{ color: theme.colors.onHeroSecondary }}>
+            <Text variant="caption" style={{ color: theme.colors.onHeroSecondary }}>
               {t('splash.acquiring')}
             </Text>
           </View>
         </View>
 
-        {/* La variante `footnote` porte déjà 9,5 px et letter-spacing .16em. */}
+        {/* Numéro de version : donnée, donc mono (`footnote`, 11 px). */}
         <Text variant="footnote" style={{ color: theme.colors.onHeroTertiary, textAlign: 'center' }}>
           Cameroun · V1.0
         </Text>
@@ -293,11 +293,11 @@ function PulsingDot({ reduced }: { reduced: boolean }) {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: fixedColors.brand },
-  safe: { flex: 1, alignItems: 'center', justifyContent: 'space-between', paddingVertical: 28 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 40 },
+  safe: { flex: 1, alignItems: 'center', justifyContent: 'space-between', paddingVertical: space.xxxl },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.huge },
   logoStage: { alignItems: 'center', justifyContent: 'center' },
   halo: { position: 'absolute' },
   wave: { position: 'absolute', borderWidth: 1.5 },
-  status: { alignItems: 'center', gap: 14, paddingBottom: 8 },
-  acquiringRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  status: { alignItems: 'center', gap: space.md, paddingBottom: space.sm },
+  acquiringRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
 });

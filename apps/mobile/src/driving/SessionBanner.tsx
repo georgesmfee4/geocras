@@ -52,7 +52,7 @@ export function SessionBanner({ paused }: { paused: boolean }) {
         <BlinkingDot size={8} color={theme.colors.primary} />
       )}
 
-      <Text variant="lblb" tone={paused ? 'secondary' : 'primary'} numberOfLines={1}>
+      <Text variant="overline" tone={paused ? 'secondary' : 'primary'} numberOfLines={1}>
         {paused ? t('driving.pause') : t('driving.activeSession')}
       </Text>
 
@@ -62,7 +62,7 @@ export function SessionBanner({ paused }: { paused: boolean }) {
         déjà celui du suivi d'intervention — un même chiffre s'écrit d'une
         seule façon dans toute l'application.
       */}
-      <Text variant="num" tone="secondary">
+      <Text variant="data" tone="secondary">
         {formatElapsed(seconds)}
       </Text>
     </View>

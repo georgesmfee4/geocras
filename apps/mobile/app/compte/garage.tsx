@@ -106,7 +106,7 @@ export default function MonGarageScreen() {
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top']}>
         <ScreenHeader title={t('myGarage.title')} />
         <View style={{ padding: theme.space.xl }}>
-          <Text variant="txt" tone="muted">
+          <Text variant="body" tone="muted">
             {t('common.loading')}
           </Text>
         </View>
@@ -119,7 +119,7 @@ export default function MonGarageScreen() {
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top']}>
         <ScreenHeader title={t('myGarage.title')} />
         <View style={{ padding: theme.space.xl, gap: theme.space.lg }}>
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {t('myGarage.none')}
           </Text>
           <Button
@@ -149,9 +149,9 @@ export default function MonGarageScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={{ gap: theme.space.sm }}>
-          <Text variant="h1b">{data.name}</Text>
+          <Text variant="h1">{data.name}</Text>
 
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {[data.quarter, data.city].filter(Boolean).join(' · ')}
           </Text>
 
@@ -167,14 +167,14 @@ export default function MonGarageScreen() {
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
                 <StarIcon color={theme.colors.warning} size={16} />
                 {/* Note et décompte : deux données mesurées, donc en mono. */}
-                <Text variant="num">{formatNumber(data.rating, 1)}</Text>
-                <Text variant="numSm" tone="muted">
+                <Text variant="data">{formatNumber(data.rating, 1)}</Text>
+                <Text variant="dataSm" tone="muted">
                   {data.reviewCount}{' '}
                   {t(plural(data.reviewCount) === 'one' ? 'garage.reviewOne' : 'garage.reviewMany')}
                 </Text>
               </View>
             ) : (
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {t('myGarage.noRating')}
               </Text>
             )}
@@ -182,14 +182,14 @@ export default function MonGarageScreen() {
             {data.certified ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
                 <ShieldCheckIcon color={theme.colors.success} size={16} />
-                <Text variant="btnSm" tone="success">
+                <Text variant="labelSm" tone="success">
                   {t('myGarage.certified')}
                 </Text>
               </View>
             ) : null}
 
             {data.yearsInBusiness !== null ? (
-              <Text variant="numSm" tone="muted">
+              <Text variant="dataSm" tone="muted">
                 {data.yearsInBusiness}{' '}
                 {t(plural(data.yearsInBusiness) === 'one' ? 'garage.yearsOne' : 'garage.years')}
               </Text>
@@ -249,7 +249,7 @@ export default function MonGarageScreen() {
                   }}
                 >
                   <AlertIcon color={theme.colors.ink} size={20} />
-                  <Text variant="h2b" style={{ flex: 1 }}>
+                  <Text variant="h3" style={{ flex: 1 }}>
                     {t('myGarage.closedBanner')}
                   </Text>
                 </View>
@@ -272,12 +272,12 @@ export default function MonGarageScreen() {
 
           <View style={{ gap: theme.space.sm }}>
             {/* Numéro et adresse en mono : on les relit pour les vérifier. */}
-            <Text variant="num">{data.phone ?? '—'}</Text>
+            <Text variant="data">{data.phone ?? '—'}</Text>
             <Text variant="mono" tone="secondary">
               {data.email ?? '—'}
             </Text>
             {data.addressLabel ? (
-              <Text variant="txt" tone="secondary">
+              <Text variant="body" tone="secondary">
                 {data.addressLabel}
               </Text>
             ) : null}
@@ -287,7 +287,7 @@ export default function MonGarageScreen() {
         {data.description ? (
           <View style={{ gap: theme.space.md }}>
             <SectionLabel>{t('garage.about')}</SectionLabel>
-            <Text variant="txt" tone="secondary">
+            <Text variant="body" tone="secondary">
               {data.description}
             </Text>
           </View>
@@ -329,7 +329,7 @@ export default function MonGarageScreen() {
                       borderTopColor: theme.colors.rule,
                     }}
                   >
-                    <Text variant="txt">{t(`day.${day}`)}</Text>
+                    <Text variant="body">{t(`day.${day}`)}</Text>
                     <Text variant="mono" tone={range ? 'ink' : 'muted'}>
                       {range ?? t('garage.closed')}
                     </Text>
@@ -358,7 +358,7 @@ export default function MonGarageScreen() {
         ) : null}
 
         {!data.certified && verified ? (
-          <Text variant="txt" tone="muted">
+          <Text variant="body" tone="muted">
             {t('myGarage.notCertifiedHint')}
           </Text>
         ) : null}

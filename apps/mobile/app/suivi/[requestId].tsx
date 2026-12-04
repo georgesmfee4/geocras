@@ -228,7 +228,7 @@ export default function SuiviScreen() {
         }}
       >
         <ActivityIndicator color={theme.colors.primary} />
-        <Text variant="txt" tone="secondary">
+        <Text variant="body" tone="secondary">
           {t('awaiting.loading')}
         </Text>
       </View>
@@ -292,7 +292,7 @@ export default function SuiviScreen() {
               padding: theme.space.md,
             }}
           >
-            <Text variant="txt" tone="inverse">
+            <Text variant="body" tone="onPrimary">
               {error}
             </Text>
           </View>
@@ -318,10 +318,10 @@ export default function SuiviScreen() {
         padding: theme.space.xl,
       }}
     >
-      <Text variant="h1b" style={{ textAlign: 'center' }}>
+      <Text variant="h1" style={{ textAlign: 'center' }}>
         {t('live.overTitle')}
       </Text>
-      <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+      <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
         {t('live.overLead')}
       </Text>
     </View>

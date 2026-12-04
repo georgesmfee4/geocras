@@ -60,7 +60,7 @@ export function SessionStats() {
       }}
     >
       <Cell label={t('driving.alerts')} announce={`${alertCount} ${t('driving.alerts')}`}>
-        <Text variant="numLg" numberOfLines={1}>
+        <Text variant="dataLg" numberOfLines={1}>
           {alertCount}
         </Text>
       </Cell>
@@ -71,13 +71,13 @@ export function SessionStats() {
         label={t('driving.distance')}
         announce={`${t('driving.distance')} ${formatDistance(distanceM)}`}
       >
-        <Measure formatted={formatDistance(distanceM)} variant="numLg" color={theme.colors.ink} />
+        <Measure formatted={formatDistance(distanceM)} variant="dataLg" color={theme.colors.ink} />
       </Cell>
 
       <Divider />
 
       <Cell label={t('driving.score')} announce={`${t('driving.score')} ${grade}`}>
-        <Text variant="numLg" style={{ color: gradeColor }} numberOfLines={1}>
+        <Text variant="dataLg" style={{ color: gradeColor }} numberOfLines={1}>
           {grade}
         </Text>
       </Cell>
@@ -123,7 +123,7 @@ function Cell({
         souffre pas — trente points de mono contre onze de Bebas, l'écart de
         taille dit déjà lequel des deux on lit en premier.
       */}
-      <Text variant="lblb" tone="secondary" numberOfLines={1}>
+      <Text variant="overline" tone="secondary" numberOfLines={1}>
         {label}
       </Text>
     </View>

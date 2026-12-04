@@ -127,7 +127,7 @@ export default function SecuriteScreen() {
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top']}>
         <ScreenHeader title={t('security.title')} />
         <View style={{ padding: theme.space.xl, gap: theme.space.lg }}>
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {t('drawer.guestLead')}
           </Text>
           <Button
@@ -156,14 +156,14 @@ export default function SecuriteScreen() {
         <View style={{ paddingTop: theme.space.xl, gap: theme.space.md }}>
           <View style={{ paddingHorizontal: theme.space.xl, gap: theme.space.sm }}>
             <SectionLabel>{t('security.contacts')}</SectionLabel>
-            <Text variant="txt" tone="secondary">
+            <Text variant="body" tone="secondary">
               {t('security.contactsLead')}
             </Text>
           </View>
 
           {contacts.contacts.length === 0 && !contacts.loading ? (
             <Text
-              variant="txt"
+              variant="body"
               tone="muted"
               style={{ paddingHorizontal: theme.space.xl }}
             >
@@ -183,7 +183,7 @@ export default function SecuriteScreen() {
 
           {position === null ? (
             <View style={{ paddingHorizontal: theme.space.xl }}>
-              <Text variant="txt" tone="warning">
+              <Text variant="body" tone="warning">
                 {t('security.noPosition')}
               </Text>
             </View>
@@ -199,7 +199,7 @@ export default function SecuriteScreen() {
                 }}
               />
             ) : contacts.contacts.length >= MAX_TRUSTED_CONTACTS ? (
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {t('security.contactsFull')}
               </Text>
             ) : (
@@ -244,7 +244,7 @@ export default function SecuriteScreen() {
                 <Text variant="dataLg">
                   {sessions.isPending ? '—' : sessionCount}
                 </Text>
-                <Text variant="h2b" style={{ flex: 1 }}>
+                <Text variant="h3" style={{ flex: 1 }}>
                   {t(
                     plural(sessionCount) === 'one'
                       ? 'security.devicesOne'
@@ -253,7 +253,7 @@ export default function SecuriteScreen() {
                 </Text>
               </View>
 
-              <Text variant="txt" tone="secondary">
+              <Text variant="body" tone="secondary">
                 {t('security.devicesLead')}
               </Text>
 
@@ -312,7 +312,7 @@ export default function SecuriteScreen() {
                 })}
               >
                 <PhoneIcon color={theme.colors.primary} size={17} />
-                <Text variant="btn" tone="primary">
+                <Text variant="label" tone="primary">
                   {t('security.report')}
                 </Text>
               </Pressable>
@@ -382,17 +382,17 @@ function ContactRow({
             justifyContent: 'center',
           }}
         >
-          <Text variant="h2b" tone="inverse">
+          <Text variant="h3" tone="onInk">
             {initial}
           </Text>
         </ChamferView>
 
         <View style={{ flex: 1 }}>
-          <Text variant="h2b" numberOfLines={1}>
+          <Text variant="h3" numberOfLines={1}>
             {contact.name}
           </Text>
           {/* Un numéro se lit chiffre par chiffre : mono, toujours. */}
-          <Text variant="numSm" tone="secondary">
+          <Text variant="dataSm" tone="secondary">
             {contact.phone}
           </Text>
         </View>
@@ -427,7 +427,7 @@ function ContactRow({
         })}
       >
         <MapPinIcon color={theme.colors.userPositionDeep} size={17} />
-        <Text variant="btn">{t('security.sendPosition')}</Text>
+        <Text variant="label">{t('security.sendPosition')}</Text>
       </Pressable>
     </View>
   );
@@ -481,7 +481,7 @@ function ContactForm({
             opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Text variant="btn" tone="secondary">
+          <Text variant="label" tone="secondary">
             {t('common.cancel')}
           </Text>
         </Pressable>
@@ -527,10 +527,10 @@ function SessionRow({ createdAt }: { createdAt: string }) {
           backgroundColor: theme.colors.success,
         }}
       />
-      <Text variant="txt" tone="secondary" style={{ flex: 1 }}>
+      <Text variant="body" tone="secondary" style={{ flex: 1 }}>
         {t('security.devicesSince')}
       </Text>
-      <Text variant="numSm" tone="muted">
+      <Text variant="dataSm" tone="muted">
         {formatDate(createdAt)} · {formatTime(createdAt)}
       </Text>
     </View>
@@ -556,7 +556,7 @@ function Bullet({ children, tone }: { children: string; tone: 'ink' | 'success' 
           backgroundColor: tone === 'success' ? theme.colors.success : theme.colors.ink,
         }}
       />
-      <Text variant="txt" tone="secondary" style={{ flex: 1 }}>
+      <Text variant="body" tone="secondary" style={{ flex: 1 }}>
         {children}
       </Text>
     </View>

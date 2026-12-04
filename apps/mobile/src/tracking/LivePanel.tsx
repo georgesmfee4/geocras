@@ -81,7 +81,7 @@ export function LivePanel({
   return (
     <View
       style={{
-        backgroundColor: theme.colors.ink,
+        backgroundColor: theme.colors.hero,
         paddingHorizontal: theme.space.lg,
         paddingTop: theme.space.lg,
         paddingBottom: theme.space.md,
@@ -94,7 +94,7 @@ export function LivePanel({
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: theme.space.lg }}>
         <View style={{ gap: 2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-            <Text variant="lblb" style={{ color: theme.colors.onHeroTertiary }}>
+            <Text variant="overline" style={{ color: theme.colors.onHeroTertiary }}>
               {arrived ? t('live.onSite') : t('live.arrivesIn')}
             </Text>
             {!arrived && connection === 'live' ? (
@@ -102,7 +102,7 @@ export function LivePanel({
             ) : null}
           </View>
 
-          <Text variant="dataHero" style={{ color: theme.colors.surface }}>
+          <Text variant="dataHero" style={{ color: theme.colors.onHero }}>
             {arrived ? '—' : durationS === null ? '···' : formatRouteDuration(durationS, locale)}
           </Text>
         </View>
@@ -136,7 +136,7 @@ export function LivePanel({
               backgroundColor: stopped ? theme.colors.highlight : theme.colors.success,
             }}
           />
-          <Text variant="txt" style={{ color: theme.colors.onHeroSecondary, flex: 1 }}>
+          <Text variant="body" style={{ color: theme.colors.onHeroSecondary, flex: 1 }}>
             {stopped
               ? t('live.stopped')
               : speedKmh === null
@@ -155,20 +155,20 @@ export function LivePanel({
       {route && !route.precise && !arrived ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
           <AlertIcon color={theme.colors.highlight} size={14} />
-          <Text variant="txt" style={{ color: theme.colors.highlight, flex: 1 }}>
+          <Text variant="body" style={{ color: theme.colors.highlight, flex: 1 }}>
             {t('live.roughEstimate')}
           </Text>
         </View>
       ) : null}
 
       {route && !route.fromLive && !arrived ? (
-        <Text variant="txt" style={{ color: theme.colors.onHeroSecondary }}>
+        <Text variant="body" style={{ color: theme.colors.onHeroSecondary }}>
           {t('live.notMovingYet')}
         </Text>
       ) : null}
 
       {connection !== 'live' ? (
-        <Text variant="txt" style={{ color: theme.colors.highlight }}>
+        <Text variant="body" style={{ color: theme.colors.highlight }}>
           {t('live.degraded')}
         </Text>
       ) : null}
@@ -194,18 +194,18 @@ export function LivePanel({
             justifyContent: 'center',
           }}
         >
-          <Text variant="h2b" style={{ color: theme.colors.surface }}>
+          <Text variant="h3" style={{ color: theme.colors.onHero }}>
             {mechanic?.initials ?? '—'}
           </Text>
         </View>
 
         <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="h2b" numberOfLines={1} style={{ color: theme.colors.surface }}>
+          <Text variant="h3" numberOfLines={1} style={{ color: theme.colors.onHero }}>
             {mechanic?.fullName ?? garageName ?? '—'}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
             <ShieldCheckIcon color={theme.colors.onHeroTertiary} size={12} />
-            <Text variant="txt" numberOfLines={1} style={{ color: theme.colors.onHeroSecondary }}>
+            <Text variant="body" numberOfLines={1} style={{ color: theme.colors.onHeroSecondary }}>
               {garageName ?? '—'}
             </Text>
           </View>
@@ -220,10 +220,10 @@ function Row({ label, value }: { label: string; value: string }) {
 
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-      <Text variant="lblb" style={{ color: theme.colors.onHeroTertiary, width: 66 }}>
+      <Text variant="overline" style={{ color: theme.colors.onHeroTertiary, width: 66 }}>
         {label}
       </Text>
-      <Text variant="num" style={{ color: theme.colors.surface }}>
+      <Text variant="data" style={{ color: theme.colors.onHero }}>
         {value}
       </Text>
     </View>

@@ -123,10 +123,10 @@ export function AwaitingGarage({
           <WaitingRadar certified={garage?.certified ?? false} animated={!reducedMotion} />
 
           <View style={{ alignItems: 'center', gap: theme.space.sm }}>
-            <Text variant="h1b" style={{ textAlign: 'center' }}>
+            <Text variant="h1" style={{ textAlign: 'center' }}>
               {t('awaiting.title')}
             </Text>
-            <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+            <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
               {t('awaiting.lead')}
             </Text>
           </View>
@@ -147,7 +147,7 @@ export function AwaitingGarage({
             <GarageThumb uri={garage.photos[0]} name={garage.name} size={52} />
 
             <View style={{ flex: 1, gap: 4 }}>
-              <Text variant="h2b" numberOfLines={1}>
+              <Text variant="h3" numberOfLines={1}>
                 {garage.name}
               </Text>
               <Text variant="mono" tone="secondary" numberOfLines={1}>
@@ -167,8 +167,8 @@ export function AwaitingGarage({
                 }}
               >
                 {/* Bebas ne contient pas ✓ : icône vectorielle plutôt que tofu. */}
-                <CheckIcon color={theme.colors.surface} size={11} />
-                <Text variant="lblb" tone="inverse">
+                <CheckIcon color={theme.colors.onPrimary} size={11} />
+                <Text variant="overline" tone="onPrimary">
                   {t('garage.certified')}
                 </Text>
               </View>
@@ -203,13 +203,13 @@ export function AwaitingGarage({
           }}
         >
           <ShieldLockIcon color={theme.colors.primary} size={18} />
-          <Text variant="txt" tone="secondary" style={{ flex: 1 }}>
+          <Text variant="body" tone="secondary" style={{ flex: 1 }}>
             {t('awaiting.masked')}
           </Text>
         </View>
 
         <View style={{ gap: theme.space.md }}>
-          <Text variant="txt" tone="muted" style={{ textAlign: 'center' }}>
+          <Text variant="body" tone="muted" style={{ textAlign: 'center' }}>
             {t('awaiting.noAnswer')}
           </Text>
 
@@ -234,7 +234,7 @@ export function AwaitingGarage({
               opacity: cancelling ? 0.5 : pressed ? 0.6 : 1,
             })}
           >
-            <Text variant="btn" tone="primary">
+            <Text variant="label" tone="primary">
               {t('results.cancelRequest')}
             </Text>
           </Pressable>
@@ -277,7 +277,7 @@ function Step({
               justifyContent: 'center',
             }}
           >
-            <CheckIcon color={theme.colors.surface} size={11} />
+            <CheckIcon color={theme.colors.onPrimary} size={11} />
           </ChamferView>
         ) : state === 'current' ? (
           <View style={{ height: 18, justifyContent: 'center' }}>
@@ -323,7 +323,7 @@ function Step({
         </Text>
 
         {detail ? (
-          <Text variant="numSm" tone={state === 'current' ? 'primary' : 'muted'}>
+          <Text variant="dataSm" tone={state === 'current' ? 'primary' : 'muted'}>
             {detail}
           </Text>
         ) : null}
@@ -356,5 +356,5 @@ function ElapsedClock({ since }: { since: string | null }) {
 
   const seconds = since === null ? null : elapsedSecondsSince(since, now);
 
-  return <Text variant="num">{seconds === null ? '—' : formatElapsed(seconds)}</Text>;
+  return <Text variant="data">{seconds === null ? '—' : formatElapsed(seconds)}</Text>;
 }

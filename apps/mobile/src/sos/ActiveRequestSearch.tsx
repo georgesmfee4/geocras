@@ -127,10 +127,10 @@ export function ActiveRequestSearch({ visible }: ActiveRequestSearchProps) {
           />
 
           <View style={{ alignItems: 'center', gap: theme.space.sm }}>
-            <Text variant="heading" style={{ textAlign: 'center' }}>
+            <Text variant="h3" style={{ textAlign: 'center' }}>
               {t('sos.checkingActive')}
             </Text>
-            <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+            <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
               {t('sos.checkingActiveLead')}
             </Text>
           </View>

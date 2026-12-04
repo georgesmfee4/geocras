@@ -115,10 +115,10 @@ export function GarageMarkers({ garages, onSelect, selectedId = null }: GarageMa
                     gap: theme.space.sm,
                   }}
                 >
-                  <Text variant="h2b" tone="inverse" numberOfLines={1}>
+                  <Text variant="h3" tone="onInk" numberOfLines={1}>
                     {garage.name}
                   </Text>
-                  <Text variant="numSm" tone="primary">
+                  <Text variant="dataSm" tone="primary">
                     {formatDistance(garage.distanceM)}
                   </Text>
                 </View>

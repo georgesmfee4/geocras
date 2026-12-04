@@ -199,10 +199,10 @@ function TierCard({
         </ChamferView>
 
         <View style={{ flex: 1 }}>
-          <Text variant="h2b" numberOfLines={1}>
+          <Text variant="h3" numberOfLines={1}>
             {tier.label[locale]}
           </Text>
-          <Text variant="numSm" tone="muted">
+          <Text variant="dataSm" tone="muted">
             {t(
               state === 'current'
                 ? 'loyalty.stateCurrent'
@@ -250,7 +250,7 @@ function Row({ label, value, strong = false }: { label: string; value: string; s
         gap: theme.space.md,
       }}
     >
-      <Text variant="txt" tone="secondary" style={{ flexShrink: 1 }}>
+      <Text variant="body" tone="secondary" style={{ flexShrink: 1 }}>
         {label}
       </Text>
       <Text variant={strong ? 'monoStrong' : 'mono'} tone={strong ? 'ink' : 'secondary'}>

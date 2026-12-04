@@ -250,7 +250,7 @@ function GeoCrasTabBar({
               marginTop: -1,
               width: tabIndicator.width,
               height: tabIndicator.height,
-              backgroundColor: theme.colors.primary,
+              backgroundColor: theme.colors.primaryVivid,
             }}
           />
         </Animated.View>
@@ -357,7 +357,7 @@ function TabItem({
     }).start();
   };
 
-  const tint = focused ? theme.colors.primary : theme.colors.tabInactive;
+  const tint = focused ? theme.colors.primaryText : theme.colors.tabInactive;
 
   return (
     <Pressable
@@ -418,7 +418,7 @@ function TabItem({
                 justifyContent: 'center',
               }}
             >
-              <Text variant="numSm" tone="inverse">
+              <Text variant="dataSm" tone="onPrimary">
                 {badge}
               </Text>
             </ChamferView>

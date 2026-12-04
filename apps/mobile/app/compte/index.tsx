@@ -216,7 +216,7 @@ export default function CompteScreen() {
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top']}>
         <ScreenHeader title={t('account.title')} />
         <View style={{ padding: theme.space.xl, gap: theme.space.lg }}>
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {t('drawer.guestLead')}
           </Text>
           <Button
@@ -357,7 +357,7 @@ export default function CompteScreen() {
                         }}
                       >
                         <Text
-                          variant="lblb"
+                          variant="overline"
                           style={{ color: theme.colors.onHighlight }}
                         >
                           {t('myGarage.pendingBadge')}
@@ -365,7 +365,7 @@ export default function CompteScreen() {
                       </View>
                     ) : (
                       <Text
-                        variant="numSm"
+                        variant="dataSm"
                         tone={myGarage.isActive ? 'success' : 'warning'}
                       >
                         {t(myGarage.isActive ? 'garage.open' : 'garage.closed')}

@@ -441,12 +441,12 @@ export default function ResultatsScreen() {
               <Skeleton width={128} height={16} />
             ) : (
               <>
-                <Text variant="num">{results.length}</Text>
-                <Text variant="txt" tone="secondary">
+                <Text variant="data">{results.length}</Text>
+                <Text variant="body" tone="secondary">
                   {t(results.length === 1 ? 'results.countOne' : 'results.count')}
                 </Text>
                 {problemType ? (
-                  <Text variant="txt" tone="muted" numberOfLines={1}>
+                  <Text variant="body" tone="muted" numberOfLines={1}>
                     · {PROBLEM_LABELS[problemType][locale]}
                   </Text>
                 ) : null}
@@ -499,7 +499,7 @@ export default function ResultatsScreen() {
       >
         {error ? (
           <View style={{ backgroundColor: theme.colors.primary, padding: theme.space.md }}>
-            <Text variant="txt" tone="inverse">
+            <Text variant="body" tone="onPrimary">
               {error}
             </Text>
           </View>
@@ -530,7 +530,7 @@ export default function ResultatsScreen() {
           >
             <View style={{ flex: 1, gap: 4 }}>
               <SectionLabel>{t('results.routeShown')}</SectionLabel>
-              <Text variant="h2b" numberOfLines={1}>
+              <Text variant="h3" numberOfLines={1}>
                 {routeGarage.name}
               </Text>
               <Text variant="mono">
@@ -575,7 +575,7 @@ export default function ResultatsScreen() {
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.md }}>
               <ActivityIndicator color={theme.colors.primary} />
-              <Text variant="h2b" style={{ flex: 1 }}>
+              <Text variant="h3" style={{ flex: 1 }}>
                 {t('results.searching')}
               </Text>
             </View>

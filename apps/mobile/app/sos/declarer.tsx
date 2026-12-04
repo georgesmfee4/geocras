@@ -556,8 +556,8 @@ function WelcomeStep({
 
         <View style={{ padding: theme.space.lg, gap: theme.space.lg }}>
           <View style={{ gap: theme.space.sm }}>
-            <Text variant="h1b">{t('sos.welcomeTitle')}</Text>
-            <Text variant="txt" tone="secondary">
+            <Text variant="h1">{t('sos.welcomeTitle')}</Text>
+            <Text variant="body" tone="secondary">
               {t('sos.welcomeLead')}
             </Text>
           </View>
@@ -572,8 +572,8 @@ function WelcomeStep({
                   {point.icon({ color: theme.colors.primary, size: 20 })}
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text variant="h2b">{point.title}</Text>
-                  <Text variant="txt" tone="secondary" style={{ marginTop: 2 }}>
+                  <Text variant="h3">{point.title}</Text>
+                  <Text variant="body" tone="secondary" style={{ marginTop: 2 }}>
                     {point.hint}
                   </Text>
                 </View>
@@ -632,13 +632,13 @@ function WelcomeStep({
             {consented ? <CheckIcon color={theme.colors.onPrimary} size={14} /> : null}
           </View>
 
-          <Text variant="txt" style={{ flex: 1 }}>
+          <Text variant="body" style={{ flex: 1 }}>
             {t('sos.consent')}
           </Text>
         </Pressable>
 
         {showConsentError ? (
-          <Text variant="txt" tone="primary">
+          <Text variant="body" tone="primary">
             {t('sos.consentRequired')}
           </Text>
         ) : null}
@@ -710,7 +710,7 @@ function DescribeStep({
           */}
           {savedVehicles.length > 0 ? (
             <>
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {t('sos.savedVehiclesHint')}
               </Text>
 
@@ -759,7 +759,7 @@ function DescribeStep({
           <View style={{ gap: theme.space.md }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <SectionLabel style={{ flex: 1 }}>{t('sos.problemType')}</SectionLabel>
-              <Text variant="numSm" tone="muted">
+              <Text variant="dataSm" tone="muted">
                 {t('sos.autoSort')}
               </Text>
             </View>
@@ -799,7 +799,7 @@ function DescribeStep({
 
             <View style={{ gap: theme.space.sm }}>
               <SectionLabel>{t('sos.photo')}</SectionLabel>
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {t('sos.photoOptional')}
               </Text>
               <PhotoField
@@ -907,10 +907,10 @@ function UrgencyPicker({
             })}
           >
             <Text
-              variant="btnSm"
+              variant="labelSm"
               numberOfLines={1}
               ellipsizeMode="tail"
-              tone={active ? 'inverse' : 'ink'}
+              tone={active ? (level === 'danger' ? 'onPrimary' : 'onInk') : 'ink'}
             >
               {URGENCY_LABELS[level][locale]}
             </Text>
@@ -947,7 +947,7 @@ function FreeText({
         {/* Compteur en mono — c'est une mesure. Il n'apparaît qu'une fois la
             moitié consommée : avant, il ne fait que du bruit. */}
         {value.length > maxLength / 2 ? (
-          <Text variant="numSm" tone="muted">
+          <Text variant="dataSm" tone="muted">
             {value.length}/{maxLength}
           </Text>
         ) : null}
@@ -1057,7 +1057,7 @@ function ReviewStep({
         }}
         showsVerticalScrollIndicator={false}
       >
-        <Text variant="txt" tone="secondary">
+        <Text variant="body" tone="secondary">
           {t('sos.reviewLead')}
         </Text>
 
@@ -1081,11 +1081,11 @@ function ReviewStep({
                 borderTopColor: theme.colors.rule,
               }}
             >
-              <Text variant="txt" tone="secondary" style={{ flex: 1 }}>
+              <Text variant="body" tone="secondary" style={{ flex: 1 }}>
                 {row.label}
               </Text>
               <Text
-                variant={row.mono ? 'num' : 'h2b'}
+                variant={row.mono ? 'data' : 'h3'}
                 numberOfLines={2}
                 style={{ flex: 1.4, textAlign: 'right' }}
               >
@@ -1098,7 +1098,7 @@ function ReviewStep({
         {draft.description.trim() ? (
           <View style={{ gap: theme.space.sm }}>
             <SectionLabel>{t('sos.details')}</SectionLabel>
-            <Text variant="txt">{draft.description.trim()}</Text>
+            <Text variant="body">{draft.description.trim()}</Text>
           </View>
         ) : null}
 
@@ -1120,7 +1120,7 @@ function ReviewStep({
             {hasOrigin ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
                 <BlinkingDot size={6} />
-                <Text variant="numSm" tone="success">
+                <Text variant="dataSm" tone="success">
                   ±{accuracyM === null ? '—' : Math.round(accuracyM)}m
                 </Text>
               </View>
@@ -1182,7 +1182,7 @@ function Banner({ tone, text }: { tone: 'primary' | 'warning'; text: string }) {
       }}
     >
       <AlertIcon color={theme.colors.ink} size={18} />
-      <Text variant="txt" style={{ flex: 1 }}>
+      <Text variant="body" style={{ flex: 1 }}>
         {text}
       </Text>
     </View>
@@ -1215,12 +1215,12 @@ function AccountGate({ onBack, onSignIn }: { onBack: () => void; onSignIn: () =>
       >
         <ShieldLockIcon color={theme.colors.primary} size={36} />
 
-        <Text variant="h1b" style={{ textAlign: 'center' }}>
+        <Text variant="h1" style={{ textAlign: 'center' }}>
           {t('auth.required')}
         </Text>
 
         {/* La raison, pas seulement la règle : un garagiste va se déplacer. */}
-        <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+        <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
           {t('auth.requiredLead')}
         </Text>
 

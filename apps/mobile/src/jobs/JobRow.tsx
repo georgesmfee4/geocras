@@ -88,8 +88,8 @@ export function JobRow({ job, onPress }: JobRowProps) {
                   backgroundColor: theme.colors.overlay,
                 }}
               >
-                <CameraIcon color={theme.colors.surface} size={10} />
-                <Text variant="numSm" style={{ color: theme.colors.surface }}>
+                <CameraIcon color={theme.colors.onPrimary} size={10} />
+                <Text variant="dataSm" style={{ color: theme.colors.onPrimary }}>
                   {job.photos.length}
                 </Text>
               </View>
@@ -102,28 +102,28 @@ export function JobRow({ job, onPress }: JobRowProps) {
             <UrgencyTag urgency={job.urgency} />
             <View style={{ flex: 1 }} />
             {waiting ? (
-              <WaitingClock since={job.selectedAt ?? job.createdAt} variant="numSm" />
+              <WaitingClock since={job.selectedAt ?? job.createdAt} variant="dataSm" />
             ) : (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
                 <BlinkingDot size={6} color={theme.colors.success} />
-                <Text variant="numSm" tone="muted">
+                <Text variant="dataSm" tone="muted">
                   {t(STATUS_HINTS[job.status] ?? 'jobs.stateOngoing')}
                 </Text>
               </View>
             )}
           </View>
 
-          <Text variant="h1b" numberOfLines={1}>
+          <Text variant="h1" numberOfLines={1}>
             {PROBLEM_LABELS[job.problemType][locale]}
           </Text>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
             <MapPinIcon color={theme.colors.inkSecondary} size={13} />
-            <Text variant="num">{formatDistance(job.distanceM)}</Text>
-            <Text variant="numSm" tone="muted">
+            <Text variant="data">{formatDistance(job.distanceM)}</Text>
+            <Text variant="dataSm" tone="muted">
               ·
             </Text>
-            <Text variant="num" tone="secondary">
+            <Text variant="data" tone="secondary">
               {job.etaMin} min
             </Text>
 
@@ -133,7 +133,7 @@ export function JobRow({ job, onPress }: JobRowProps) {
 
             <View style={{ flex: 1 }} />
 
-            <Text variant="txt" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
+            <Text variant="body" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
               {job.vehicleLabel ??
                 job.client.vehicleLabel ??
                 VEHICLE_LABELS[job.vehicleType][locale]}

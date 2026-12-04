@@ -260,10 +260,10 @@ export const MapCanvas = forwardRef<MapCanvasRef, MapCanvasProps>(function MapCa
         ]}
       >
         <SectionLabel>Carte indisponible</SectionLabel>
-        <Text variant="txt" style={{ textAlign: 'center' }}>
+        <Text variant="body" style={{ textAlign: 'center' }}>
           Clé MapTiler absente.
         </Text>
-        <Text variant="numSm" tone="muted" style={{ textAlign: 'center' }}>
+        <Text variant="dataSm" tone="muted" style={{ textAlign: 'center' }}>
           EXPO_PUBLIC_MAPTILER_KEY
         </Text>
       </View>

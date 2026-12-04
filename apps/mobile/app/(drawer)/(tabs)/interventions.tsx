@@ -183,11 +183,11 @@ export default function InterventionsScreen() {
                       <SectionLabel>{t('jobs.commitments')}</SectionLabel>
                       {/* Le décompte reste en mono : c'est une donnée mesurée,
                           pas un morceau de l'intitulé. */}
-                      <Text variant="numSm" tone="muted">
+                      <Text variant="dataSm" tone="muted">
                         {active.length}
                       </Text>
                     </View>
-                    <Text variant="txt" tone="secondary">
+                    <Text variant="body" tone="secondary">
                       {t('jobs.commitmentsLead')}
                     </Text>
                   </View>
@@ -266,12 +266,12 @@ function Masthead({
         {live ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
             <BlinkingDot size={7} color={theme.colors.success} />
-            <Text variant="numSm" tone="muted">
+            <Text variant="dataSm" tone="muted">
               {t('jobs.listening')}
             </Text>
           </View>
         ) : (
-          <Text variant="numSm" tone="muted">
+          <Text variant="dataSm" tone="muted">
             {t('jobs.deskUnstable')}
           </Text>
         )}
@@ -285,7 +285,7 @@ function Masthead({
         chez soi.
       */}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-        <Text variant="h1b" numberOfLines={1} style={{ flexShrink: 1 }}>
+        <Text variant="h1" numberOfLines={1} style={{ flexShrink: 1 }}>
           {name ?? '—'}
         </Text>
         {certified ? <ShieldCheckIcon color={theme.colors.success} size={16} /> : null}
@@ -303,7 +303,7 @@ function Masthead({
               }}
             />
             <Text
-              variant="btnSm"
+              variant="labelSm"
               style={{ color: open ? theme.colors.success : theme.colors.warning }}
             >
               {open ? t('jobs.detectionOpen') : t('jobs.closedTitle')}
@@ -312,7 +312,7 @@ function Masthead({
         ) : null}
 
         {place ? (
-          <Text variant="txt" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
+          <Text variant="body" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
             {place}
           </Text>
         ) : null}
@@ -354,8 +354,8 @@ function ClosedNotice({ onPress }: { onPress: () => void }) {
         <AlertIcon color={theme.colors.ink} size={17} />
 
         <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="h2b">{t('jobs.closedTitle')}</Text>
-          <Text variant="txt" tone="secondary">
+          <Text variant="h3">{t('jobs.closedTitle')}</Text>
+          <Text variant="body" tone="secondary">
             {t('jobs.closedBody')}
           </Text>
         </View>
@@ -395,10 +395,10 @@ function RadarNote() {
       >
         <CrosshairIcon color={theme.colors.muted} size={20} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text variant="h2b" tone="secondary">
+          <Text variant="h3" tone="secondary">
             {t('jobs.radarTile')}
           </Text>
-          <Text variant="txt" tone="muted">
+          <Text variant="body" tone="muted">
             {t('jobs.radarLead')}
           </Text>
         </View>

@@ -90,7 +90,7 @@ export function JobPhotos({ photos, label }: JobPhotosProps) {
         </Svg>
 
         <CameraIcon color={theme.colors.muted} size={26} />
-        <Text variant="txt" tone="muted">
+        <Text variant="body" tone="muted">
           {t('jobs.noPhoto')}
         </Text>
       </View>
@@ -201,7 +201,7 @@ export function JobPhotos({ photos, label }: JobPhotosProps) {
                 opacity: pressed ? 0.6 : 1,
               })}
             >
-              <CloseIcon color={theme.colors.surface} size={24} />
+              <CloseIcon color={theme.colors.onPrimary} size={24} />
             </Pressable>
           </SafeAreaView>
         </View>

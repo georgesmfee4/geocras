@@ -231,7 +231,7 @@ export function LiveTracking({
                 opacity: pressed ? 0.7 : 1,
               })}
             >
-              <Text variant="lblb">{t('jobs.recenter')}</Text>
+              <Text variant="overline">{t('jobs.recenter')}</Text>
             </Pressable>
           ) : null}
         </View>
@@ -241,7 +241,7 @@ export function LiveTracking({
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0 }}>
         {error ? (
           <View style={{ backgroundColor: theme.colors.primary, padding: theme.space.md }}>
-            <Text variant="txt" tone="inverse">
+            <Text variant="body" tone="onPrimary">
               {error}
             </Text>
           </View>

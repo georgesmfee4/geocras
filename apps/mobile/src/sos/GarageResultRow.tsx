@@ -114,14 +114,14 @@ export function GarageResultRow({
               justifyContent: 'center',
             }}
           >
-            <Text variant="rank" tone="inverse">
+            <Text variant="rank" tone="onInk">
               {garage.rank}
             </Text>
           </ChamferView>
         </View>
 
         <View style={{ flex: 1, gap: 5 }}>
-          <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+          <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
             {garage.name}
           </Text>
 
@@ -138,8 +138,8 @@ export function GarageResultRow({
                 }}
               >
                 {/* Bebas ne contient pas ✓ : icône vectorielle plutôt que tofu. */}
-                <CheckIcon color={theme.colors.surface} size={11} />
-                <Text variant="lblb" tone="inverse">
+                <CheckIcon color={theme.colors.onPrimary} size={11} />
+                <Text variant="overline" tone="onPrimary">
                   {t('garage.certified')}
                 </Text>
               </View>
@@ -203,7 +203,7 @@ export function GarageResultRow({
               paddingHorizontal: theme.space.md,
             }}
           >
-            <Text variant="btn" tone="inverse" numberOfLines={1}>
+            <Text variant="label" tone="onPrimary" numberOfLines={1}>
               {t('garage.sendSos')}
             </Text>
           </ChamferView>
@@ -253,7 +253,7 @@ function QuietAction({
         <ChevronRightIcon color={active ? theme.colors.primary : theme.colors.ink} size={14} />
       ) : null}
       <Text
-        variant="btnSm"
+        variant="labelSm"
         tone={active ? 'primary' : 'ink'}
         numberOfLines={1}
         style={{ flexShrink: 1 }}

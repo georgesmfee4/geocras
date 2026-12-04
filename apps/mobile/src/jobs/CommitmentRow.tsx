@@ -92,12 +92,12 @@ export function CommitmentRow({ job, onPress }: CommitmentRowProps) {
 
         <View style={{ flex: 1 }}>
           <View style={{ padding: theme.space.md, gap: theme.space.xs }}>
-            <Text variant="h2b" numberOfLines={1}>
+            <Text variant="h3" numberOfLines={1}>
               {problem}
             </Text>
 
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-              <Text variant="txt" tone="secondary" numberOfLines={1} style={{ flex: 1 }}>
+              <Text variant="body" tone="secondary" numberOfLines={1} style={{ flex: 1 }}>
                 {`${job.client.fullName} · ${vehicle}`}
               </Text>
 
@@ -123,10 +123,10 @@ export function CommitmentRow({ job, onPress }: CommitmentRowProps) {
             }}
           >
             <ClockIcon color={theme.colors.inkSecondary} size={13} />
-            <WaitingClock since={waitStartedAt(job)} variant="num" />
+            <WaitingClock since={waitStartedAt(job)} variant="data" />
 
             <MapPinIcon color={theme.colors.inkSecondary} size={13} />
-            <Text variant="num" tone="secondary">
+            <Text variant="data" tone="secondary">
               {formatDistance(job.distanceM)}
             </Text>
 
@@ -134,7 +134,7 @@ export function CommitmentRow({ job, onPress }: CommitmentRowProps) {
 
             {action ? (
               <>
-                <Text variant="btnSm" tone="primary" numberOfLines={1}>
+                <Text variant="labelSm" tone="primary" numberOfLines={1}>
                   {t(ACTION_LABELS[action])}
                 </Text>
                 <ChevronRightSmallIcon color={theme.colors.primary} size={15} />
@@ -149,7 +149,7 @@ export function CommitmentRow({ job, onPress }: CommitmentRowProps) {
               */
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
                 <BlinkingDot size={6} color={theme.colors.success} />
-                <Text variant="btnSm" tone="secondary" numberOfLines={1}>
+                <Text variant="labelSm" tone="secondary" numberOfLines={1}>
                   {t('jobs.awaitingClientShort')}
                 </Text>
               </View>

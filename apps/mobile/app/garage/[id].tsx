@@ -182,7 +182,7 @@ export default function GarageDetailScreen() {
           hitSlop={10}
           style={{ alignSelf: 'center', padding: theme.space.lg }}
         >
-          <Text variant="btn" tone="primary">
+          <Text variant="label" tone="primary">
             {t('sos.back')}
           </Text>
         </Pressable>
@@ -217,7 +217,7 @@ export default function GarageDetailScreen() {
         >
           <View style={{ gap: theme.space.md }}>
             <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.md }}>
-              <Text variant="h1b" style={{ flex: 1 }}>
+              <Text variant="h1" style={{ flex: 1 }}>
                 {garage.name}
               </Text>
 
@@ -233,15 +233,8 @@ export default function GarageDetailScreen() {
                     gap: 3,
                   }}
                 >
-                {/*
-                  Le ✓ était un glyphe littéral. Bebas ne le contient pas — sa
-                  table de caractères s'arrête aux lettres, chiffres et
-                  ponctuation — et il serait tombé en tofu. Une icône vectorielle
-                  plutôt qu'un repli de police : c'est ce que demande le cahier
-                  des charges pour les pictogrammes.
-                */}
-                  <CheckIcon color={theme.colors.surface} size={11} />
-                  <Text variant="lblb" tone="inverse">
+                  <CheckIcon color={theme.colors.onPrimary} size={11} />
+                  <Text variant="overline" tone="onPrimary">
                     {t('garage.certified')}
                   </Text>
                 </View>
@@ -268,7 +261,7 @@ export default function GarageDetailScreen() {
           {garage.description ? (
             <View style={{ gap: theme.space.md }}>
               <SectionLabel>{t('garage.about')}</SectionLabel>
-              <Text variant="txt">{garage.description}</Text>
+              <Text variant="body">{garage.description}</Text>
             </View>
           ) : null}
 
@@ -297,13 +290,13 @@ export default function GarageDetailScreen() {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.md }}>
               <SectionLabel>{t('garage.reviews')}</SectionLabel>
               <View style={{ flex: 1 }} />
-              <Text variant="num" tone="secondary">
+              <Text variant="data" tone="secondary">
                 {garage.reviewCount}
               </Text>
             </View>
 
             {allReviews.length === 0 && !reviews.isLoading ? (
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {t('garage.reviewsEmpty')}
               </Text>
             ) : null}
@@ -348,7 +341,7 @@ export default function GarageDetailScreen() {
             opacity: pressed ? 0.8 : 1,
           })}
         >
-          <ChevronLeftIcon color={theme.colors.surface} />
+          <ChevronLeftIcon color={theme.colors.onPrimary} />
         </Pressable>
       </SafeAreaView>
 
@@ -439,7 +432,7 @@ function ServiceTag({ service, locale }: { service: Service; locale: 'fr' | 'en'
         paddingVertical: theme.space.sm,
       }}
     >
-      <Text variant="btnSm" tone="secondary">
+      <Text variant="labelSm" tone="secondary">
         {SERVICE_LABELS[service][locale]}
       </Text>
     </View>
