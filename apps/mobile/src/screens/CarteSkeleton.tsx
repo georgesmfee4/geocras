@@ -23,7 +23,7 @@ export type CarteSkeletonProps = {
  * La réponse n'est pas un indicateur de chargement mais la **silhouette de
  * l'écran qui arrive** : mêmes blocs, mêmes positions, mêmes hauteurs. Quand
  * la carte prend le relais, rien ne bouge — le wordmark, la barre de recherche
- * et le bouton SOS sont déjà à leur place définitive.
+ * sont déjà à leur place définitive.
  *
  * Le fond reprend `mapPalette[scheme].land` et non la couleur de fond de l'app : c'est
  * la teinte qu'aura la carte une fois chargée, donc la substitution ne produit
@@ -105,9 +105,8 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
           </View>
         </View>
 
-        <View style={{ padding: theme.space.lg }}>
-          <Skeleton width="100%" height={64} />
-        </View>
+        {/* Le SOS a quitté la feuille : il flotte au-dessus, à droite. */}
+        <View style={{ height: theme.space.lg }} />
       </View>
     </View>
   );

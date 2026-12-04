@@ -3,6 +3,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
+  PanResponder,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -38,11 +40,10 @@ import {
   CrosshairIcon,
   MagnifierIcon,
   ShieldCheckIcon,
-  TiltIcon,
   TowTruckIcon,
 } from '../../../src/ui/icons';
 import { Skeleton } from '../../../src/ui/Skeleton';
-import { SosButton } from '../../../src/ui/SosButton';
+import { SosFab } from '../../../src/ui/SosFab';
 import { Text, Wordmark } from '../../../src/ui/Text';
 
 /** Hauteur du voile haut, pour que la barre de recherche reste lisible. */
@@ -55,7 +56,7 @@ const SCRIM_HEIGHT = 190;
  * caméra, et une constante fausse ferait atterrir « recentrer » derrière la
  * feuille sur les écrans qui ne font pas la taille de la maquette.
  */
-const SHEET_HEIGHT_ESTIMATE = 268;
+const SHEET_HEIGHT_ESTIMATE = 200;
 
 const CARD_WIDTH = 272;
 const CARD_GAP = 12;
@@ -118,7 +119,6 @@ export default function CarteScreen() {
   });
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [tilted, setTilted] = useState(false);
   /**
    * Mode suivi : la carte reste centrée sur l'utilisateur qui se déplace.
    *
@@ -138,6 +138,66 @@ export default function CarteScreen() {
   const [mapReady, setMapReady] = useState(false);
   const [sheetHeight, setSheetHeight] = useState(SHEET_HEIGHT_ESTIMATE);
   const [chromeHeight, setChromeHeight] = useState(SCRIM_HEIGHT);
+
+  /**
+   * Feuille repliable.
+   *
+   * Deux positions : ouverte, ou repliée sur sa tête (poignée + position). On
+   * la tire vers le bas pour dégager la carte, vers le haut pour retrouver les
+   * garages. Elle ne disparaît jamais entièrement : une feuille cachée serait
+   * une feuille qu'on ne sait plus rouvrir.
+   */
+  const [peekHeight, setPeekHeight] = useState(96);
+  const [sheetCollapsed, setSheetCollapsed] = useState(false);
+  const sheetOffset = useRef(new Animated.Value(0)).current;
+  const collapsedOffset = Math.max(0, sheetHeight - peekHeight);
+  const collapsedRef = useRef(false);
+  const collapsedOffsetRef = useRef(collapsedOffset);
+  collapsedOffsetRef.current = collapsedOffset;
+
+  const snapSheet = useCallback(
+    (collapse: boolean) => {
+      collapsedRef.current = collapse;
+      setSheetCollapsed(collapse);
+      Animated.spring(sheetOffset, {
+        toValue: collapse ? collapsedOffsetRef.current : 0,
+        useNativeDriver: true,
+        bounciness: 0,
+        speed: 16,
+      }).start();
+    },
+    [sheetOffset],
+  );
+
+  const sheetPan = useMemo(
+    () =>
+      PanResponder.create({
+        // Le geste ne prend la main que s'il est franchement vertical : un
+        // appui sur la poignée reste un appui.
+        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dy) > 6 && Math.abs(g.dy) > Math.abs(g.dx),
+        onPanResponderMove: (_, g) => {
+          const base = collapsedRef.current ? collapsedOffsetRef.current : 0;
+          const next = Math.min(collapsedOffsetRef.current, Math.max(0, base + g.dy));
+          sheetOffset.setValue(next);
+        },
+        onPanResponderRelease: (_, g) => {
+          if (g.dy > 40 || g.vy > 0.5) snapSheet(true);
+          else if (g.dy < -40 || g.vy < -0.5) snapSheet(false);
+          else snapSheet(collapsedRef.current);
+        },
+        onPanResponderTerminate: () => snapSheet(collapsedRef.current),
+      }),
+    [sheetOffset, snapSheet],
+  );
+
+  // La hauteur de la feuille change (chargement, liste vide…) : la position
+  // repliée suit, sans saut.
+  useEffect(() => {
+    if (collapsedRef.current) sheetOffset.setValue(collapsedOffset);
+  }, [collapsedOffset, sheetOffset]);
+
+  /** Ce que la feuille cache réellement de la carte, pour cadrer la caméra. */
+  const visibleSheetHeight = sheetCollapsed ? peekHeight : sheetHeight;
 
   /**
    * La recherche part d'une origine **ancrée**, pas du point brut.
@@ -261,6 +321,8 @@ export default function CarteScreen() {
     (garage: GarageSummary) => {
       void Haptics.selectionAsync();
       setSelectedId(garage.id);
+      // La vignette du garage est dans la feuille : repliée, on la rouvre.
+      if (collapsedRef.current) snapSheet(false);
       // Regarder un garage, c'est regarder ailleurs que soi : laisser le suivi
       // actif ramènerait la caméra sur l'utilisateur au bout de quinze mètres,
       // en emportant le garage qu'on vient d'ouvrir.
@@ -272,7 +334,7 @@ export default function CarteScreen() {
         carouselRef.current?.scrollTo({ x: index * (CARD_WIDTH + CARD_GAP), animated: true });
       }
     },
-    [mapped],
+    [mapped, snapSheet],
   );
 
   const openGarage = useCallback(
@@ -282,15 +344,6 @@ export default function CarteScreen() {
     },
     [router],
   );
-
-  const toggleTilt = useCallback(() => {
-    void Haptics.selectionAsync();
-    setTilted((current) => {
-      const next = !current;
-      mapRef.current?.setTilted(next);
-      return next;
-    });
-  }, []);
 
   const recenter = useCallback(() => {
     if (!origin) return;
@@ -401,7 +454,7 @@ export default function CarteScreen() {
         // La bulle du garage sélectionné monte au-dessus de son écusson : on
         // réserve sa hauteur pour qu'elle ne passe pas sous la recherche.
         paddingTop={chromeHeight + CALLOUT_ALLOWANCE}
-        paddingBottom={sheetHeight}
+        paddingBottom={visibleSheetHeight}
         onPress={() => setSelectedId(null)}
         onUserGesture={releaseFollow}
         onReady={handleMapReady}
@@ -593,12 +646,16 @@ export default function CarteScreen() {
             keyboardShouldPersistTaps="handled"
             // Rembourrage vertical : sans lui le `ScrollView` rogne l'ombre des
             // puces au ras de leur boîte, et le décollement disparaît.
+            // Pleine largeur d'écran : la rangée sort de la marge et file
+            // jusqu'au bord. Une puce coupée par le bord de l'écran dit qu'il
+            // y a une suite à faire défiler ; coupée par la marge, elle avait
+            // l'air tronquée.
             contentContainerStyle={{
               gap: theme.space.md,
-              paddingRight: theme.space.lg,
+              paddingHorizontal: theme.space.lg,
               paddingVertical: 4,
             }}
-            style={{ marginVertical: -4 }}
+            style={{ marginVertical: -4, marginHorizontal: -theme.space.lg }}
           >
             <Chip
               label={t('map.filterCertified')}
@@ -632,17 +689,18 @@ export default function CarteScreen() {
         </View>
       </SafeAreaView>
 
-      <View style={[styles.sideControls, { bottom: sheetHeight + theme.space.lg }]}>
-        <Pressable
-          onPress={toggleTilt}
-          accessibilityRole="button"
-          accessibilityLabel={tilted ? t('map.tiltFlat') : t('map.tiltTilted')}
-          accessibilityState={{ selected: tilted }}
-          style={[styles.sideButton, { backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadow }]}
-        >
-          <TiltIcon color={theme.colors.ink} tilted={tilted} />
-        </Pressable>
-
+      {/*
+        Colonne flottante : recentrage puis SOS, alignés sur le même axe. Le
+        bouton d'inclinaison 3D est retiré — personne ne s'en servait. Elle
+        suit la feuille quand on la replie, pour rester juste au-dessus.
+      */}
+      <Animated.View
+        pointerEvents="box-none"
+        style={[
+          styles.sideControls,
+          { bottom: sheetHeight + theme.space.lg, transform: [{ translateY: sheetOffset }] },
+        ]}
+      >
         {/*
           Le bouton porte l'état du suivi, il ne se contente pas de le
           déclencher. Rempli en jaune = la carte vous suit ; blanc = elle est
@@ -685,9 +743,18 @@ export default function CarteScreen() {
             }
           />
         </Pressable>
-      </View>
 
-      <View
+        {/*
+          Le SOS a quitté le pied de la feuille : flottant, il reste visible
+          que la feuille soit ouverte ou repliée.
+        */}
+        <SosFab
+          accessibilityLabel={`${t('sos.title')}. ${t('sos.subtitle')}`}
+          onPress={() => sosEntry.start()}
+        />
+      </Animated.View>
+
+      <Animated.View
         onLayout={onSheetLayout}
         style={[
           styles.sheet,
@@ -697,21 +764,37 @@ export default function CarteScreen() {
             borderTopRightRadius: theme.radius.sheet,
             shadowColor: theme.colors.shadow,
             ...theme.elevation.e4,
+            transform: [{ translateY: sheetOffset }],
           },
         ]}
       >
-        <View style={{ alignItems: 'center', paddingVertical: theme.space.md }}>
-          <View
-            style={{
-              width: 36,
-              height: 4,
-              borderRadius: theme.radius.pill,
-              backgroundColor: theme.colors.fieldBorder,
-            }}
-          />
-        </View>
+        {/*
+          Tête de la feuille : poignée et position. C'est elle qu'on tire vers
+          le bas pour replier et vers le haut pour rouvrir, et c'est elle qui
+          reste visible une fois repliée — la feuille ne descend jamais à fond,
+          on peut toujours la relever.
+        */}
+        <View
+          {...sheetPan.panHandlers}
+          onLayout={(event) => setPeekHeight(event.nativeEvent.layout.height)}
+          style={{ paddingHorizontal: theme.space.lg, paddingBottom: theme.space.lg }}
+        >
+          <Pressable
+            onPress={() => snapSheet(!sheetCollapsed)}
+            accessibilityRole="button"
+            accessibilityLabel={t(sheetCollapsed ? 'map.sheetExpand' : 'map.sheetCollapse')}
+            style={{ alignItems: 'center', justifyContent: 'center', height: 28 }}
+          >
+            <View
+              style={{
+                width: 40,
+                height: 5,
+                borderRadius: theme.radius.pill,
+                backgroundColor: theme.colors.fieldBorder,
+              }}
+            />
+          </Pressable>
 
-        <View style={{ paddingHorizontal: theme.space.lg, gap: theme.space.lg }}>
           <PositionRow
             addressLabel={geocodedLabel}
             origin={origin}
@@ -719,6 +802,9 @@ export default function CarteScreen() {
             accuracyM={accuracyM}
             onRetry={retry}
           />
+        </View>
+
+        <View style={{ paddingHorizontal: theme.space.lg, paddingBottom: theme.space.lg }}>
 
           <View style={{ height: CARD_ROW_HEIGHT, justifyContent: 'center' }}>
             {loadingCards ? (
@@ -777,19 +863,7 @@ export default function CarteScreen() {
           </View>
         </View>
 
-        <View style={{ padding: theme.space.lg }}>
-          {/*
-            Le SOS ne mène plus droit au formulaire : `useSosEntry` demande
-            d'abord au serveur si une demande est déjà ouverte, et rouvre
-            l'écran correspondant à son avancement le cas échéant.
-          */}
-          <SosButton
-            title={t('sos.title')}
-            subtitle={t('sos.subtitle')}
-            onPress={() => sosEntry.start()}
-          />
-        </View>
-      </View>
+      </Animated.View>
 
       {/*
         Posé en dernier, donc au-dessus de tout : il masque la carte tant
@@ -1025,7 +1099,7 @@ const styles = StyleSheet.create({
   scrim: { position: 'absolute', top: 0, left: 0, right: 0 },
   chrome: { position: 'absolute', top: 0, left: 0, right: 0 },
   centered36: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  sideControls: { position: 'absolute', right: space.lg, gap: space.md },
+  sideControls: { position: 'absolute', right: space.lg, gap: space.lg, alignItems: 'center' },
   sideButton: {
     width: mapControlSize,
     height: mapControlSize,
