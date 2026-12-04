@@ -202,7 +202,7 @@ export function AwaitingGarage({
             padding: theme.space.md,
           }}
         >
-          <ShieldLockIcon color={theme.colors.primary} size={18} />
+          <ShieldLockIcon color={theme.colors.primaryText} size={18} />
           <Text variant="body" tone="secondary" style={{ flex: 1 }}>
             {t('awaiting.masked')}
           </Text>
@@ -281,7 +281,7 @@ function Step({
           </ChamferView>
         ) : state === 'current' ? (
           <View style={{ height: 18, justifyContent: 'center' }}>
-            <BlinkingDot size={10} color={theme.colors.primary} />
+            <BlinkingDot size={10} color={theme.colors.primaryText} />
           </View>
         ) : (
           <View

@@ -569,7 +569,7 @@ function WelcomeStep({
                 style={{ flexDirection: 'row', gap: theme.space.md, alignItems: 'flex-start' }}
               >
                 <View style={{ paddingTop: 1 }}>
-                  {point.icon({ color: theme.colors.primary, size: 20 })}
+                  {point.icon({ color: theme.colors.primaryText, size: 20 })}
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text variant="h3">{point.title}</Text>
@@ -1215,7 +1215,7 @@ function AccountGate({ onBack, onSignIn }: { onBack: () => void; onSignIn: () =>
           gap: theme.space.lg,
         }}
       >
-        <ShieldLockIcon color={theme.colors.primary} size={36} />
+        <ShieldLockIcon color={theme.colors.primaryText} size={36} />
 
         <Text variant="h1" style={{ textAlign: 'center' }}>
           {t('auth.required')}

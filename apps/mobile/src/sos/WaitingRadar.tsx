@@ -161,8 +161,8 @@ export function WaitingRadar({ certified, animated, size = 216 }: WaitingRadarPr
 
         {animated ? (
           <>
-            <Ripple value={waveA} color={theme.colors.primary} />
-            <Ripple value={waveB} color={theme.colors.primary} />
+            <Ripple value={waveA} color={theme.colors.primaryText} />
+            <Ripple value={waveB} color={theme.colors.primaryText} />
           </>
         ) : null}
 

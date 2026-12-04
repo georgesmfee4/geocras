@@ -49,7 +49,7 @@ export function SessionBanner({ paused }: { paused: boolean }) {
           }}
         />
       ) : (
-        <BlinkingDot size={8} color={theme.colors.primary} />
+        <BlinkingDot size={8} color={theme.colors.primaryText} />
       )}
 
       <Text variant="overline" tone={paused ? 'secondary' : 'primary'} numberOfLines={1}>

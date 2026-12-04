@@ -574,7 +574,7 @@ export default function ResultatsScreen() {
             }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.md }}>
-              <ActivityIndicator color={theme.colors.primary} />
+              <ActivityIndicator color={theme.colors.primaryText} />
               <Text variant="h3" style={{ flex: 1 }}>
                 {t('results.searching')}
               </Text>

@@ -227,7 +227,7 @@ export default function SuiviScreen() {
           gap: theme.space.md,
         }}
       >
-        <ActivityIndicator color={theme.colors.primary} />
+        <ActivityIndicator color={theme.colors.primaryText} />
         <Text variant="body" tone="secondary">
           {t('awaiting.loading')}
         </Text>

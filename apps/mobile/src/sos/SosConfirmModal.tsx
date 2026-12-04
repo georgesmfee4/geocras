@@ -310,7 +310,7 @@ function ConfirmSheet({
               padding: theme.space.md,
             }}
           >
-            <AlertIcon color={theme.colors.primary} size={18} />
+            <AlertIcon color={theme.colors.primaryText} size={18} />
             <View style={{ flex: 1, gap: 4 }}>
               <Text variant="h3" tone="primary">
                 {t('confirm.irreversible')}

@@ -90,7 +90,7 @@ export default function SosListScreen() {
       >
         {jobs.isLoading ? (
           <View style={{ paddingVertical: theme.space.xxxl, alignItems: 'center' }}>
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={theme.colors.primaryText} />
           </View>
         ) : null}
 

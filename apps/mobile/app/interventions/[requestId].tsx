@@ -173,7 +173,7 @@ export default function JobDetailScreen() {
         <BackButton />
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: theme.space.md }}>
           {jobs.isLoading ? (
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={theme.colors.primaryText} />
           ) : (
             /*
               La demande a quitté la file pendant qu'on la regardait : le client

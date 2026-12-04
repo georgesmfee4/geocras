@@ -233,6 +233,7 @@ export default function SecuriteScreen() {
             <View
               style={{
                 backgroundColor: theme.colors.surface,
+                borderRadius: theme.radius.sm,
                 borderWidth: 1,
                 borderColor: theme.colors.rule,
                 padding: theme.space.lg,
@@ -311,7 +312,7 @@ export default function SecuriteScreen() {
                   opacity: pressed ? 0.6 : 1,
                 })}
               >
-                <PhoneIcon color={theme.colors.primary} size={17} />
+                <PhoneIcon color={theme.colors.primaryText} size={17} />
                 <Text variant="label" tone="primary">
                   {t('security.report')}
                 </Text>
@@ -359,6 +360,7 @@ function ContactRow({
       style={{
         marginHorizontal: theme.space.lg,
         backgroundColor: theme.colors.surface,
+        borderRadius: theme.radius.sm,
         borderWidth: 1,
         borderColor: theme.colors.rule,
       }}

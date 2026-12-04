@@ -318,6 +318,7 @@ function OngoingCard({ request, onPress }: { request: HistoryRequest; onPress: (
       <View
         style={{
           backgroundColor: theme.colors.surface,
+          borderRadius: theme.radius.sm,
           borderWidth: 1,
           borderColor: theme.colors.rule,
           borderLeftWidth: 3,

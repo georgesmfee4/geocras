@@ -136,7 +136,7 @@ export function PhotoField({ uri, state, onChange }: PhotoFieldProps) {
           hitSlop={12}
           style={{ padding: theme.space.sm }}
         >
-          <TrashIcon color={theme.colors.primary} />
+          <TrashIcon color={theme.colors.primaryText} />
         </Pressable>
       </View>
     );

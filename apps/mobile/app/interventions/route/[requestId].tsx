@@ -291,7 +291,7 @@ export default function JobRouteScreen() {
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           {jobs.isLoading ? (
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={theme.colors.primaryText} />
           ) : (
             <Text variant="body" tone="secondary">
               {t('jobs.gone')}

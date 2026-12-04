@@ -137,7 +137,7 @@ export function CommitmentRow({ job, onPress }: CommitmentRowProps) {
                 <Text variant="labelSm" tone="primary" numberOfLines={1}>
                   {t(ACTION_LABELS[action])}
                 </Text>
-                <ChevronRightSmallIcon color={theme.colors.primary} size={15} />
+                <ChevronRightSmallIcon color={theme.colors.primaryText} size={15} />
               </>
             ) : (
               /*

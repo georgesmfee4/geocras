@@ -115,7 +115,7 @@ export function DrivingControls({ phase, onPause, onResume, onStop }: DrivingCon
         accessibilityRole="text"
       >
         {running ? (
-          <BlinkingDot size={8} color={theme.colors.primary} />
+          <BlinkingDot size={8} color={theme.colors.primaryText} />
         ) : (
           /*
             En pause, la pastille reste — mais elle ne clignote plus. Retirer le

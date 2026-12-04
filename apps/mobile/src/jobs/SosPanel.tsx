@@ -407,7 +407,7 @@ function WatchStrip({ open, onPress }: { open: boolean; onPress: () => void }) {
             <Text variant="labelSm" tone="primary">
               {t('jobs.reopenDetection')}
             </Text>
-            <ChevronRightSmallIcon color={theme.colors.primary} size={14} />
+            <ChevronRightSmallIcon color={theme.colors.primaryText} size={14} />
           </View>
         ) : null}
       </View>
