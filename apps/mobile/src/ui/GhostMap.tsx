@@ -1,5 +1,6 @@
 import Svg, { G, Path, Rect } from 'react-native-svg';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { fixedColors } from '../theme/tokens';
 
 export type GhostMapProps = {
   /** Opacité globale : 10 % sur le splash, 12 % sur l'en-tête de profil. */
@@ -23,7 +24,7 @@ export type GhostMapProps = {
  * `preserveAspectRatio="none"` : le filigrane s'étire pour couvrir n'importe
  * quel format sans laisser de bande vide.
  */
-export function GhostMap({ opacity = 0.1, color = '#FFFFFF', style }: GhostMapProps) {
+export function GhostMap({ opacity = 0.1, color = fixedColors.onBrand, style }: GhostMapProps) {
   return (
     <Svg
       style={[StyleSheet.absoluteFill, style]}

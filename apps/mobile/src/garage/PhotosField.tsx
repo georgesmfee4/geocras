@@ -154,7 +154,7 @@ export function PhotosField({
                 backgroundColor: theme.colors.overlay,
               }}
             >
-              <TrashIcon color="#FFFFFF" size={14} />
+              <TrashIcon color={theme.colors.onPrimary} size={14} />
             </Pressable>
           </View>
         ))}

@@ -195,7 +195,7 @@ function TierCard({
             justifyContent: 'center',
           }}
         >
-          <Icon color={tier.id === 'gold' ? theme.colors.onHighlight : '#FFFFFF'} size={20} />
+          <Icon color={tier.id === 'gold' ? theme.colors.onHighlight : theme.colors.onPrimary} size={20} />
         </ChamferView>
 
         <View style={{ flex: 1 }}>

@@ -148,7 +148,7 @@ export function JobPhotos({ photos, label }: JobPhotosProps) {
                 height: 2,
                 width: position === index ? 20 : 8,
                 backgroundColor:
-                  position === index ? theme.colors.surface : 'rgba(255,255,255,0.45)',
+                  position === index ? theme.colors.surface : theme.colors.onHeroTertiary,
               }}
             />
           ))}

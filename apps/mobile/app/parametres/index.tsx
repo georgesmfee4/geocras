@@ -303,7 +303,7 @@ function ThemeDot({ mode, color }: { mode: ThemePreference; color: string }) {
 
   // `color` vaut blanc quand le segment est actif : la pastille suit alors le
   // libellé plutôt que de garder sa teinte propre.
-  const active = color === '#FFFFFF';
+  const active = color === theme.colors.onPrimary;
   const day = active ? color : theme.colors.userPosition;
   const night = active ? color : theme.colors.ink;
 

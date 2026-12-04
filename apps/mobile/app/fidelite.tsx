@@ -295,7 +295,7 @@ function Balance({ summary }: { summary: LoyaltySummary }) {
 
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: theme.space.sm }}>
         {/* Le solde est la donnée mesurée par excellence : mono, et grand. */}
-        <Text variant="mono" style={{ fontSize: 40, lineHeight: 46 }}>
+        <Text variant="dataHero">
           {groupThousands(summary.balance)}
         </Text>
         <Text variant="monoStrong" tone="secondary" style={{ paddingBottom: 8 }}>
@@ -326,7 +326,7 @@ function Balance({ summary }: { summary: LoyaltySummary }) {
           }}
         >
           <StarIcon
-            color={summary.tier === 'gold' ? theme.colors.onHighlight : '#FFFFFF'}
+            color={summary.tier === 'gold' ? theme.colors.onHighlight : theme.colors.onPrimary}
             size={18}
           />
         </ChamferView>
@@ -379,7 +379,7 @@ function NextTierCard({ summary }: { summary: LoyaltySummary }) {
 
         {next ? (
           <>
-            <View style={{ height: 6, backgroundColor: 'rgba(255,255,255,0.16)' }}>
+            <View style={{ height: 6, backgroundColor: theme.colors.onHeroRule }}>
               <View
                 style={{
                   width: `${Math.round(summary.ratio * 100)}%`,
@@ -443,7 +443,7 @@ function ReferralBlock({ code }: { code: string }) {
           paddingHorizontal: theme.space.lg,
         }}
       >
-        <Text variant="mono" style={{ fontSize: 22, lineHeight: 28, letterSpacing: 3 }}>
+        <Text variant="code">
           {code}
         </Text>
       </View>
@@ -551,7 +551,7 @@ function BadgeTile({ badge }: { badge: Badge }) {
     ? theme.colors.muted
     : badge.tone === 'warning'
       ? theme.colors.onHighlight
-      : '#FFFFFF';
+      : theme.colors.onPrimary;
 
   return (
     <View style={{ width: 104, gap: theme.space.sm, alignItems: 'center' }}>

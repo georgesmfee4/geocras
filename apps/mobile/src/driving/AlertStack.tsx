@@ -192,7 +192,7 @@ function AlertRow({
    * est exactement le jeton qui bascule avec lui.
    */
   const glyphBySeverity: Record<AlertSeverity, string> = {
-    critical: '#FFFFFF',
+    critical: theme.colors.onPrimary,
     warning: theme.colors.onHighlight,
     info: theme.colors.surface,
   };

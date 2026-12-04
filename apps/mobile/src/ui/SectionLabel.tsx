@@ -38,7 +38,7 @@ export function SectionLabel({
       style={{
         width: sectionRule.width,
         height: sectionRule.height,
-        backgroundColor: theme.colors.primary,
+        backgroundColor: theme.colors.primaryVivid,
       }}
     />
   );

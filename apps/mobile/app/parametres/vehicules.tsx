@@ -246,7 +246,7 @@ function VehicleCard({
           }}
         >
           <Icon
-            color={vehicle.isDefault ? theme.colors.onHighlight : '#FFFFFF'}
+            color={vehicle.isDefault ? theme.colors.onHighlight : theme.colors.onPrimary}
             size={24}
           />
         </ChamferView>

@@ -1,6 +1,7 @@
 # GEOCRAS — Design system (proposition, étape 2)
 
-> **Statut : proposition, en attente de validation.** Rien n'est codé.
+> **Statut : validé le 4 décembre 2026** — direction A « Signal », IBM Plex Sans.
+> Fondations codées dans `apps/mobile/src/theme/` (étape 3).
 > Audit préalable : [`docs/refonte-ui/AUDIT_UI.md`](docs/refonte-ui/AUDIT_UI.md).
 > Tous les ratios de contraste ci-dessous ont été calculés (formule WCAG 2.1), pas estimés.
 
@@ -156,7 +157,10 @@ secondaire `#A3ACBC` (7,38 ✓).
 | `caption` | 12 / 16 | 500 | 0,1 | Légendes, aide de champ |
 | `overline` | 11 / 14 | 700 | 1,2, capitales | Libellé de section (avec filet rouge en A) |
 | `dataXl` *(mono)* | 52 / 52 | 600 | −1,6 | Vitesse du mode conduite |
+| `dataHero` *(mono)* | 44 / 48 | 600 | −1,2 | Chiffre-vedette d'un panneau (ETA du suivi, solde de points) |
 | `dataLg` *(mono)* | 30 / 34 | 600 | −0,9 | Compteurs, ETA en grand |
+| `code` *(mono)* | 22 / 28 | 600 | 3 | Code de parrainage |
+| `rank` *(mono)* | 11 / 13 | 600 | 0 | Rang dans une pastille |
 | `data` *(mono)* | 16 / 20 | 600 | −0,2 | Distance, note, ETA en ligne |
 | `dataSm` *(mono)* | **12** / 16 | 500 | 0 | Méta de carte : ★ 4,6 · 1,2 km |
 

@@ -22,7 +22,7 @@ import { GarageMarkers } from '../../../src/map/GarageMarkers';
 import { MapCanvas, type MapCanvasRef } from '../../../src/map/MapCanvas';
 import { UserPuck } from '../../../src/map/UserPuck';
 import { useTheme } from '../../../src/theme/ThemeProvider';
-import { chromeShadow, mapControlSize, MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
+import { radius, chromeShadow, mapControlSize, MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
 import { CarteSkeleton } from '../../../src/screens/CarteSkeleton';
 import { EmptyRadius } from '../../../src/ui/EmptyRadius';
 import { ActiveRequestSearch } from '../../../src/sos/ActiveRequestSearch';
@@ -819,7 +819,7 @@ function ContextLine({
     return (
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
         <View
-          style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: theme.colors.primary }}
+          style={{ width: 8, height: 8, borderRadius: radius.pill, backgroundColor: theme.colors.primary }}
         />
         <Text variant="txt" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
           {errorLabel ?? t('map.loadFailed')}
@@ -919,7 +919,7 @@ function PositionRow({
           style={{
             width: 14,
             height: 14,
-            borderRadius: 7,
+            borderRadius: radius.pill,
             borderWidth: 3,
             borderColor: theme.colors.userPositionDeep,
           }}
@@ -1003,7 +1003,7 @@ const styles = StyleSheet.create({
     minHeight: MIN_TOUCH_TARGET,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 2,
+    borderRadius: radius.xs,
     // Même couche que la recherche et les filtres : tout ce qui flotte sur la
     // carte porte la même ombre, sinon la hiérarchie se lit de travers.
     ...chromeShadow,

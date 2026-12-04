@@ -367,7 +367,7 @@ function OngoingCard({ request, onPress }: { request: HistoryRequest; onPress: (
             <Text variant="btn" tone="inverse">
               {t('history.resume')}
             </Text>
-            <ChevronRightSmallIcon color="#FFFFFF" size={16} />
+            <ChevronRightSmallIcon color={theme.colors.onPrimary} size={16} />
           </ChamferView>
         </Pressable>
       </View>

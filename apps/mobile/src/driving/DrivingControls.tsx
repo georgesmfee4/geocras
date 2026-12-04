@@ -7,6 +7,7 @@ import { size } from '../theme/sizes';
 import { BlinkingDot } from '../ui/BlinkingDot';
 import { ChamferView } from '../ui/ChamferView';
 import { Text } from '../ui/Text';
+import { radius } from '../theme/tokens';
 
 /**
  * Côté des deux boutons carrés.
@@ -126,7 +127,7 @@ export function DrivingControls({ phase, onPause, onResume, onStop }: DrivingCon
             style={{
               width: 8,
               height: 8,
-              borderRadius: 4,
+              borderRadius: radius.pill,
               backgroundColor: theme.colors.muted,
             }}
           />
@@ -167,7 +168,7 @@ export function DrivingControls({ phase, onPause, onResume, onStop }: DrivingCon
             style={{
               width: 18,
               height: 18,
-              backgroundColor: '#FFFFFF',
+              backgroundColor: theme.colors.onPrimary,
               marginRight: 2,
               marginBottom: 2,
             }}

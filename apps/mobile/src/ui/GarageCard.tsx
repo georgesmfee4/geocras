@@ -6,6 +6,7 @@ import { useTheme } from '../theme/ThemeProvider';
 import { ChamferView } from './ChamferView';
 import { GarageThumb } from './GarageThumb';
 import { Text } from './Text';
+import { radius, fixedColors } from '../theme/tokens';
 
 export type GarageCardProps = {
   garage: GarageSummary;
@@ -76,7 +77,7 @@ export function GarageCard({ garage, onPress, width = 250, selected = false }: G
           style={{ position: 'absolute', top: 0, left: 0, width: 18, height: 18 }}
           contentStyle={{ width: 18, height: 18, alignItems: 'center', justifyContent: 'center' }}
         >
-          <Text variant="numSm" tone="inverse" style={{ fontSize: 10, lineHeight: 13 }}>
+          <Text variant="rank" tone="inverse">
             {garage.rank}
           </Text>
         </ChamferView>
@@ -122,7 +123,7 @@ function CertifiedTick({ color }: { color: string }) {
       style={{
         width: 15,
         height: 15,
-        borderRadius: 2,
+        borderRadius: radius.xs,
         backgroundColor: color,
         alignItems: 'center',
         justifyContent: 'center',
@@ -132,7 +133,7 @@ function CertifiedTick({ color }: { color: string }) {
         <Path
           d="M5 12.5l4.5 4.5L19 7"
           fill="none"
-          stroke="#FFFFFF"
+          stroke={fixedColors.onBrand}
           strokeWidth={3.5}
           strokeLinecap="round"
           strokeLinejoin="round"

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
-import { mapColors } from '../theme/tokens';
+import { radius, mapPalette } from '../theme/tokens';
 import { GhostMap } from '../ui/GhostMap';
 import { Skeleton } from '../ui/Skeleton';
 import { Wordmark } from '../ui/Text';
@@ -25,7 +25,7 @@ export type CarteSkeletonProps = {
  * la carte prend le relais, rien ne bouge — le wordmark, la barre de recherche
  * et le bouton SOS sont déjà à leur place définitive.
  *
- * Le fond reprend `mapColors.land` et non la couleur de fond de l'app : c'est
+ * Le fond reprend `mapPalette[scheme].land` et non la couleur de fond de l'app : c'est
  * la teinte qu'aura la carte une fois chargée, donc la substitution ne produit
  * aucun changement de valeur.
  */
@@ -34,7 +34,7 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
 
   return (
     <View
-      style={[StyleSheet.absoluteFill, { backgroundColor: mapColors.land }]}
+      style={[StyleSheet.absoluteFill, { backgroundColor: mapPalette[theme.scheme].land }]}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
@@ -62,7 +62,7 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
           <Skeleton width="100%" height={48} />
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-            <Skeleton width={8} height={8} style={{ borderRadius: 4 }} />
+            <Skeleton width={8} height={8} style={{ borderRadius: radius.pill }} />
             <Skeleton width={188} height={14} />
           </View>
 

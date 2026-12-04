@@ -2,7 +2,7 @@ import { Pressable, View } from 'react-native';
 import { VEHICLE_LABELS, type Vehicle } from '@geocras/shared';
 import { useI18n } from '../i18n/I18nProvider';
 import { useTheme } from '../theme/ThemeProvider';
-import { MIN_TOUCH_TARGET } from '../theme/tokens';
+import { radius, MIN_TOUCH_TARGET } from '../theme/tokens';
 import { ChamferView } from '../ui/ChamferView';
 import { CarIcon, CheckIcon, MotoIcon, TruckIcon, VehicleOtherIcon } from '../ui/icons';
 import { PlateTag } from '../ui/PlateTag';
@@ -165,7 +165,7 @@ function Row({
         style={{
           width: 22,
           height: 22,
-          borderRadius: 11,
+          borderRadius: radius.pill,
           alignItems: 'center',
           justifyContent: 'center',
           backgroundColor: active ? theme.colors.ink : 'transparent',

@@ -1,5 +1,6 @@
 import Svg, { Circle, Ellipse, G, Line, Path, Rect } from 'react-native-svg';
 import { STAR_PATH } from './Stars';
+import { fixedColors } from '../theme/tokens';
 
 /**
  * Icônes de l'interface.
@@ -540,7 +541,7 @@ export function MapTabIcon({ color, size = 22, active = false }: TabIconProps) {
         cx={12}
         cy={9.4}
         r={2.9}
-        fill={active ? '#FFFFFF' : 'none'}
+        fill={active ? fixedColors.onBrand : 'none'}
         stroke={active ? 'none' : color}
         strokeWidth={2}
       />
@@ -598,10 +599,10 @@ export function DrivingTabIcon({ color, size = 22, active = false }: TabIconProp
         <>
           {/* En plein, le moyeu et les branches sont évidés : la forme se lit
               en négatif, ce qui garde le volant reconnaissable sans surcharger. */}
-          <Circle cx={12} cy={15.6} r={2.1} fill="#FFFFFF" />
+          <Circle cx={12} cy={15.6} r={2.1} fill={fixedColors.onBrand} />
           <Path
             d="M12 17.7v4.5M9.9 14.6L3.9 12.9M14.1 14.6l6-1.7"
-            stroke="#FFFFFF"
+            stroke={fixedColors.onBrand}
             strokeWidth={1.9}
             strokeLinecap="round"
           />

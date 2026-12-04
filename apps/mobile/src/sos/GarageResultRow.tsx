@@ -114,7 +114,7 @@ export function GarageResultRow({
               justifyContent: 'center',
             }}
           >
-            <Text variant="monoStrong" tone="inverse" style={{ fontSize: 10, lineHeight: 13 }}>
+            <Text variant="rank" tone="inverse">
               {garage.rank}
             </Text>
           </ChamferView>

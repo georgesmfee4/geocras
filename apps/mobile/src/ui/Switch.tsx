@@ -93,7 +93,7 @@ export function Switch({ value, onValueChange, disabled = false, accessibilityLa
             width: KNOB,
             height: KNOB,
             marginLeft: INSET,
-            backgroundColor: value ? '#FFFFFF' : theme.colors.muted,
+            backgroundColor: value ? theme.colors.onPrimary : theme.colors.muted,
             transform: [
               {
                 translateX: slide.interpolate({

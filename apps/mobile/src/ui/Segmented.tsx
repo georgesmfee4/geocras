@@ -52,7 +52,7 @@ export function Segmented<T extends string>({
         const active = option.value === value;
         // Sur l'aplat rouge, tout passe en blanc — y compris la pastille, qui
         // perdrait sa lisibilité en gardant sa couleur propre.
-        const contentColor = active ? '#FFFFFF' : theme.colors.ink;
+        const contentColor = active ? theme.colors.onPrimary : theme.colors.ink;
 
         return (
           <Pressable

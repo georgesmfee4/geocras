@@ -35,12 +35,14 @@ Utiliser `<ChamferView>` — ne pas réimplémenter.
 ### 2. Le chiffre en mono
 **IBM Plex Mono** pour TOUTE donnée mesurée : distances, ETA, vitesse, notes, points,
 plaques, précision GPS, horodatages, numéros de version. **IBM Plex Sans** pour tout le
-reste. Jamais l'inverse. Passer par `<Text variant="mono|monoSmall|monoStrong|speed|footnote">`,
+reste. Jamais l'inverse. Passer par `<Text variant="data|dataSm|dataLg|dataXl|dataHero">`,
 qui active `tabular-nums` automatiquement.
 
-> **Migration en cours.** La famille sans était Inter jusqu'ici. Les deux polices sont
-> chargées le temps que les écrans basculent : un écran non repris s'affiche encore en
-> Inter, ce n'est pas un défaut mais une étape. Inter partira à la fin de la passe.
+> **Refonte (déc. 2026).** Inter et Bebas Neue sont retirées : seules IBM Plex Sans
+> (400/500/600/700) et IBM Plex Mono (500/600) sont embarquées. L'échelle de référence est
+> `scale` dans `src/theme/typography.ts` (`display`, `h1`–`h3`, `body`, `label`, `overline`,
+> `data*`…). Les anciens noms (`txt`, `h2b`, `numSm`…) sont des alias dépréciés, retirés
+> écran par écran. Voir `DESIGN_SYSTEM.md`.
 
 ### 3. Le blanc chaud
 Pas de gris bleuté. Fond `#F6F4EF`, encre `#1C1A17`.
@@ -57,21 +59,24 @@ Elle vit dans [`apps/mobile/src/theme/tokens.ts`](apps/mobile/src/theme/tokens.t
 
 | Rôle | Clair | Sombre |
 |---|---|---|
-| Primaire | `#E53935` | `#E53935` |
-| Primaire foncé | `#C62A26` | `#C62A26` |
+| Primaire (aplats, boutons) | `#D32F2F` | `#D32F2F` |
+| Primaire vif (marqueurs, filet, tracé) | `#E53935` | `#E53935` |
+| Primaire foncé / texte rouge | `#B3261E` / `#C62828` | `#FF6B63` |
 | Teinte primaire | `#FCECEA` | `#2A1513` |
 | Fond | `#F6F4EF` | `#121110` |
 | Surface | `#FFFFFF` | `#1C1A18` |
 | Encre | `#1C1A17` | `#FFFFFF` |
 | Encre secondaire | `#6E6A62` | `#BDB7AB` |
-| Discret | `#A39D91` | `#8C867A` |
+| Discret | `#857F73` | `#8C867A` |
 | Filet | `#E8E4DB` | `#2A2724` |
-| Succès | `#2F8F5B` | `#2F8F5B` |
-| Attention | `#E0A32E` | `#E0A32E` |
-| Position utilisateur | `#2D6FD6` | `#2D6FD6` |
+| Succès (texte) | `#1F7A4D` | `#5BBF8A` |
+| Attention (aplat / texte) | `#E0A32E` / `#9A6200` | `#E0A32E` / `#E8B04A` |
+| Position utilisateur | `#F5B301` | `#F5B301` |
 
 Carte : fond `#EFEBE2`, routes `#FEFBF0` sur casing `#E2DDD1`, eau `#BBD5EA`,
-végétation `#D9E6C8`, bâtiments `#E6E1D6`.
+végétation `#D9E6C8`, bâtiments `#E6E1D6`. Version sombre : `mapPalette.dark` dans les jetons.
+
+Design system complet (contrastes, élévations, carte) : [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
 
 ## Règles de code
 

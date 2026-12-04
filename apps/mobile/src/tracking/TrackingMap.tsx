@@ -7,6 +7,7 @@ import { RouteLine } from '../map/RouteLine';
 import { UserPuck } from '../map/UserPuck';
 import { useTheme } from '../theme/ThemeProvider';
 import { TowTruckIcon } from '../ui/icons';
+import { radius } from '../theme/tokens';
 
 export type TrackingMapProps = {
   /** Lieu de la panne — le point vers lequel tout converge. */
@@ -81,7 +82,7 @@ export function TrackingMap({
             style={{
               width: 38,
               height: 38,
-              borderRadius: 19,
+              borderRadius: radius.pill,
               backgroundColor: theme.colors.primary,
               borderWidth: 3,
               borderColor: theme.colors.surface,

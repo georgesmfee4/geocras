@@ -15,6 +15,7 @@ import { BlinkingDot } from '../ui/BlinkingDot';
 import { AlertIcon, ShieldCheckIcon } from '../ui/icons';
 import { Text } from '../ui/Text';
 import { TrackingProgress } from './TrackingProgress';
+import { radius } from '../theme/tokens';
 
 export type LivePanelProps = {
   status: RequestStatus;
@@ -93,7 +94,7 @@ export function LivePanel({
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: theme.space.lg }}>
         <View style={{ gap: 2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-            <Text variant="lblb" style={{ color: 'rgba(255,255,255,0.55)' }}>
+            <Text variant="lblb" style={{ color: theme.colors.onHeroTertiary }}>
               {arrived ? t('live.onSite') : t('live.arrivesIn')}
             </Text>
             {!arrived && connection === 'live' ? (
@@ -101,10 +102,7 @@ export function LivePanel({
             ) : null}
           </View>
 
-          <Text
-            variant="numXl"
-            style={{ color: theme.colors.surface, fontSize: 44, lineHeight: 46 }}
-          >
+          <Text variant="dataHero" style={{ color: theme.colors.surface }}>
             {arrived ? '—' : durationS === null ? '···' : formatRouteDuration(durationS, locale)}
           </Text>
         </View>
@@ -134,11 +132,11 @@ export function LivePanel({
             style={{
               width: 7,
               height: 7,
-              borderRadius: 3.5,
+              borderRadius: radius.pill,
               backgroundColor: stopped ? theme.colors.highlight : theme.colors.success,
             }}
           />
-          <Text variant="txt" style={{ color: 'rgba(255,255,255,0.75)', flex: 1 }}>
+          <Text variant="txt" style={{ color: theme.colors.onHeroSecondary, flex: 1 }}>
             {stopped
               ? t('live.stopped')
               : speedKmh === null
@@ -164,7 +162,7 @@ export function LivePanel({
       ) : null}
 
       {route && !route.fromLive && !arrived ? (
-        <Text variant="txt" style={{ color: 'rgba(255,255,255,0.6)' }}>
+        <Text variant="txt" style={{ color: theme.colors.onHeroSecondary }}>
           {t('live.notMovingYet')}
         </Text>
       ) : null}
@@ -182,7 +180,7 @@ export function LivePanel({
           alignItems: 'center',
           gap: theme.space.md,
           borderTopWidth: 1,
-          borderTopColor: 'rgba(255,255,255,0.14)',
+          borderTopColor: theme.colors.onHeroRule,
           paddingTop: theme.space.md,
         }}
       >
@@ -190,8 +188,8 @@ export function LivePanel({
           style={{
             width: 40,
             height: 40,
-            borderRadius: 20,
-            backgroundColor: 'rgba(255,255,255,0.12)',
+            borderRadius: radius.pill,
+            backgroundColor: theme.colors.onHeroRule,
             alignItems: 'center',
             justifyContent: 'center',
           }}
@@ -206,8 +204,8 @@ export function LivePanel({
             {mechanic?.fullName ?? garageName ?? '—'}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
-            <ShieldCheckIcon color="rgba(255,255,255,0.55)" size={12} />
-            <Text variant="txt" numberOfLines={1} style={{ color: 'rgba(255,255,255,0.6)' }}>
+            <ShieldCheckIcon color={theme.colors.onHeroTertiary} size={12} />
+            <Text variant="txt" numberOfLines={1} style={{ color: theme.colors.onHeroSecondary }}>
               {garageName ?? '—'}
             </Text>
           </View>
@@ -222,7 +220,7 @@ function Row({ label, value }: { label: string; value: string }) {
 
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-      <Text variant="lblb" style={{ color: 'rgba(255,255,255,0.55)', width: 66 }}>
+      <Text variant="lblb" style={{ color: theme.colors.onHeroTertiary, width: 66 }}>
         {label}
       </Text>
       <Text variant="num" style={{ color: theme.colors.surface }}>

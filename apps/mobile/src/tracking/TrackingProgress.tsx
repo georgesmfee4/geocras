@@ -59,7 +59,7 @@ export function TrackingProgress({ status, clientArrived }: TrackingProgressProp
                   justifyContent: 'center',
                   backgroundColor: done ? theme.colors.primary : 'transparent',
                   borderWidth: done ? 0 : 1.5,
-                  borderColor: 'rgba(255,255,255,0.35)',
+                  borderColor: theme.colors.onHeroTrack,
                 }}
               >
                 {done ? <CheckIcon color={theme.colors.surface} size={10} /> : null}
@@ -73,7 +73,7 @@ export function TrackingProgress({ status, clientArrived }: TrackingProgressProp
                     flex: 1,
                     height: 1.5,
                     backgroundColor:
-                      index < reached ? theme.colors.primary : 'rgba(255,255,255,0.22)',
+                      index < reached ? theme.colors.primary : theme.colors.onHeroTrack,
                   }}
                 />
               ) : null}
@@ -83,7 +83,7 @@ export function TrackingProgress({ status, clientArrived }: TrackingProgressProp
               variant="lblb"
               numberOfLines={2}
               style={{
-                color: active ? theme.colors.surface : 'rgba(255,255,255,0.5)',
+                color: active ? theme.colors.surface : theme.colors.onHeroTertiary,
                 paddingRight: theme.space.sm,
               }}
             >

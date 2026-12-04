@@ -294,7 +294,7 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
                 {initials}
               </Text>
             ) : (
-              <AccountGearIcon color="#FFFFFF" size={34} />
+              <AccountGearIcon color={theme.colors.onPrimary} size={34} />
             )}
           </ChamferView>
 
@@ -393,7 +393,7 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
                   paddingRight: theme.space.xxl,
                 }}
               >
-                <DrivingTabIcon color="#FFFFFF" size={22} />
+                <DrivingTabIcon color={theme.colors.onPrimary} size={22} />
                 <Text variant="btn" tone="inverse" style={{ flex: 1 }}>
                   {t('drawer.startDriving')}
                 </Text>

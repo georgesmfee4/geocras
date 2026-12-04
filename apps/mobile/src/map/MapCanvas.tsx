@@ -131,8 +131,8 @@ export const MapCanvas = forwardRef<MapCanvasRef, MapCanvasProps>(function MapCa
   const cameraRef = useRef<CameraRef>(null);
 
   const mapStyle = useMemo(
-    () => (env.maptilerKey ? buildMapStyle(env.maptilerKey) : null),
-    [],
+    () => (env.maptilerKey ? buildMapStyle(env.maptilerKey, theme.scheme) : null),
+    [theme.scheme],
   );
 
   /**

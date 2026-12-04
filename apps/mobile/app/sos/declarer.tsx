@@ -629,7 +629,7 @@ function WelcomeStep({
               justifyContent: 'center',
             }}
           >
-            {consented ? <CheckIcon color="#FFFFFF" size={14} /> : null}
+            {consented ? <CheckIcon color={theme.colors.onPrimary} size={14} /> : null}
           </View>
 
           <Text variant="txt" style={{ flex: 1 }}>

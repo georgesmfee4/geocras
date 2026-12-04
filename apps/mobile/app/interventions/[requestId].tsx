@@ -25,7 +25,7 @@ import { WaitingClock } from '../../src/jobs/WaitingClock';
 import { useLocation } from '../../src/location/LocationProvider';
 import { usePreferences } from '../../src/settings/preferences';
 import { useTheme } from '../../src/theme/ThemeProvider';
-import { MIN_TOUCH_TARGET } from '../../src/theme/tokens';
+import { radius, MIN_TOUCH_TARGET } from '../../src/theme/tokens';
 import { Callout } from '../../src/ui/Callout';
 import {
   CheckIcon,
@@ -318,7 +318,7 @@ export default function JobDetailScreen() {
                 style={{
                   width: 42,
                   height: 42,
-                  borderRadius: 21,
+                  borderRadius: radius.pill,
                   backgroundColor: theme.colors.primaryTint,
                   alignItems: 'center',
                   justifyContent: 'center',

@@ -36,7 +36,7 @@ import { useTrackingStore } from '../../../src/stores/tracking';
 import { ProximitySheet } from '../../../src/tracking/ProximitySheet';
 import { useProximity } from '../../../src/tracking/useProximity';
 import { useTheme } from '../../../src/theme/ThemeProvider';
-import { MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
+import { radius, MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
 import { Marker } from '@maplibre/maplibre-react-native';
 import {
   AlertIcon,
@@ -339,7 +339,7 @@ export default function JobRouteScreen() {
             style={{
               width: 22,
               height: 22,
-              borderRadius: 11,
+              borderRadius: radius.pill,
               backgroundColor: theme.colors.primary,
               borderWidth: 3,
               borderColor: theme.colors.surface,
@@ -452,7 +452,7 @@ export default function JobRouteScreen() {
         >
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: theme.space.lg }}>
             <View style={{ gap: 2 }}>
-              <Text variant="lblb" style={{ color: 'rgba(255,255,255,0.55)' }}>
+              <Text variant="lblb" style={{ color: theme.colors.onHeroTertiary }}>
                 {t('jobs.timeToArrive')}
               </Text>
               {/*
@@ -460,7 +460,7 @@ export default function JobRouteScreen() {
                 c'est celui que le garagiste lit en conduisant, et celui qu'il
                 annonce au téléphone.
               */}
-              <Text variant="numXl" style={{ color: theme.colors.surface, fontSize: 44, lineHeight: 46 }}>
+              <Text variant="dataHero" style={{ color: theme.colors.surface }}>
                 {leg ? formatRouteDuration(leg.durationS, locale) : '—'}
               </Text>
             </View>
@@ -495,7 +495,7 @@ export default function JobRouteScreen() {
           ) : null}
 
           {!origin ? (
-            <Text variant="txt" style={{ color: 'rgba(255,255,255,0.6)' }}>
+            <Text variant="txt" style={{ color: theme.colors.onHeroSecondary }}>
               {t('jobs.waitingGps')}
             </Text>
           ) : null}
@@ -576,7 +576,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-      <Text variant="lblb" style={{ color: 'rgba(255,255,255,0.55)', width: 74 }}>
+      <Text variant="lblb" style={{ color: theme.colors.onHeroTertiary, width: 74 }}>
         {label}
       </Text>
       <Text variant="num" style={{ color: theme.colors.surface }}>

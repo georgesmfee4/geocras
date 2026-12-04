@@ -14,7 +14,7 @@ import {
   type TrustedContact,
 } from '../../src/security/trustedContacts';
 import { useTheme } from '../../src/theme/ThemeProvider';
-import { MIN_TOUCH_TARGET } from '../../src/theme/tokens';
+import { radius, MIN_TOUCH_TARGET } from '../../src/theme/tokens';
 import { Accordion } from '../../src/ui/Accordion';
 import { Button } from '../../src/ui/Button';
 import { Callout } from '../../src/ui/Callout';
@@ -241,7 +241,7 @@ export default function SecuriteScreen() {
             >
               <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: theme.space.sm }}>
                 {/* Un décompte d'appareils est une mesure : mono, et grand. */}
-                <Text variant="mono" style={{ fontSize: 28, lineHeight: 32 }}>
+                <Text variant="dataLg">
                   {sessions.isPending ? '—' : sessionCount}
                 </Text>
                 <Text variant="h2b" style={{ flex: 1 }}>
@@ -523,7 +523,7 @@ function SessionRow({ createdAt }: { createdAt: string }) {
         style={{
           width: 6,
           height: 6,
-          borderRadius: 3,
+          borderRadius: radius.pill,
           backgroundColor: theme.colors.success,
         }}
       />

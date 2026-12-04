@@ -101,12 +101,12 @@ export function SaveChip({ state, onPress }: { state: SaveState; onPress: () => 
           {state === 'saving' ? (
             <ActivityIndicator size="small" color={theme.colors.onHighlight} />
           ) : saved ? (
-            <CheckIcon color="#FFFFFF" size={15} />
+            <CheckIcon color={theme.colors.onPrimary} size={15} />
           ) : null}
 
           <Text
             variant="btnSm"
-            style={{ color: saved ? '#FFFFFF' : theme.colors.onHighlight }}
+            style={{ color: saved ? theme.colors.onPrimary : theme.colors.onHighlight }}
           >
             {saved ? t('account.saved') : t('common.save')}
           </Text>

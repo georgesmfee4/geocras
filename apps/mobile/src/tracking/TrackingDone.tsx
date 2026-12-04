@@ -7,6 +7,7 @@ import { Button } from '../ui/Button';
 import { CheckIcon } from '../ui/icons';
 import { SectionLabel } from '../ui/SectionLabel';
 import { Text } from '../ui/Text';
+import { radius } from '../theme/tokens';
 
 export type TrackingDoneProps = {
   detail: RequestDetail | null;
@@ -63,7 +64,7 @@ export function TrackingDone({ detail, onRate, onClose }: TrackingDoneProps) {
             style={{
               width: 56,
               height: 56,
-              borderRadius: 28,
+              borderRadius: radius.pill,
               backgroundColor: theme.colors.success,
               alignItems: 'center',
               justifyContent: 'center',
