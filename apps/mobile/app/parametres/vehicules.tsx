@@ -113,7 +113,7 @@ export default function VehiculesScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {t('settings.vehiclesLead')}
           </Text>
 
@@ -166,7 +166,7 @@ export default function VehiculesScreen() {
               }}
             />
           ) : full ? (
-            <Text variant="txt" tone="muted">
+            <Text variant="body" tone="muted">
               {t('settings.vehicleMax')}
             </Text>
           ) : editing === null ? (
@@ -214,6 +214,7 @@ function VehicleCard({
     <View
       style={{
         backgroundColor: theme.colors.surface,
+        borderRadius: theme.radius.sm,
         borderWidth: 1,
         borderColor: theme.colors.rule,
         borderLeftWidth: 3,
@@ -246,7 +247,7 @@ function VehicleCard({
           }}
         >
           <Icon
-            color={vehicle.isDefault ? theme.colors.onHighlight : '#FFFFFF'}
+            color={vehicle.isDefault ? theme.colors.onHighlight : theme.colors.onPrimary}
             size={24}
           />
         </ChamferView>
@@ -254,10 +255,10 @@ function VehicleCard({
         <View style={{ flex: 1, gap: theme.space.sm }}>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.sm }}>
             <View style={{ flex: 1 }}>
-              <Text variant="h2b" numberOfLines={1}>
+              <Text variant="h3" numberOfLines={1}>
                 {title}
               </Text>
-              <Text variant="numSm" tone="muted">
+              <Text variant="dataSm" tone="muted">
                 {VEHICLE_LABELS[vehicle.type][locale]}
                 {vehicle.year ? ` · ${vehicle.year}` : ''}
               </Text>
@@ -269,7 +270,7 @@ function VehicleCard({
           {vehicle.plate ? (
             <PlateTag plate={vehicle.plate} />
           ) : (
-            <Text variant="txt" tone="muted">
+            <Text variant="body" tone="muted">
               {t('settings.vehicleNoPlate')}
             </Text>
           )}
@@ -295,7 +296,7 @@ function VehicleCard({
             backgroundColor: pressed ? theme.colors.highlightTint : 'transparent',
           })}
         >
-          <Text variant="btnSm">{t('settings.vehicleSetDefault')}</Text>
+          <Text variant="labelSm">{t('settings.vehicleSetDefault')}</Text>
         </Pressable>
       ) : null}
     </View>
@@ -318,7 +319,7 @@ function DefaultBadge() {
         paddingRight: theme.space.md,
       }}
     >
-      <Text variant="lblb" style={{ color: theme.colors.onHighlight }}>
+      <Text variant="overline" style={{ color: theme.colors.onHighlight }}>
         {t('settings.vehicleDefault')}
       </Text>
     </ChamferView>
@@ -347,7 +348,7 @@ function EmptyGarage() {
       }}
     >
       <PlateTag plate="— — —" />
-      <Text variant="txt" tone="muted">
+      <Text variant="body" tone="muted">
         {t('settings.vehiclesNone')}
       </Text>
     </View>
@@ -483,7 +484,7 @@ function VehicleForm({
       {plate.trim().length > 0 ? (
         <View style={{ alignItems: 'center', gap: theme.space.sm }}>
           <PlateTag plate={plate.trim()} size="large" />
-          <Text variant="txt" tone="muted" style={{ textAlign: 'center' }}>
+          <Text variant="body" tone="muted" style={{ textAlign: 'center' }}>
             {t('settings.vehiclePlateHint')}
           </Text>
         </View>
@@ -500,7 +501,7 @@ function VehicleForm({
             opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Text variant="btn" tone="secondary">
+          <Text variant="label" tone="secondary">
             {t('common.cancel')}
           </Text>
         </Pressable>
@@ -540,7 +541,7 @@ function VehicleForm({
             opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Text variant="btn" tone="primary">
+          <Text variant="label" tone="primary">
             {t('settings.vehicleRemove')}
           </Text>
         </Pressable>

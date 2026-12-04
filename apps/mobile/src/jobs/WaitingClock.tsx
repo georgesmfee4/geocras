@@ -24,7 +24,7 @@ export type WaitingClockProps = {
  * client regarde de son côté. Deux implémentations finiraient par diverger
  * d'une seconde, ce qui suffit à faire douter des deux.
  */
-export function WaitingClock({ since, variant = 'num', color }: WaitingClockProps) {
+export function WaitingClock({ since, variant = 'data', color }: WaitingClockProps) {
   const [now, setNow] = useState(() => serverNow());
 
   useEffect(() => {

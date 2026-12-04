@@ -31,7 +31,7 @@ export function GarageMarker({ rank, certified, style }: GarageMarkerProps) {
   const size = certified ? theme.markerSize.certified : theme.markerSize.standard;
   const height = size * 1.18;
 
-  const fill = certified ? theme.colors.primary : theme.colors.surface;
+  const fill = certified ? theme.colors.primaryVivid : theme.colors.surface;
   const stroke = certified ? theme.colors.surface : theme.colors.ink;
   const strokeWidth = certified ? 1.5 : 2;
 
@@ -82,7 +82,7 @@ export function GarageMarker({ rank, certified, style }: GarageMarkerProps) {
             <Path
               d="M7 12.5l3.2 3.2L17 9"
               fill="none"
-              stroke={theme.colors.primary}
+              stroke={theme.colors.primaryVivid}
               strokeWidth={3}
               strokeLinecap="round"
               strokeLinejoin="round"

@@ -75,9 +75,9 @@ export function AuthHero({
       <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
         <Defs>
           <RadialGradient id="authHeroGlow" cx="50%" cy="30%" r="70%">
-            <Stop offset="0" stopColor={theme.colors.primary} stopOpacity={0.26} />
-            <Stop offset="0.62" stopColor={theme.colors.primary} stopOpacity={0.06} />
-            <Stop offset="1" stopColor={theme.colors.primary} stopOpacity={0} />
+            <Stop offset="0" stopColor={theme.colors.primaryVivid} stopOpacity={0.26} />
+            <Stop offset="0.62" stopColor={theme.colors.primaryVivid} stopOpacity={0.06} />
+            <Stop offset="1" stopColor={theme.colors.primaryVivid} stopOpacity={0} />
           </RadialGradient>
         </Defs>
         <Rect x="0" y="0" width="100%" height="100%" fill="url(#authHeroGlow)" />
@@ -133,13 +133,14 @@ export function AuthHero({
 
         <View style={{ alignItems: 'center', gap: theme.space.sm }}>
           <Text
-            variant={compact ? 'h1b' : 'd1b'}
+            variant={compact ? 'h1' : 'display'}
             numberOfLines={1}
             style={{ color: theme.colors.onHero, textAlign: 'center' }}
           >
             {title}
           </Text>
-          <Text style={{ color: theme.colors.onHeroMuted, textAlign: 'center' }} variant="footnote">
+          {/* Une phrase, donc Plex Sans — le mono reste réservé aux données. */}
+          <Text style={{ color: theme.colors.onHeroSecondary, textAlign: 'center' }} variant="body">
             {tagline}
           </Text>
         </View>
@@ -160,7 +161,7 @@ export function AuthHero({
             y1={19}
             x2={100}
             y2={1}
-            stroke={theme.colors.primary}
+            stroke={theme.colors.primaryVivid}
             strokeWidth={2}
             vectorEffect="non-scaling-stroke"
           />

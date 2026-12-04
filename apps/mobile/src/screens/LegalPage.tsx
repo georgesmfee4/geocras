@@ -49,7 +49,7 @@ export function LegalPage({
         }}
         showsVerticalScrollIndicator={false}
       >
-        <Text variant="txt" tone="secondary">
+        <Text variant="body" tone="secondary">
           {intro}
         </Text>
 
@@ -63,7 +63,7 @@ export function LegalPage({
             gap: theme.space.md,
           }}
         >
-          <Text variant="txt" tone="muted">
+          <Text variant="body" tone="muted">
             {t('legal.provisional')}
           </Text>
 
@@ -73,7 +73,7 @@ export function LegalPage({
             hitSlop={8}
             style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
           >
-            <Text variant="btn" tone="primary">
+            <Text variant="label" tone="primary">
               {t('legal.contact')}
             </Text>
           </Pressable>
@@ -105,7 +105,7 @@ export function LegalSection({ label, points }: { label: string; points: readonl
               backgroundColor: theme.colors.ink,
             }}
           />
-          <Text variant="txt" tone="secondary" style={{ flex: 1 }}>
+          <Text variant="body" tone="secondary" style={{ flex: 1 }}>
             {point}
           </Text>
         </View>

@@ -145,10 +145,10 @@ export function FloatingField({
    * grossir à la sélection décalerait le texte saisi d'un demi-point à chaque
    * appui.
    */
-  const border = error ? theme.colors.primary : focused ? theme.colors.ink : theme.colors.rule;
+  const border = error ? theme.colors.error : focused ? theme.colors.primary : theme.colors.fieldBorder;
 
   const labelColor = error
-    ? theme.colors.primary
+    ? theme.colors.error
     : focused
       ? theme.colors.ink
       : raised
@@ -189,7 +189,7 @@ export function FloatingField({
             flexDirection: 'row',
             alignItems: 'center',
             backgroundColor: theme.colors.surface,
-            borderWidth: 1,
+            borderWidth: error || focused ? 2 : 1,
             borderColor: border,
             borderRadius: theme.radius.field,
           }}
@@ -294,7 +294,7 @@ export function FloatingField({
                 opacity: raise,
               }}
             />
-            <Text variant="h2b" numberOfLines={1} style={{ color: labelColor }}>
+            <Text variant="h3" numberOfLines={1} style={{ color: labelColor }}>
               {label}
             </Text>
           </View>
@@ -312,7 +312,7 @@ export function FloatingField({
         être longue, et doit se lire.
       */}
       {error ? (
-        <Text variant="txt" tone="primary">
+        <Text variant="body" tone="primary">
           {error}
         </Text>
       ) : hint ? (

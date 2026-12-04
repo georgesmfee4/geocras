@@ -10,6 +10,7 @@ import {
 import { useColorScheme } from 'react-native';
 import {
   chamfer,
+  elevation,
   markerShape,
   markerSize,
   palette,
@@ -27,6 +28,7 @@ export type Theme = {
   colors: Colors;
   space: typeof space;
   radius: typeof radius;
+  elevation: typeof elevation;
   type: typeof type;
   chamfer: typeof chamfer;
   markerShape: typeof markerShape;
@@ -48,6 +50,7 @@ function buildTheme(scheme: ColorScheme): Theme {
     colors: palette[scheme],
     space,
     radius,
+    elevation,
     type,
     chamfer,
     markerShape,

@@ -98,7 +98,7 @@ export default function FideliteScreen() {
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top']}>
         <ScreenHeader title={t('loyalty.title')} />
         <View style={{ padding: theme.space.xl, gap: theme.space.lg }}>
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {t('drawer.guestLead')}
           </Text>
           <Button
@@ -196,7 +196,7 @@ function LoyaltyContent({
       <View style={{ gap: theme.space.md }}>
         <View style={{ paddingHorizontal: theme.space.xl, gap: theme.space.sm }}>
           <SectionLabel>{t('loyalty.grades')}</SectionLabel>
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {t('loyalty.gradesLead')}
           </Text>
         </View>
@@ -237,7 +237,7 @@ function LoyaltyContent({
         </Accordion>
 
         <Accordion title={t('loyalty.checks')}>
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {t('loyalty.checksBody')}
           </Text>
         </Accordion>
@@ -249,11 +249,11 @@ function LoyaltyContent({
         <Accordion title={t('loyalty.history')} onToggle={onHistoryToggle}>
           <View style={{ gap: theme.space.sm }}>
             {history.isPending ? (
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {t('common.loading')}
               </Text>
             ) : (history.data?.results.length ?? 0) === 0 ? (
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {t('loyalty.historyEmpty')}
               </Text>
             ) : (
@@ -295,7 +295,7 @@ function Balance({ summary }: { summary: LoyaltySummary }) {
 
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: theme.space.sm }}>
         {/* Le solde est la donnée mesurée par excellence : mono, et grand. */}
-        <Text variant="mono" style={{ fontSize: 40, lineHeight: 46 }}>
+        <Text variant="dataHero">
           {groupThousands(summary.balance)}
         </Text>
         <Text variant="monoStrong" tone="secondary" style={{ paddingBottom: 8 }}>
@@ -309,7 +309,7 @@ function Balance({ summary }: { summary: LoyaltySummary }) {
         afficher un solde faux pendant vingt-quatre heures.
       */}
       {summary.pending > 0 ? (
-        <Text variant="numSm" tone="warning">
+        <Text variant="dataSm" tone="warning">
           +{groupThousands(summary.pending)} {t('loyalty.pending')}
         </Text>
       ) : null}
@@ -326,15 +326,15 @@ function Balance({ summary }: { summary: LoyaltySummary }) {
           }}
         >
           <StarIcon
-            color={summary.tier === 'gold' ? theme.colors.onHighlight : '#FFFFFF'}
+            color={summary.tier === 'gold' ? theme.colors.onHighlight : theme.colors.onPrimary}
             size={18}
           />
         </ChamferView>
 
         <View style={{ flex: 1 }}>
-          <Text variant="h2b">{definition.label[locale]}</Text>
+          <Text variant="h3">{definition.label[locale]}</Text>
           {/* Le compteur qui décide du grade, dit en toutes lettres. */}
-          <Text variant="numSm" tone="muted">
+          <Text variant="dataSm" tone="muted">
             {summary.completedRepairs}{' '}
             {t(
               plural(summary.completedRepairs) === 'one'
@@ -363,15 +363,15 @@ function NextTierCard({ summary }: { summary: LoyaltySummary }) {
   return (
     <View style={{ paddingHorizontal: theme.space.xl }}>
       <View
-        style={{ backgroundColor: theme.colors.ink, padding: theme.space.lg, gap: theme.space.md }}
+        style={{ backgroundColor: theme.colors.hero, padding: theme.space.lg, gap: theme.space.md }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.md }}>
-          <Text variant="h2b" tone="inverse" style={{ flex: 1 }}>
+          <Text variant="h3" style={{ flex: 1, color: theme.colors.onHero }}>
             {next ? t('loyalty.nextTier') : t('loyalty.maxTier')}
           </Text>
 
           {next ? (
-            <Text variant="num" style={{ color: tierColor(next.id, theme.colors) }}>
+            <Text variant="data" style={{ color: tierColor(next.id, theme.colors) }}>
               −{next.discountPct} %
             </Text>
           ) : null}
@@ -379,18 +379,18 @@ function NextTierCard({ summary }: { summary: LoyaltySummary }) {
 
         {next ? (
           <>
-            <View style={{ height: 6, backgroundColor: 'rgba(255,255,255,0.16)' }}>
+            <View style={{ height: 6, borderRadius: theme.radius.pill, overflow: 'hidden', backgroundColor: theme.colors.onHeroRule }}>
               <View
                 style={{
                   width: `${Math.round(summary.ratio * 100)}%`,
                   height: '100%',
-                  backgroundColor: theme.colors.primary,
+                  backgroundColor: theme.colors.primaryVivid,
                 }}
               />
             </View>
 
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-              <Text variant="numSm" style={{ color: theme.colors.muted }}>
+              <Text variant="dataSm" style={{ color: theme.colors.muted }}>
                 {summary.repairsToNext}{' '}
                 {t(
                   plural(summary.repairsToNext) === 'one'
@@ -398,20 +398,20 @@ function NextTierCard({ summary }: { summary: LoyaltySummary }) {
                     : 'loyalty.repairsLeftMany',
                 )}
               </Text>
-              <Text variant="numSm" style={{ color: theme.colors.muted }}>
+              <Text variant="dataSm" style={{ color: theme.colors.onHeroSecondary }}>
                 ·
               </Text>
               <Text
-                variant="numSm"
+                variant="dataSm"
                 numberOfLines={1}
-                style={{ color: theme.colors.muted, flexShrink: 1 }}
+                style={{ color: theme.colors.onHeroSecondary, flexShrink: 1 }}
               >
                 {next.label[locale]}
               </Text>
             </View>
           </>
         ) : (
-          <Text variant="txt" style={{ color: theme.colors.muted }}>
+          <Text variant="body" style={{ color: theme.colors.onHeroSecondary }}>
             {t('loyalty.maxTierLead')}
           </Text>
         )}
@@ -426,7 +426,7 @@ function ReferralBlock({ code }: { code: string }) {
 
   return (
     <View style={{ gap: theme.space.md }}>
-      <Text variant="txt" tone="secondary">
+      <Text variant="body" tone="secondary">
         {t('loyalty.referralLead')}
       </Text>
 
@@ -443,7 +443,7 @@ function ReferralBlock({ code }: { code: string }) {
           paddingHorizontal: theme.space.lg,
         }}
       >
-        <Text variant="mono" style={{ fontSize: 22, lineHeight: 28, letterSpacing: 3 }}>
+        <Text variant="code">
           {code}
         </Text>
       </View>
@@ -479,10 +479,10 @@ function EarnRow({
         paddingVertical: 3,
       }}
     >
-      <Text variant="txt" tone="secondary" style={{ flexShrink: 1 }}>
+      <Text variant="body" tone="secondary" style={{ flexShrink: 1 }}>
         {LOYALTY_REASON_LABELS[reason][locale]}
       </Text>
-      <Text variant="num" tone="primary">
+      <Text variant="data" tone="primary">
         +{points} {t('loyalty.points')}
       </Text>
     </View>
@@ -512,14 +512,14 @@ function EntryRow({ entry }: { entry: LoyaltyEntry }) {
       }}
     >
       <View style={{ flex: 1 }}>
-        <Text variant="txt">{LOYALTY_REASON_LABELS[entry.reason][locale]}</Text>
-        <Text variant="numSm" tone="muted">
+        <Text variant="body">{LOYALTY_REASON_LABELS[entry.reason][locale]}</Text>
+        <Text variant="dataSm" tone="muted">
           {formatDate(entry.createdAt)} · {stateLabel}
         </Text>
       </View>
 
       <Text
-        variant="num"
+        variant="data"
         tone={entry.state === 'reversed' ? 'muted' : entry.deltaPoints >= 0 ? 'success' : 'primary'}
       >
         {entry.deltaPoints >= 0 ? '+' : ''}
@@ -551,7 +551,7 @@ function BadgeTile({ badge }: { badge: Badge }) {
     ? theme.colors.muted
     : badge.tone === 'warning'
       ? theme.colors.onHighlight
-      : '#FFFFFF';
+      : theme.colors.onPrimary;
 
   return (
     <View style={{ width: 104, gap: theme.space.sm, alignItems: 'center' }}>
@@ -573,7 +573,7 @@ function BadgeTile({ badge }: { badge: Badge }) {
       </ChamferView>
 
       <Text
-        variant="btnSm"
+        variant="labelSm"
         tone={badge.unlocked ? 'ink' : 'muted'}
         numberOfLines={2}
         style={{ textAlign: 'center' }}

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Animated, Easing, View } from 'react-native';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 import { useTheme } from '../theme/ThemeProvider';
-import { mapColors } from '../theme/tokens';
+import { radius, mapPalette, mapColors } from '../theme/tokens';
 import { useReducedMotion } from '../ui/useReducedMotion';
 
 export type SosIllustrationProps = {
@@ -64,7 +64,7 @@ export function SosIllustration({ height = 176 }: SosIllustrationProps) {
   const land = dark ? theme.colors.surface : mapColors.land;
   const road = dark ? theme.colors.background : mapColors.road;
   const casing = dark ? theme.colors.rule : mapColors.roadCasing;
-  const vegetation = dark ? '#1F2A1C' : mapColors.vegetation;
+  const vegetation = dark ? mapPalette.dark.vegetation : mapColors.vegetation;
   const building = dark ? theme.colors.rule : mapColors.building;
 
   return (
@@ -97,11 +97,11 @@ export function SosIllustration({ height = 176 }: SosIllustrationProps) {
           <Path
             d="M232 54h34v21l-17 13-17-13z"
             fill={theme.colors.primary}
-            stroke="#FFFFFF"
+            stroke={theme.colors.onPrimary}
             strokeWidth={2}
             strokeLinejoin="round"
           />
-          <Circle cx={266} cy={54} r={6.4} fill="#FFFFFF" />
+          <Circle cx={266} cy={54} r={6.4} fill={theme.colors.onPrimary} />
           <Path
             d="M263 54.2l2.2 2.2 3.8-4"
             fill="none"
@@ -113,7 +113,7 @@ export function SosIllustration({ height = 176 }: SosIllustrationProps) {
           <Path
             d="M243 62.5l3.2 3.2 6-6.4"
             fill="none"
-            stroke="#FFFFFF"
+            stroke={theme.colors.onPrimary}
             strokeWidth={2.6}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -185,7 +185,7 @@ export function SosIllustration({ height = 176 }: SosIllustrationProps) {
           height: 170,
           marginLeft: -85,
           marginTop: -85,
-          borderRadius: 85,
+          borderRadius: radius.pill,
           borderWidth: 2,
           borderColor: theme.colors.primary,
           opacity: wave.interpolate({

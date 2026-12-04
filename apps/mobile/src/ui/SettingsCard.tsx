@@ -116,11 +116,11 @@ export function SwitchRow({
       })}
     >
       <View style={{ flex: 1, gap: 2 }}>
-        <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+        <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
           {label}
         </Text>
         {hint ? (
-          <Text variant="txt" tone="muted">
+          <Text variant="body" tone="muted">
             {hint}
           </Text>
         ) : null}
@@ -171,11 +171,11 @@ export function LinkRow({
       })}
     >
       <View style={{ flex: 1, gap: 2 }}>
-        <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+        <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
           {label}
         </Text>
         {hint ? (
-          <Text variant="txt" tone="muted" numberOfLines={2} ellipsizeMode="tail">
+          <Text variant="body" tone="muted" numberOfLines={2} ellipsizeMode="tail">
             {hint}
           </Text>
         ) : null}
@@ -188,7 +188,7 @@ export function LinkRow({
         pixels manquants au doigt.
       */}
       <View hitSlop={size.hitSlop}>
-        <ChevronRightSmallIcon color={theme.colors.muted} size={14} />
+        <ChevronRightSmallIcon color={theme.colors.muted} size={16} />
       </View>
     </Pressable>
   );

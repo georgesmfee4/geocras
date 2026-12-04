@@ -8,22 +8,23 @@ import { GhostMap } from '../ui/GhostMap';
 import { Logo } from '../ui/Logo';
 import { Text, Wordmark } from '../ui/Text';
 import { useReducedMotion } from '../ui/useReducedMotion';
+import { fixedColors, radius, space, splashGradient } from '../theme/tokens';
 
 /**
  * Arrêts du dégradé radial, centré haut.
  * Les trois valeurs claires sont celles de la spécification, au caractère près.
  */
 const LIGHT_STOPS = [
-  { offset: '0', color: '#F1544F' },
-  { offset: '0.52', color: '#E53935' },
-  { offset: '1', color: '#BF2723' },
+  { offset: '0', color: splashGradient.light[0] },
+  { offset: '0.52', color: splashGradient.light[1] },
+  { offset: '1', color: splashGradient.light[2] },
 ] as const;
 
 /** Variante sombre : `#121110`, réchauffé au centre par la teinte primaire. */
 const DARK_STOPS = [
-  { offset: '0', color: '#2A1513' },
-  { offset: '0.55', color: '#1A1412' },
-  { offset: '1', color: '#121110' },
+  { offset: '0', color: splashGradient.dark[0] },
+  { offset: '0.55', color: splashGradient.dark[1] },
+  { offset: '1', color: splashGradient.dark[2] },
 ] as const;
 
 const LOGO_SIZE = 94;
@@ -55,7 +56,7 @@ export function Splash() {
 
   // Sur fond sombre, les ondes et le halo passent au rouge — le blanc y serait
   // agressif et casserait le parti pris du « sombre chaud ».
-  const accent = isDark ? theme.colors.primary : '#FFFFFF';
+  const accent = isDark ? theme.colors.primaryVivid : theme.colors.onPrimary;
 
   useEffect(() => {
     const fadeIn = Animated.timing(entrance, {
@@ -137,7 +138,7 @@ export function Splash() {
       </Svg>
 
       {/* Fond de carte fantôme à 10 %, repris de l'écran Carte. */}
-      <GhostMap opacity={isDark ? 0.06 : 0.1} color={isDark ? theme.colors.primary : '#FFFFFF'} />
+      <GhostMap opacity={isDark ? 0.06 : 0.1} color={isDark ? theme.colors.primaryVivid : theme.colors.onPrimary} />
 
       <SafeAreaView style={styles.safe}>
         {/* --- Bloc central ---------------------------------------------- */}
@@ -196,11 +197,11 @@ export function Splash() {
               transform: [{ translateY: rise }],
             }}
           >
-            <Wordmark size={36} color="#FFFFFF" />
+            <Wordmark size={36} color={theme.colors.onPrimary} />
 
             <Text
               variant="baseline"
-              style={{ color: 'rgba(255,255,255,0.7)', textAlign: 'center' }}
+              style={{ color: theme.colors.onHeroSecondary, textAlign: 'center' }}
             >
               {t('splash.tagline')}
             </Text>
@@ -213,7 +214,7 @@ export function Splash() {
             style={{
               width: PROGRESS_WIDTH,
               height: 2,
-              backgroundColor: 'rgba(255,255,255,0.22)',
+              backgroundColor: theme.colors.onHeroTrack,
               overflow: 'hidden',
             }}
             accessibilityRole="progressbar"
@@ -223,7 +224,7 @@ export function Splash() {
               style={{
                 width: PROGRESS_WIDTH * 0.42,
                 height: 2,
-                backgroundColor: '#FFFFFF',
+                backgroundColor: theme.colors.onPrimary,
                 transform: [
                   {
                     // Balayage indéterminé : on ne connaît pas l'avancement
@@ -241,14 +242,14 @@ export function Splash() {
 
           <View style={styles.acquiringRow}>
             <PulsingDot reduced={reducedMotion} />
-            <Text variant="mono" style={{ color: 'rgba(255,255,255,0.82)' }}>
+            <Text variant="caption" style={{ color: theme.colors.onHeroSecondary }}>
               {t('splash.acquiring')}
             </Text>
           </View>
         </View>
 
-        {/* La variante `footnote` porte déjà 9,5 px et letter-spacing .16em. */}
-        <Text variant="footnote" style={{ color: 'rgba(255,255,255,0.45)', textAlign: 'center' }}>
+        {/* Numéro de version : donnée, donc mono (`footnote`, 11 px). */}
+        <Text variant="footnote" style={{ color: theme.colors.onHeroTertiary, textAlign: 'center' }}>
           Cameroun · V1.0
         </Text>
       </SafeAreaView>
@@ -285,18 +286,18 @@ function PulsingDot({ reduced }: { reduced: boolean }) {
 
   return (
     <Animated.View
-      style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: '#FFFFFF', opacity }}
+      style={{ width: 7, height: 7, borderRadius: radius.pill, backgroundColor: fixedColors.onBrand, opacity }}
     />
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#E53935' },
-  safe: { flex: 1, alignItems: 'center', justifyContent: 'space-between', paddingVertical: 28 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 40 },
+  root: { flex: 1, backgroundColor: fixedColors.brand },
+  safe: { flex: 1, alignItems: 'center', justifyContent: 'space-between', paddingVertical: space.xxxl },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.huge },
   logoStage: { alignItems: 'center', justifyContent: 'center' },
   halo: { position: 'absolute' },
   wave: { position: 'absolute', borderWidth: 1.5 },
-  status: { alignItems: 'center', gap: 14, paddingBottom: 8 },
-  acquiringRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  status: { alignItems: 'center', gap: space.md, paddingBottom: space.sm },
+  acquiringRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
 });

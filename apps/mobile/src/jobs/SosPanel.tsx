@@ -203,7 +203,7 @@ function QueueSlab({ incoming, onPress }: { incoming: readonly Job[]; onPress: (
                 }}
               >
                 <Text
-                  variant="numLg"
+                  variant="dataLg"
                   style={{ color: alarming ? theme.colors.onHero : theme.colors.primary }}
                 >
                   {count}
@@ -213,7 +213,7 @@ function QueueSlab({ incoming, onPress }: { incoming: readonly Job[]; onPress: (
 
             {oldest ? (
               <View style={{ flex: 1, gap: theme.space.xs, paddingBottom: theme.space.xs }}>
-                <Text variant="lblb" tone="secondary" numberOfLines={1}>
+                <Text variant="overline" tone="secondary" numberOfLines={1}>
                   {t('jobs.oldestWaiting')}
                 </Text>
                 {/*
@@ -222,7 +222,7 @@ function QueueSlab({ incoming, onPress }: { incoming: readonly Job[]; onPress: (
                   sur son écran d'attente. Deux horloges qui divergeraient d'une
                   seconde suffiraient à faire douter des deux.
                 */}
-                <WaitingClock since={oldest} variant="num" />
+                <WaitingClock since={oldest} variant="data" />
               </View>
             ) : null}
           </View>
@@ -244,7 +244,7 @@ function QueueSlab({ incoming, onPress }: { incoming: readonly Job[]; onPress: (
                 là où il n'y en a qu'une.
               */}
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-                <Text variant="lblb" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
+                <Text variant="overline" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
                   {t('jobs.firstToHandle')}
                 </Text>
                 <View style={{ flex: 1 }} />
@@ -268,10 +268,10 @@ function QueueSlab({ incoming, onPress }: { incoming: readonly Job[]; onPress: (
                 ) : null}
 
                 <View style={{ flex: 1, gap: 3 }}>
-                  <Text variant="h2b" numberOfLines={1}>
+                  <Text variant="h3" numberOfLines={1}>
                     {problem}
                   </Text>
-                  <Text variant="txt" tone="secondary" numberOfLines={1}>
+                  <Text variant="body" tone="secondary" numberOfLines={1}>
                     {`${first.client.fullName} · ${vehicle}`}
                   </Text>
                 </View>
@@ -280,8 +280,8 @@ function QueueSlab({ incoming, onPress }: { incoming: readonly Job[]; onPress: (
                     premier des deux qu'on décide d'y aller, le second ne fait
                     que le préciser. */}
                 <View style={{ alignItems: 'flex-end' }}>
-                  <Text variant="num">{formatDistance(first.distanceM)}</Text>
-                  <Text variant="numSm" tone="secondary">
+                  <Text variant="data">{formatDistance(first.distanceM)}</Text>
+                  <Text variant="dataSm" tone="secondary">
                     {formatDuration(first.etaMin)}
                   </Text>
                 </View>
@@ -390,8 +390,8 @@ function WatchStrip({ open, onPress }: { open: boolean; onPress: () => void }) {
           paddingHorizontal: theme.space.lg,
         }}
       >
-        <Text variant="h1b">{open ? t('jobs.calmTitle') : t('jobs.closedTitle')}</Text>
-        <Text variant="txt" tone="secondary">
+        <Text variant="h1">{open ? t('jobs.calmTitle') : t('jobs.closedTitle')}</Text>
+        <Text variant="body" tone="secondary">
           {open ? t('jobs.calmLead') : t('jobs.calmClosedLead')}
         </Text>
 
@@ -404,10 +404,10 @@ function WatchStrip({ open, onPress }: { open: boolean; onPress: () => void }) {
               paddingTop: theme.space.xs,
             }}
           >
-            <Text variant="btnSm" tone="primary">
+            <Text variant="labelSm" tone="primary">
               {t('jobs.reopenDetection')}
             </Text>
-            <ChevronRightSmallIcon color={theme.colors.primary} size={14} />
+            <ChevronRightSmallIcon color={theme.colors.primaryText} size={14} />
           </View>
         ) : null}
       </View>

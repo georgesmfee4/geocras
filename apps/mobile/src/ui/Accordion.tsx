@@ -92,7 +92,7 @@ export function Accordion({
         </View>
 
         {summary && !open ? (
-          <Text variant="numSm" tone="muted">
+          <Text variant="dataSm" tone="muted">
             {summary}
           </Text>
         ) : null}

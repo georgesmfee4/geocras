@@ -146,7 +146,7 @@ export function EmptyRadius({ radiusKm }: EmptyRadiusProps) {
 
         {/* Le point de l'utilisateur, au centre — reprise exacte du marqueur
             de la carte, double anneau compris. */}
-        <Circle cx={31} cy={31} r={7} fill="#FFFFFF" />
+        <Circle cx={31} cy={31} r={7} fill={theme.colors.onPrimary} />
         <Circle cx={31} cy={31} r={5} fill={theme.colors.userPosition} />
         <Circle
           cx={31}
@@ -160,12 +160,12 @@ export function EmptyRadius({ radiusKm }: EmptyRadiusProps) {
       </Svg>
 
       <View style={{ flex: 1, gap: 2 }}>
-        <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+        <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
           {t('map.noneInRadius')}
         </Text>
-        <Text variant="txt" tone="secondary" numberOfLines={2}>
+        <Text variant="body" tone="secondary" numberOfLines={2}>
           {t('map.noneInRadiusLead')}{' '}
-          <Text variant="numSm" tone="secondary">
+          <Text variant="dataSm" tone="secondary">
             {formatNumber(radiusKm, 0)} km
           </Text>
           .

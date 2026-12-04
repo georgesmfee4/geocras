@@ -36,7 +36,7 @@ import { useTrackingStore } from '../../../src/stores/tracking';
 import { ProximitySheet } from '../../../src/tracking/ProximitySheet';
 import { useProximity } from '../../../src/tracking/useProximity';
 import { useTheme } from '../../../src/theme/ThemeProvider';
-import { MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
+import { radius, MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
 import { Marker } from '@maplibre/maplibre-react-native';
 import {
   AlertIcon,
@@ -291,9 +291,9 @@ export default function JobRouteScreen() {
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           {jobs.isLoading ? (
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={theme.colors.primaryText} />
           ) : (
-            <Text variant="txt" tone="secondary">
+            <Text variant="body" tone="secondary">
               {t('jobs.gone')}
             </Text>
           )}
@@ -339,7 +339,7 @@ export default function JobRouteScreen() {
             style={{
               width: 22,
               height: 22,
-              borderRadius: 11,
+              borderRadius: radius.pill,
               backgroundColor: theme.colors.primary,
               borderWidth: 3,
               borderColor: theme.colors.surface,
@@ -387,10 +387,10 @@ export default function JobRouteScreen() {
               paddingVertical: theme.space.sm,
             }}
           >
-            <Text variant="h2b" numberOfLines={1}>
+            <Text variant="h3" numberOfLines={1}>
               {job.client.fullName}
             </Text>
-            <Text variant="txt" tone="secondary" numberOfLines={1}>
+            <Text variant="body" tone="secondary" numberOfLines={1}>
               {PROBLEM_LABELS[job.problemType][locale]}
             </Text>
           </View>
@@ -443,7 +443,7 @@ export default function JobRouteScreen() {
       >
         <View
           style={{
-            backgroundColor: theme.colors.ink,
+            backgroundColor: theme.colors.hero,
             paddingHorizontal: theme.space.lg,
             paddingTop: theme.space.lg,
             paddingBottom: theme.space.lg,
@@ -452,7 +452,7 @@ export default function JobRouteScreen() {
         >
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: theme.space.lg }}>
             <View style={{ gap: 2 }}>
-              <Text variant="lblb" style={{ color: 'rgba(255,255,255,0.55)' }}>
+              <Text variant="overline" style={{ color: theme.colors.onHeroTertiary }}>
                 {t('jobs.timeToArrive')}
               </Text>
               {/*
@@ -460,7 +460,7 @@ export default function JobRouteScreen() {
                 c'est celui que le garagiste lit en conduisant, et celui qu'il
                 annonce au téléphone.
               */}
-              <Text variant="numXl" style={{ color: theme.colors.surface, fontSize: 44, lineHeight: 46 }}>
+              <Text variant="dataHero" style={{ color: theme.colors.onHero }}>
                 {leg ? formatRouteDuration(leg.durationS, locale) : '—'}
               </Text>
             </View>
@@ -488,20 +488,20 @@ export default function JobRouteScreen() {
           {leg && !leg.precise ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
               <AlertIcon color={theme.colors.highlight} size={14} />
-              <Text variant="txt" style={{ color: theme.colors.highlight, flex: 1 }}>
+              <Text variant="body" style={{ color: theme.colors.highlight, flex: 1 }}>
                 {t('jobs.roughEstimate')}
               </Text>
             </View>
           ) : null}
 
           {!origin ? (
-            <Text variant="txt" style={{ color: 'rgba(255,255,255,0.6)' }}>
+            <Text variant="body" style={{ color: theme.colors.onHeroSecondary }}>
               {t('jobs.waitingGps')}
             </Text>
           ) : null}
 
           {error ? (
-            <Text variant="txt" style={{ color: theme.colors.primary }}>
+            <Text variant="body" style={{ color: theme.colors.primaryText }}>
               {error}
             </Text>
           ) : null}
@@ -576,10 +576,10 @@ function Metric({ label, value }: { label: string; value: string }) {
 
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-      <Text variant="lblb" style={{ color: 'rgba(255,255,255,0.55)', width: 74 }}>
+      <Text variant="overline" style={{ color: theme.colors.onHeroTertiary, width: 74 }}>
         {label}
       </Text>
-      <Text variant="num" style={{ color: theme.colors.surface }}>
+      <Text variant="data" style={{ color: theme.colors.onHero }}>
         {value}
       </Text>
     </View>

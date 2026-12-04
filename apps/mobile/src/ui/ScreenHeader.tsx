@@ -37,6 +37,7 @@ export function ScreenHeader({ title, action }: { title: string; action?: ReactN
         paddingLeft: theme.space.sm,
         paddingRight: theme.space.lg,
         minHeight: 60,
+        backgroundColor: theme.colors.background,
         borderBottomWidth: 1,
         borderBottomColor: theme.colors.rule,
       }}
@@ -51,19 +52,20 @@ export function ScreenHeader({ title, action }: { title: string; action?: ReactN
           height: MIN_TOUCH_TARGET,
           alignItems: 'center',
           justifyContent: 'center',
-          opacity: pressed ? 0.6 : 1,
+          borderRadius: theme.radius.pill,
+          backgroundColor: pressed ? theme.colors.rule : 'transparent',
         })}
       >
         <ChevronLeftIcon color={theme.colors.ink} />
       </Pressable>
 
       {/*
-        Titre d'écran : `h1b`. Il gagne sept points sur l'ancien `heading` — 24
+        Titre d'écran : `h1`. Il gagne sept points sur l'ancien `heading` — 24
         au lieu de 17 — ce que la barre absorbe sans bouger, son gabarit étant
         de 60 points pour 28 d'interligne. Le titre se tronque toujours plutôt
         que de repousser le bouton d'action.
       */}
-      <Text variant="h1b" numberOfLines={1} ellipsizeMode="tail" style={{ flex: 1 }}>
+      <Text variant="h1" numberOfLines={1} ellipsizeMode="tail" style={{ flex: 1 }}>
         {title}
       </Text>
 

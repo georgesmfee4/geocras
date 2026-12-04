@@ -248,6 +248,8 @@ export const translations = {
     'map.filterTowing': 'Remorquage',
     'map.exactPosition': 'Position exacte',
     'map.openMenu': 'Ouvrir le menu',
+    'map.sheetCollapse': 'Replier la liste des garages',
+    'map.sheetExpand': 'Afficher la liste des garages',
     'map.recenter': 'Recentrer sur ma position',
     'map.following': 'La carte suit votre position',
     'map.tiltFlat': 'Vue à plat',
@@ -401,6 +403,12 @@ export const translations = {
     'garage.noDirectContact':
       'Le contact avec un garage passe toujours par une demande d’assistance : il doit connaître votre panne avant de vous répondre.',
     'garage.notFound': 'Ce garage est introuvable',
+    'garage.readMore': 'Lire la suite',
+    'garage.readLess': 'Réduire',
+    'garage.address': 'Adresse',
+    'garage.outOf5': 'sur 5',
+    'garage.openNow': 'Ouvert maintenant',
+    'garage.closedNow': 'Fermé en ce moment',
 
     'legal.provisional':
       'Le texte contractuel complet est en cours de finalisation. Cette page décrit dès aujourd’hui ce que l’application fait réellement de vos données.',
@@ -809,6 +817,7 @@ export const translations = {
     'common.cancel': 'Annuler',
     'common.retry': 'Réessayer',
     'common.close': 'Fermer',
+    'common.clear': 'Effacer',
     'common.save': 'Enregistrer',
     'common.loading': 'Chargement…',
     'common.error': 'Échec',
@@ -1164,6 +1173,8 @@ export const translations = {
     'map.filterTowing': 'Towing',
     'map.exactPosition': 'Exact position',
     'map.openMenu': 'Open menu',
+    'map.sheetCollapse': 'Collapse the garage list',
+    'map.sheetExpand': 'Show the garage list',
     'map.recenter': 'Recentre on my position',
     'map.following': 'The map is following your position',
     'map.tiltFlat': 'Flat view',
@@ -1312,6 +1323,12 @@ export const translations = {
     'garage.noDirectContact':
       'Contacting a garage always goes through an assistance request: they need to know your breakdown before answering.',
     'garage.notFound': 'This garage cannot be found',
+    'garage.readMore': 'Read more',
+    'garage.readLess': 'Show less',
+    'garage.address': 'Address',
+    'garage.outOf5': 'out of 5',
+    'garage.openNow': 'Open now',
+    'garage.closedNow': 'Closed right now',
 
     'legal.provisional':
       'The complete contractual text is being finalised. This page already describes what the application actually does with your data.',
@@ -1700,6 +1717,7 @@ export const translations = {
     'common.cancel': 'Cancel',
     'common.retry': 'Retry',
     'common.close': 'Close',
+    'common.clear': 'Clear',
     'common.save': 'Save',
     'common.loading': 'Loading…',
     'common.error': 'Failed',

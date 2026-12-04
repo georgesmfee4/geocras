@@ -3,6 +3,7 @@ import type { GarageSummary } from '@geocras/shared';
 import { useI18n } from '../i18n/I18nProvider';
 import { useTheme } from '../theme/ThemeProvider';
 import { MIN_TOUCH_TARGET } from '../theme/tokens';
+import { Badge } from '../ui/Badge';
 import { ChamferView } from '../ui/ChamferView';
 import { GarageThumb } from '../ui/GarageThumb';
 import { CheckIcon, ChevronRightIcon } from '../ui/icons';
@@ -64,13 +65,15 @@ export function GarageResultRow({
     <View
       style={{
         backgroundColor: theme.colors.surface,
-        // La sélection se lit à la bordure encre, comme sur la vignette de la
-        // carte : un fond teinté écraserait une ligne déjà dense.
-        borderWidth: selected || pinned ? 1.5 : 1,
+        borderRadius: theme.radius.sm,
+        overflow: 'hidden',
+        // La sélection se lit à la bordure, comme sur la vignette de la carte :
+        // un fond teinté écraserait une ligne déjà dense.
+        borderWidth: selected || pinned ? 2 : 1,
         // La sélection l’emporte sur l’épinglage : c’est l’état que le doigt
         // vient de produire, il doit répondre.
         borderColor: selected
-          ? theme.colors.ink
+          ? theme.colors.primaryVivid
           : pinned
             ? theme.colors.highlight
             : theme.colors.rule,
@@ -98,7 +101,12 @@ export function GarageResultRow({
         })}
       >
         <View>
-          <GarageThumb uri={garage.photos[0]} name={garage.name} size={62} />
+          <GarageThumb
+            uri={garage.photos[0]}
+            name={garage.name}
+            size={64}
+            style={{ borderRadius: theme.radius.md }}
+          />
           {/*
             Le rang vient du serveur — jamais dérivé de l'index de la ligne.
             C'est le même numéro que celui planté sur la carte, et c'est lui
@@ -114,38 +122,23 @@ export function GarageResultRow({
               justifyContent: 'center',
             }}
           >
-            <Text variant="monoStrong" tone="inverse" style={{ fontSize: 10, lineHeight: 13 }}>
+            <Text variant="rank" tone="onInk">
               {garage.rank}
             </Text>
           </ChamferView>
         </View>
 
         <View style={{ flex: 1, gap: 5 }}>
-          <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+          <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
             {garage.name}
           </Text>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
             {garage.certified ? (
-              <View
-                style={{
-                  backgroundColor: theme.colors.primary,
-                  paddingHorizontal: 6,
-                  paddingVertical: 2,
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 3,
-                }}
-              >
-                {/* Bebas ne contient pas ✓ : icône vectorielle plutôt que tofu. */}
-                <CheckIcon color={theme.colors.surface} size={11} />
-                <Text variant="lblb" tone="inverse">
-                  {t('garage.certified')}
-                </Text>
-              </View>
+              <Badge label={t('garage.certified')} tone="solid" icon={CheckIcon} />
             ) : null}
 
-            <Text variant="mono" numberOfLines={1} style={{ flexShrink: 1 }}>
+            <Text variant="dataSm" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
               {formatDistance(garage.distanceM)} · {formatDuration(garage.etaMin)}
             </Text>
           </View>
@@ -203,7 +196,7 @@ export function GarageResultRow({
               paddingHorizontal: theme.space.md,
             }}
           >
-            <Text variant="btn" tone="inverse" numberOfLines={1}>
+            <Text variant="label" tone="onPrimary" numberOfLines={1}>
               {t('garage.sendSos')}
             </Text>
           </ChamferView>
@@ -250,10 +243,10 @@ function QuietAction({
       })}
     >
       {chevron ? (
-        <ChevronRightIcon color={active ? theme.colors.primary : theme.colors.ink} size={14} />
+        <ChevronRightIcon color={active ? theme.colors.primaryText : theme.colors.ink} size={14} />
       ) : null}
       <Text
-        variant="btnSm"
+        variant="labelSm"
         tone={active ? 'primary' : 'ink'}
         numberOfLines={1}
         style={{ flexShrink: 1 }}

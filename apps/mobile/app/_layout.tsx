@@ -16,6 +16,7 @@ import { ThemeProvider, useTheme } from '../src/theme/ThemeProvider';
 import { useAppFonts } from '../src/theme/useAppFonts';
 import { useReachability } from '../src/api/reachability';
 import { OFFLINE_BANNER_HEIGHT, OfflineBanner } from '../src/ui/OfflineBanner';
+import { fixedColors } from '../src/theme/tokens';
 
 /**
  * Le splash natif reste affiché jusqu'à ce que nos polices soient prêtes.
@@ -103,7 +104,7 @@ function RootNavigator() {
     // Fond rouge et non fond de thème : c'est la couleur du splash natif, donc
     // la transition est invisible. Aucun indicateur de chargement — le splash
     // natif est encore par-dessus.
-    return <View style={{ flex: 1, backgroundColor: '#E53935' }} />;
+    return <View style={{ flex: 1, backgroundColor: fixedColors.brand }} />;
   }
 
   return (

@@ -80,7 +80,7 @@ export function JobLocationMap({ origin, precise }: JobLocationMapProps) {
                 id="job-area-outline"
                 type="line"
                 paint={{
-                  'line-color': theme.colors.primary,
+                  'line-color': theme.colors.primaryVivid,
                   'line-opacity': 0.5,
                   'line-width': 1.5,
                   'line-dasharray': [3, 2],
@@ -121,7 +121,7 @@ export function JobLocationMap({ origin, precise }: JobLocationMapProps) {
           }}
         >
           <ShieldLockIcon color={theme.colors.muted} size={15} />
-          <Text variant="txt" tone="muted" style={{ flex: 1 }}>
+          <Text variant="body" tone="muted" style={{ flex: 1 }}>
             {t('jobs.areaOnly')}
           </Text>
         </View>

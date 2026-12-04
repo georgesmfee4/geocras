@@ -154,7 +154,7 @@ export function PhotosField({
                 backgroundColor: theme.colors.overlay,
               }}
             >
-              <TrashIcon color="#FFFFFF" size={14} />
+              <TrashIcon color={theme.colors.onPrimary} size={14} />
             </Pressable>
           </View>
         ))}
@@ -195,11 +195,11 @@ export function PhotosField({
       </View>
 
       {failed ? (
-        <Text variant="txt" tone="warning">
+        <Text variant="body" tone="warning">
           {t('account.photoFailed')}
         </Text>
       ) : (
-        <Text variant="txt" tone="muted">
+        <Text variant="body" tone="muted">
           {t('becomeGarage.photosHint')}
         </Text>
       )}

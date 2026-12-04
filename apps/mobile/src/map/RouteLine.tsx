@@ -2,6 +2,7 @@ import { GeoJSONSource, Layer, Marker } from '@maplibre/maplibre-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
+import { radius } from '../theme/tokens';
 
 export type RouteLineProps = {
   /** Tracé, en [lng, lat]. Vient d'OSRM ; en attendant, segment droit. */
@@ -53,12 +54,23 @@ export function RouteLine({ coordinates, vehicle }: RouteLineProps) {
             'line-width': 9,
           }}
         />
+        {/* Liseré : il détache le tracé des routes qu'il recouvre, blanc sur
+            la carte claire, fond de page sur la carte sombre. */}
+        <Layer
+          id="route-casing"
+          type="line"
+          layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+          paint={{
+            'line-color': theme.scheme === 'dark' ? theme.colors.background : theme.colors.surface,
+            'line-width': 10,
+          }}
+        />
         <Layer
           id="route-fill"
           type="line"
           layout={{ 'line-cap': 'round', 'line-join': 'round' }}
           paint={{
-            'line-color': theme.colors.primary,
+            'line-color': theme.colors.primaryVivid,
             'line-width': 6,
           }}
         />
@@ -67,7 +79,7 @@ export function RouteLine({ coordinates, vehicle }: RouteLineProps) {
           type="line"
           layout={{ 'line-cap': 'butt' }}
           paint={{
-            'line-color': '#FFFFFF',
+            'line-color': theme.colors.onPrimary,
             'line-width': 2,
             'line-dasharray': [dashOffset, 2, 15 - dashOffset, 0.0001],
           }}
@@ -80,10 +92,10 @@ export function RouteLine({ coordinates, vehicle }: RouteLineProps) {
             style={{
               width: 26,
               height: 26,
-              borderRadius: 13,
+              borderRadius: radius.pill,
               backgroundColor: theme.colors.surface,
               borderWidth: 3,
-              borderColor: theme.colors.primary,
+              borderColor: theme.colors.primaryVivid,
             }}
           />
         </Marker>

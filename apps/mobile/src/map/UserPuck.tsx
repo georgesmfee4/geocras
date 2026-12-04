@@ -4,6 +4,7 @@ import { Animated, Easing, View } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { useReducedMotion } from '../ui/useReducedMotion';
 import { circlePolygon } from './circle';
+import { radius } from '../theme/tokens';
 
 export type UserPuckProps = {
   position: { lat: number; lng: number };
@@ -132,7 +133,7 @@ export function UserPuck({ position, accuracyM }: UserPuckProps) {
             style={{
               width: 24,
               height: 24,
-              borderRadius: 12,
+              borderRadius: radius.pill,
               borderWidth: 1,
               borderColor: theme.colors.shadow,
               alignItems: 'center',
@@ -143,10 +144,10 @@ export function UserPuck({ position, accuracyM }: UserPuckProps) {
               style={{
                 width: 22,
                 height: 22,
-                borderRadius: 11,
+                borderRadius: radius.pill,
                 backgroundColor: theme.colors.userPosition,
                 borderWidth: 3,
-                borderColor: '#FFFFFF',
+                borderColor: theme.colors.onPrimary,
               }}
             />
           </View>

@@ -98,7 +98,7 @@ export function ActiveRequestSearch({ visible }: ActiveRequestSearchProps) {
           flex: 1,
           // Voile encre : la carte reste devinable derrière, on ne bascule pas
           // sur un écran plein qui donnerait l'impression d'avoir quitté.
-          backgroundColor: 'rgba(28, 26, 23, 0.55)',
+          backgroundColor: theme.colors.overlay,
           alignItems: 'center',
           justifyContent: 'center',
           padding: theme.space.xl,
@@ -127,10 +127,10 @@ export function ActiveRequestSearch({ visible }: ActiveRequestSearchProps) {
           />
 
           <View style={{ alignItems: 'center', gap: theme.space.sm }}>
-            <Text variant="heading" style={{ textAlign: 'center' }}>
+            <Text variant="h3" style={{ textAlign: 'center' }}>
               {t('sos.checkingActive')}
             </Text>
-            <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+            <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
               {t('sos.checkingActiveLead')}
             </Text>
           </View>
