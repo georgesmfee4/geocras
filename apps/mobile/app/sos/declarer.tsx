@@ -965,9 +965,9 @@ function FreeText({
         textAlignVertical={multiline ? 'top' : 'center'}
         style={{
           minHeight: multiline ? 84 : MIN_TOUCH_TARGET + 4,
-          backgroundColor: theme.colors.surface,
+          backgroundColor: theme.colors.fieldFill,
           borderWidth: 1,
-          borderColor: theme.colors.rule,
+          borderColor: theme.colors.fieldBorder,
           // Rayon 2 px sur les champs, jamais de chamfer : le cahier des
           // charges l'interdit explicitement sur les champs de saisie.
           borderRadius: theme.radius.field,
@@ -1066,6 +1066,8 @@ function ReviewStep({
             backgroundColor: theme.colors.surface,
             borderWidth: 1,
             borderColor: theme.colors.rule,
+            borderRadius: theme.radius.sm,
+            overflow: 'hidden',
           }}
         >
           {rows.map((row, index) => (

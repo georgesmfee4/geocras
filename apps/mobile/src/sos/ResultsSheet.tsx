@@ -10,7 +10,7 @@ import {
 import type { GarageSummary } from '@geocras/shared';
 import { useI18n } from '../i18n/I18nProvider';
 import { useTheme } from '../theme/ThemeProvider';
-import { chromeShadow, MIN_TOUCH_TARGET } from '../theme/tokens';
+import { MIN_TOUCH_TARGET } from '../theme/tokens';
 import { ChevronRightIcon } from '../ui/icons';
 import { SectionLabel } from '../ui/SectionLabel';
 import { Text } from '../ui/Text';
@@ -262,10 +262,7 @@ export const ResultsSheet = forwardRef<ResultsSheetRef, ResultsSheetProps>(funct
         borderTopLeftRadius: theme.radius.sheet,
         borderTopRightRadius: theme.radius.sheet,
         shadowColor: theme.colors.shadow,
-        ...chromeShadow,
-        shadowOpacity: 0.14,
-        shadowRadius: 16,
-        elevation: 12,
+        ...theme.elevation.e4,
         transform: [{ translateY: offset }],
       }}
     >
@@ -277,7 +274,7 @@ export const ResultsSheet = forwardRef<ResultsSheetRef, ResultsSheetProps>(funct
           accessibilityState={{ expanded: full }}
         >
           <View style={{ alignItems: 'center', paddingVertical: theme.space.md }}>
-            <View style={{ width: 34, height: 3, backgroundColor: theme.colors.rule }} />
+            <View style={{ width: 36, height: 4, borderRadius: theme.radius.pill, backgroundColor: theme.colors.fieldBorder }} />
           </View>
 
           <View

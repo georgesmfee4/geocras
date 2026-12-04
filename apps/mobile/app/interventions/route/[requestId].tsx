@@ -501,7 +501,7 @@ export default function JobRouteScreen() {
           ) : null}
 
           {error ? (
-            <Text variant="body" style={{ color: theme.colors.primary }}>
+            <Text variant="body" style={{ color: theme.colors.primaryText }}>
               {error}
             </Text>
           ) : null}

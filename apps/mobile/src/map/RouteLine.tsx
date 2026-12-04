@@ -54,6 +54,17 @@ export function RouteLine({ coordinates, vehicle }: RouteLineProps) {
             'line-width': 9,
           }}
         />
+        {/* Liseré : il détache le tracé des routes qu'il recouvre, blanc sur
+            la carte claire, fond de page sur la carte sombre. */}
+        <Layer
+          id="route-casing"
+          type="line"
+          layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+          paint={{
+            'line-color': theme.scheme === 'dark' ? theme.colors.background : theme.colors.surface,
+            'line-width': 10,
+          }}
+        />
         <Layer
           id="route-fill"
           type="line"

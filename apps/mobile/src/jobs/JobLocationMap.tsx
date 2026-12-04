@@ -80,7 +80,7 @@ export function JobLocationMap({ origin, precise }: JobLocationMapProps) {
                 id="job-area-outline"
                 type="line"
                 paint={{
-                  'line-color': theme.colors.primary,
+                  'line-color': theme.colors.primaryVivid,
                   'line-opacity': 0.5,
                   'line-width': 1.5,
                   'line-dasharray': [3, 2],

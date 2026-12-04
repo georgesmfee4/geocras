@@ -24,6 +24,7 @@ import { ActiveRequestSearch } from '../../src/sos/ActiveRequestSearch';
 import { useSosEntry } from '../../src/sos/useSosEntry';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import { MIN_TOUCH_TARGET } from '../../src/theme/tokens';
+import { Badge } from '../../src/ui/Badge';
 import { Button } from '../../src/ui/Button';
 import { CheckIcon, ChevronLeftIcon, StarIcon } from '../../src/ui/icons';
 import { SectionLabel } from '../../src/ui/SectionLabel';
@@ -222,28 +223,18 @@ export default function GarageDetailScreen() {
               </Text>
 
               {garage.certified ? (
-                <View
-                  style={{
-                    backgroundColor: theme.colors.primary,
-                    paddingHorizontal: theme.space.sm,
-                    paddingVertical: 3,
-                    marginTop: 2,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    gap: 3,
-                  }}
-                >
-                  <CheckIcon color={theme.colors.onPrimary} size={11} />
-                  <Text variant="overline" tone="onPrimary">
-                    {t('garage.certified')}
-                  </Text>
-                </View>
+                <Badge
+                  label={t('garage.certified')}
+                  tone="solid"
+                  icon={CheckIcon}
+                  style={{ marginTop: theme.space.xs }}
+                />
               ) : null}
             </View>
 
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
               <Stars value={garage.rating} size={14} />
-              <Text variant="mono" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
+              <Text variant="dataSm" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
                 {formatNumber(garage.rating)} · {garage.reviewCount}{' '}
                 {t(garage.reviewCount === 1 ? 'garage.reviewOne' : 'garage.reviewMany')}
                 {anchored ? ` · ${formatDistance(garage.distanceM)}` : ''}
@@ -338,6 +329,7 @@ export default function GarageDetailScreen() {
             alignItems: 'center',
             justifyContent: 'center',
             backgroundColor: theme.colors.overlay,
+            borderRadius: theme.radius.pill,
             opacity: pressed ? 0.8 : 1,
           })}
         >
@@ -377,7 +369,7 @@ export default function GarageDetailScreen() {
               width: 60,
               minHeight: MIN_TOUCH_TARGET + 4,
               borderWidth: 1.5,
-              borderColor: canReview ? theme.colors.ink : theme.colors.rule,
+              borderColor: canReview ? theme.colors.ink : theme.colors.fieldBorder,
               alignItems: 'center',
               justifyContent: 'center',
               opacity: !canReview ? 0.5 : pressed ? 0.7 : 1,
@@ -426,8 +418,8 @@ function ServiceTag({ service, locale }: { service: Service; locale: 'fr' | 'en'
       style={{
         backgroundColor: theme.colors.surface,
         borderWidth: 1,
-        borderColor: theme.colors.rule,
-        borderRadius: theme.radius.chip,
+        borderColor: theme.colors.fieldBorder,
+        borderRadius: theme.radius.pill,
         paddingHorizontal: theme.space.md,
         paddingVertical: theme.space.sm,
       }}
