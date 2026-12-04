@@ -58,7 +58,24 @@ export function MenuRow({
         gap: theme.space.md,
       })}
     >
-      <Icon color={color} size={20} />
+      {/*
+        Pictogramme posé sur une tuile teintée, comme les listes de réglages des
+        références : la colonne d'icônes devient un repère qu'on balaie, au
+        lieu de traits fins perdus dans la marge. Tuile carrée, rayon de puce
+        — l'angle coupé reste aux avatars et aux boutons d'action.
+      */}
+      <View
+        style={{
+          width: 36,
+          height: 36,
+          borderRadius: theme.radius.xs,
+          backgroundColor: tone === 'danger' ? theme.colors.primaryTint : theme.colors.iconTile,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Icon color={color} size={18} />
+      </View>
 
       <View style={{ flex: 1 }}>
         <Text variant="bodyStrong" numberOfLines={1} ellipsizeMode="tail" style={{ color }}>

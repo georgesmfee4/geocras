@@ -14,44 +14,51 @@ export type ReviewCardProps = {
     authorInitials: string;
     createdAt: string;
   };
+  /** Seule la première ligne de la liste se passe de filet haut. */
+  first?: boolean;
 };
 
+/** Largeur de l'avatar : le texte de l'avis s'aligne sur le nom, pas sous l'avatar. */
+const AVATAR = 40;
+
 /**
- * Un avis client.
+ * Un avis client, ligne d'une liste continue.
  *
- * Carte de contenu : **pas de chamfer sur le cadre**. L'avatar, lui, en porte
- * un — le cahier des charges réserve l'angle coupé aux logos, boutons d'action,
- * avatars et badges, et c'en est un.
+ * Les avis ne sont plus des cartes empilées : ils forment un seul bloc séparé
+ * par des filets, comme sur les références. Une pile de cadres découpait la
+ * lecture ; la liste se balaie d'un trait.
  *
- * L'ancienneté est en mono et alignée à droite, comme sur la maquette : c'est
- * une donnée mesurée, et sa place fixe permet de balayer une pile d'avis en
- * lisant uniquement la colonne de droite pour repérer les récents.
+ * L'avatar porte l'angle coupé — le cahier des charges le réserve aux avatars,
+ * logos, boutons d'action et badges. Le commentaire s'aligne sur le nom, en
+ * retrait de l'avatar : l'œil descend une seule colonne de texte.
  *
- * Un avis sans commentaire n'est pas un avis vide : la note est l'information
- * principale, le texte un complément. On n'affiche donc rien à la place — pas
- * de « (aucun commentaire) » qui ferait trois lignes de bruit dans la liste.
+ * L'ancienneté est en mono, alignée à droite : c'est une donnée mesurée, et sa
+ * place fixe permet de repérer les avis récents en ne lisant que cette colonne.
+ *
+ * Un avis sans commentaire n'est pas un avis vide : la note suffit, on
+ * n'affiche rien à la place.
  */
-export function ReviewCard({ review }: ReviewCardProps) {
+export function ReviewCard({ review, first = false }: ReviewCardProps) {
   const theme = useTheme();
   const { formatAge } = useI18n();
 
   return (
     <View
       style={{
-        backgroundColor: theme.colors.surface,
-        borderWidth: 1,
-        borderColor: theme.colors.rule,
-        padding: theme.space.md,
-        gap: theme.space.md,
+        paddingHorizontal: theme.space.lg,
+        paddingVertical: theme.space.lg,
+        borderTopWidth: first ? 0 : 1,
+        borderTopColor: theme.colors.rule,
+        gap: theme.space.sm,
       }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.md }}>
         <ChamferView
           fill={theme.colors.primaryTint}
-          style={{ width: 40, height: 40 }}
+          style={{ width: AVATAR, height: AVATAR }}
           contentStyle={{
-            width: 40,
-            height: 40,
+            width: AVATAR,
+            height: AVATAR,
             alignItems: 'center',
             justifyContent: 'center',
           }}
@@ -61,19 +68,75 @@ export function ReviewCard({ review }: ReviewCardProps) {
           </Text>
         </ChamferView>
 
-        <View style={{ flex: 1, gap: 3 }}>
-          <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text variant="bodyStrong" numberOfLines={1} ellipsizeMode="tail">
             {review.authorName}
           </Text>
           <Stars value={review.rating} size={12} />
         </View>
 
-        <Text variant="dataSm" tone="muted">
+        <Text variant="dataSm" tone="muted" style={{ alignSelf: 'flex-start' }}>
           {formatAge(review.createdAt)}
         </Text>
       </View>
 
-      {review.comment ? <Text variant="body">{review.comment}</Text> : null}
+      {review.comment ? (
+        <Text variant="body" tone="secondary" style={{ marginLeft: AVATAR + theme.space.md }}>
+          {review.comment}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+/**
+ * Synthèse de la note, en tête de la section des avis.
+ *
+ * La note est le chiffre qu'on vient chercher : elle passe en grand, en mono,
+ * dans un carré encre qui la détache du reste — l'équivalent de la pastille
+ * des références, à l'angle droit de GEOCRAS. À côté, les étoiles et le nombre
+ * d'avis.
+ *
+ * La répartition par étoiles des références (barres 5 → 1) n'est pas dessinée :
+ * le serveur ne la fournit pas, et la recalculer sur les seuls avis chargés
+ * donnerait des proportions fausses dès qu'il y a plus d'une page.
+ */
+export function ReviewSummary({ rating, count }: { rating: number; count: number }) {
+  const theme = useTheme();
+  const { t, formatNumber } = useI18n();
+
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: theme.space.lg,
+        padding: theme.space.lg,
+      }}
+    >
+      <View
+        style={{
+          width: 76,
+          height: 76,
+          backgroundColor: theme.colors.hero,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Text variant="dataXl" style={{ color: theme.colors.onHero }}>
+          {formatNumber(rating)}
+        </Text>
+        <Text variant="caption" style={{ color: theme.colors.onHeroSecondary }}>
+          {t('garage.outOf5')}
+        </Text>
+      </View>
+
+      <View style={{ flex: 1, gap: theme.space.xs }}>
+        <Stars value={rating} size={18} />
+        <Text variant="data" tone="secondary">
+          {count} {t(count === 1 ? 'garage.reviewOne' : 'garage.reviewMany')}
+        </Text>
+      </View>
     </View>
   );
 }

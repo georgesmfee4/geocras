@@ -16,6 +16,7 @@ import { Button } from '../../src/ui/Button';
 import { ChamferView } from '../../src/ui/ChamferView';
 import {
   AccountGearIcon,
+  ChevronRightSmallIcon,
   CloseIcon,
   DrivingTabIcon,
   LoyaltyIcon,
@@ -310,14 +311,29 @@ function DrawerContent({ navigation }: DrawerContentComponentProps) {
                 {firstName ? `${t('drawer.hello')} ${firstName} !` : t('drawer.account')}
               </Text>
 
-              <Button
-                label={t('drawer.manageAccount')}
-                variant="outline"
-                // Coupe réduite : ce bouton n'est ni court ni pleine largeur, et
-                // `standard` y emportait un quart de sa longueur.
-                chamfer="subtle"
+              {/*
+                Lien sous le nom, et non plus bouton à contour : c'est l'accès
+                au profil des références (« Modifier le profil »), discret parce
+                qu'il sert rarement. Cible de 44 px tenue par le rembourrage.
+              */}
+              <Pressable
                 onPress={() => go('/compte')}
-              />
+                accessibilityRole="button"
+                hitSlop={8}
+                style={({ pressed }) => ({
+                  minHeight: MIN_TOUCH_TARGET,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: theme.space.xs,
+                  paddingHorizontal: theme.space.md,
+                  opacity: pressed ? 0.6 : 1,
+                })}
+              >
+                <Text variant="label" tone="primary">
+                  {t('drawer.manageAccount')}
+                </Text>
+                <ChevronRightSmallIcon color={theme.colors.primaryText} size={16} />
+              </Pressable>
             </>
           ) : (
             <>

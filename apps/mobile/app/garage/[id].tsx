@@ -1,41 +1,38 @@
-import * as Haptics from "expo-haptics";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from "react-native-safe-area-context";
-import { SERVICE_LABELS, type Service } from "@geocras/shared";
+import * as Haptics from 'expo-haptics';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SERVICE_LABELS, type Service } from '@geocras/shared';
 import {
   useGarageDetail,
   useGarageReviewPages,
   usePublishReview,
   useReviewEligibility,
-} from "../../src/api/hooks";
-import { forceProbe } from "../../src/api/reachability";
-import { useAuth } from "../../src/auth/AuthProvider";
-import { OpeningHoursTable, StatStrip } from "../../src/garage/GarageStats";
-import { PhotoCarousel } from "../../src/garage/PhotoCarousel";
-import { ReviewCard } from "../../src/garage/ReviewCard";
-import { ReviewSheet } from "../../src/garage/ReviewSheet";
-import { RoutePreview } from "../../src/garage/RoutePreview";
-import { useI18n } from "../../src/i18n/I18nProvider";
-import { useCoordinates } from "../../src/location/LocationProvider";
-import { useStableOrigin } from "../../src/location/useStableOrigin";
-import { ActiveRequestSearch } from "../../src/sos/ActiveRequestSearch";
-import { useSosEntry } from "../../src/sos/useSosEntry";
-import { useTheme } from "../../src/theme/ThemeProvider";
-import { MIN_TOUCH_TARGET } from "../../src/theme/tokens";
-import { Badge } from "../../src/ui/Badge";
-import { Button } from "../../src/ui/Button";
-import { CheckIcon, ChevronLeftIcon, StarIcon } from "../../src/ui/icons";
-import { SectionLabel } from "../../src/ui/SectionLabel";
-import { Skeleton } from "../../src/ui/Skeleton";
-import { resolveLoadState } from "../../src/ui/loadState";
-import { Stars } from "../../src/ui/Stars";
-import { StateView } from "../../src/ui/StateView";
-import { Text } from "../../src/ui/Text";
+} from '../../src/api/hooks';
+import { forceProbe } from '../../src/api/reachability';
+import { useAuth } from '../../src/auth/AuthProvider';
+import { OpeningHoursTable, StatStrip } from '../../src/garage/GarageStats';
+import { PhotoCarousel } from '../../src/garage/PhotoCarousel';
+import { ReviewCard, ReviewSummary } from '../../src/garage/ReviewCard';
+import { ReviewSheet } from '../../src/garage/ReviewSheet';
+import { RoutePreview } from '../../src/garage/RoutePreview';
+import { useI18n } from '../../src/i18n/I18nProvider';
+import { useCoordinates } from '../../src/location/LocationProvider';
+import { useStableOrigin } from '../../src/location/useStableOrigin';
+import { ActiveRequestSearch } from '../../src/sos/ActiveRequestSearch';
+import { useSosEntry } from '../../src/sos/useSosEntry';
+import { useTheme } from '../../src/theme/ThemeProvider';
+import { MIN_TOUCH_TARGET } from '../../src/theme/tokens';
+import { Badge } from '../../src/ui/Badge';
+import { Button } from '../../src/ui/Button';
+import { CheckIcon, ChevronLeftIcon, MapPinIcon, StarIcon } from '../../src/ui/icons';
+import { SectionLabel } from '../../src/ui/SectionLabel';
+import { Skeleton } from '../../src/ui/Skeleton';
+import { resolveLoadState } from '../../src/ui/loadState';
+import { Stars } from '../../src/ui/Stars';
+import { StateView } from '../../src/ui/StateView';
+import { Text } from '../../src/ui/Text';
 
 /**
  * Fiche d'un garage.
@@ -83,11 +80,8 @@ export default function GarageDetailScreen() {
 
   // Route authentifiée : on ne la sollicite pas pour un invité, qui n'a de
   // toute façon aucune intervention à son nom.
-  const eligibility = useReviewEligibility(
-    id ?? null,
-    authStatus === "authenticated",
-  );
-  const publish = usePublishReview(eligibility.data?.requestId ?? "", id ?? "");
+  const eligibility = useReviewEligibility(id ?? null, authStatus === 'authenticated');
+  const publish = usePublishReview(eligibility.data?.requestId ?? '', id ?? '');
 
   /** Feuille de notation ouverte. */
   const [reviewing, setReviewing] = useState(false);
@@ -109,6 +103,11 @@ export default function GarageDetailScreen() {
 
   const canReview = eligibility.data?.canReview === true;
 
+  /** Adresse lisible : libellé de rue puis quartier, ce qu'on dit à un taxi. */
+  const address = garage
+    ? [garage.addressLabel, garage.quarter].filter(Boolean).join(' · ') || null
+    : null;
+
   /**
    * Pourquoi la notation est fermée, dit en toutes lettres.
    *
@@ -117,16 +116,16 @@ export default function GarageDetailScreen() {
    * ce garage — et elle se dit en une ligne.
    */
   const blockedReason =
-    authStatus !== "authenticated"
-      ? t("review.needsAccount")
-      : eligibility.data?.reason === "already_reviewed"
-        ? t("review.alreadyDone")
-        : eligibility.data?.reason === "no_closed_request"
-          ? t("review.needsClosed")
+    authStatus !== 'authenticated'
+      ? t('review.needsAccount')
+      : eligibility.data?.reason === 'already_reviewed'
+        ? t('review.alreadyDone')
+        : eligibility.data?.reason === 'no_closed_request'
+          ? t('review.needsClosed')
           : null;
 
   useEffect(() => {
-    if (review !== "1" || autoReviewDone.current) return;
+    if (review !== '1' || autoReviewDone.current) return;
     if (eligibility.data?.canReview !== true) return;
     autoReviewDone.current = true;
     setReviewing(true);
@@ -139,9 +138,7 @@ export default function GarageDetailScreen() {
 
       try {
         await publish.mutateAsync({ rating: stars, comment });
-        void Haptics.notificationAsync(
-          Haptics.NotificationFeedbackType.Success,
-        );
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         setReviewing(false);
       } catch (cause) {
         setReviewError(translateError(cause));
@@ -174,8 +171,8 @@ export default function GarageDetailScreen() {
       <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
         <StateView
           state={detailState}
-          title={detailState === "not_found" ? t("garage.notFound") : undefined}
-          actionLabel={t("state.retry")}
+          title={detailState === 'not_found' ? t('garage.notFound') : undefined}
+          actionLabel={t('state.retry')}
           onAction={() => {
             forceProbe();
             void detail.refetch();
@@ -194,7 +191,7 @@ export default function GarageDetailScreen() {
           hitSlop={10}
           // Au-dessus de la barre de navigation Android, jamais dessous.
           style={{
-            alignSelf: "center",
+            alignSelf: 'center',
             paddingHorizontal: theme.space.lg,
             paddingTop: theme.space.lg,
             paddingBottom: theme.space.lg + insets.bottom,
@@ -202,7 +199,7 @@ export default function GarageDetailScreen() {
           }}
         >
           <Text variant="label" tone="primary">
-            {t("sos.back")}
+            {t('sos.back')}
           </Text>
         </Pressable>
       </View>
@@ -237,8 +234,8 @@ export default function GarageDetailScreen() {
           <View style={{ gap: theme.space.md }}>
             <View
               style={{
-                flexDirection: "row",
-                alignItems: "flex-start",
+                flexDirection: 'row',
+                alignItems: 'flex-start',
                 gap: theme.space.md,
               }}
             >
@@ -248,7 +245,7 @@ export default function GarageDetailScreen() {
 
               {garage.certified ? (
                 <Badge
-                  label={t("garage.certified")}
+                  label={t('garage.certified')}
                   tone="solid"
                   icon={CheckIcon}
                   style={{ marginTop: theme.space.xs }}
@@ -258,55 +255,60 @@ export default function GarageDetailScreen() {
 
             <View
               style={{
-                flexDirection: "row",
-                alignItems: "center",
+                flexDirection: 'row',
+                alignItems: 'center',
                 gap: theme.space.sm,
               }}
             >
               <Stars value={garage.rating} size={14} />
-              <Text
-                variant="dataSm"
-                tone="secondary"
-                numberOfLines={1}
-                style={{ flexShrink: 1 }}
-              >
-                {formatNumber(garage.rating)} · {garage.reviewCount}{" "}
-                {t(
-                  garage.reviewCount === 1
-                    ? "garage.reviewOne"
-                    : "garage.reviewMany",
-                )}
-                {anchored ? ` · ${formatDistance(garage.distanceM)}` : ""}
+              <Text variant="dataSm" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
+                {formatNumber(garage.rating)} · {garage.reviewCount}{' '}
+                {t(garage.reviewCount === 1 ? 'garage.reviewOne' : 'garage.reviewMany')}
+                {anchored ? ` · ${formatDistance(garage.distanceM)}` : ''}
               </Text>
             </View>
+
+            {address ? (
+              <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.sm }}>
+                <MapPinIcon color={theme.colors.primaryVivid} size={16} />
+                <Text
+                  variant="bodySm"
+                  tone="secondary"
+                  style={{ flex: 1 }}
+                  accessibilityLabel={`${t('garage.address')} : ${address}`}
+                >
+                  {address}
+                </Text>
+              </View>
+            ) : null}
           </View>
 
           <StatStrip
             openNow={garage.openNow}
             openingHours={garage.openingHours}
             yearsInBusiness={garage.yearsInBusiness}
-            towing={garage.services.includes("towing")}
+            towing={garage.services.includes('towing')}
           />
 
           {garage.description ? (
             <View style={{ gap: theme.space.md }}>
-              <SectionLabel>{t("garage.about")}</SectionLabel>
-              <Text variant="body">{garage.description}</Text>
+              <SectionLabel>{t('garage.about')}</SectionLabel>
+              <ExpandableText text={garage.description} />
             </View>
           ) : null}
 
           <View style={{ gap: theme.space.md }}>
-            <SectionLabel>{t("garage.route")}</SectionLabel>
+            <SectionLabel>{t('garage.route')}</SectionLabel>
             <RoutePreview garage={garage} origin={anchored} />
           </View>
 
           {garage.services.length > 0 ? (
             <View style={{ gap: theme.space.md }}>
-              <SectionLabel>{t("garage.services")}</SectionLabel>
+              <SectionLabel>{t('garage.services')}</SectionLabel>
               <View
                 style={{
-                  flexDirection: "row",
-                  flexWrap: "wrap",
+                  flexDirection: 'row',
+                  flexWrap: 'wrap',
                   gap: theme.space.sm,
                 }}
               >
@@ -318,40 +320,50 @@ export default function GarageDetailScreen() {
           ) : null}
 
           <View style={{ gap: theme.space.md }}>
-            <SectionLabel>{t("garage.hours")}</SectionLabel>
-            <OpeningHoursTable hours={garage.openingHours} />
+            <SectionLabel>{t('garage.hours')}</SectionLabel>
+            <OpeningHoursTable hours={garage.openingHours} openNow={garage.openNow} />
           </View>
 
           <View style={{ gap: theme.space.md }}>
+            <SectionLabel>{t('garage.reviews')}</SectionLabel>
+
+            {/*
+              Synthèse et avis dans un même bloc : la note en tête, puis la
+              liste, séparés par des filets. Les références posent la synthèse
+              au-dessus des avis qu'elle résume ; un seul cadre dit qu'ils vont
+              ensemble.
+            */}
             <View
               style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: theme.space.md,
+                backgroundColor: theme.colors.surface,
+                borderWidth: 1,
+                borderColor: theme.colors.rule,
               }}
             >
-              <SectionLabel>{t("garage.reviews")}</SectionLabel>
-              <View style={{ flex: 1 }} />
-              <Text variant="data" tone="secondary">
-                {garage.reviewCount}
-              </Text>
+              <ReviewSummary rating={garage.rating} count={garage.reviewCount} />
+
+              <View style={{ height: 1, backgroundColor: theme.colors.rule }} />
+
+              {allReviews.length === 0 && !reviews.isLoading ? (
+                <Text variant="body" tone="muted" style={{ padding: theme.space.lg }}>
+                  {t('garage.reviewsEmpty')}
+                </Text>
+              ) : null}
+
+              {allReviews.map((item, index) => (
+                <ReviewCard key={item.id} review={item} first={index === 0} />
+              ))}
+
+              {reviews.isLoading ? (
+                <View style={{ padding: theme.space.lg }}>
+                  <Skeleton width="100%" height={72} />
+                </View>
+              ) : null}
             </View>
-
-            {allReviews.length === 0 && !reviews.isLoading ? (
-              <Text variant="body" tone="muted">
-                {t("garage.reviewsEmpty")}
-              </Text>
-            ) : null}
-
-            {allReviews.map((review) => (
-              <ReviewCard key={review.id} review={review} />
-            ))}
-
-            {reviews.isLoading ? <Skeleton width="100%" height={96} /> : null}
 
             {reviews.hasNextPage ? (
               <Button
-                label={t("garage.reviewsAll")}
+                label={t('garage.reviewsAll')}
                 variant="outline"
                 fullWidth
                 loading={reviews.isFetchingNextPage}
@@ -368,10 +380,7 @@ export default function GarageDetailScreen() {
       */}
       <View
         pointerEvents="none"
-        style={[
-          styles.backLayer,
-          { height: insets.top, backgroundColor: theme.colors.background },
-        ]}
+        style={[styles.backLayer, { height: insets.top, backgroundColor: theme.colors.background }]}
       />
 
       {/*
@@ -379,23 +388,19 @@ export default function GarageDetailScreen() {
         références carte. L'ombre le détache aussi bien d'une photo claire que
         du texte qui défile dessous.
       */}
-      <SafeAreaView
-        edges={["top"]}
-        style={styles.backLayer}
-        pointerEvents="box-none"
-      >
+      <SafeAreaView edges={['top']} style={styles.backLayer} pointerEvents="box-none">
         <Pressable
           onPress={() => router.back()}
           accessibilityRole="button"
-          accessibilityLabel={t("sos.back")}
+          accessibilityLabel={t('sos.back')}
           hitSlop={8}
           style={({ pressed }) => ({
             marginLeft: theme.space.lg,
             marginTop: theme.space.sm,
             width: MIN_TOUCH_TARGET,
             height: MIN_TOUCH_TARGET,
-            alignItems: "center",
-            justifyContent: "center",
+            alignItems: 'center',
+            justifyContent: 'center',
             backgroundColor: theme.colors.surface,
             borderRadius: theme.radius.pill,
             shadowColor: theme.colors.shadow,
@@ -424,7 +429,7 @@ export default function GarageDetailScreen() {
           </Text>
         ) : null}
 
-        <View style={{ flexDirection: "row", gap: theme.space.md }}>
+        <View style={{ flexDirection: 'row', gap: theme.space.md }}>
           <Pressable
             onPress={() => {
               void Haptics.selectionAsync();
@@ -433,24 +438,19 @@ export default function GarageDetailScreen() {
             }}
             disabled={!canReview}
             accessibilityRole="button"
-            accessibilityLabel={t("garage.rate")}
+            accessibilityLabel={t('garage.rate')}
             accessibilityState={{ disabled: !canReview }}
             style={({ pressed }) => ({
               width: 60,
               minHeight: MIN_TOUCH_TARGET + 4,
               borderWidth: 1.5,
-              borderColor: canReview
-                ? theme.colors.ink
-                : theme.colors.fieldBorder,
-              alignItems: "center",
-              justifyContent: "center",
+              borderColor: canReview ? theme.colors.ink : theme.colors.fieldBorder,
+              alignItems: 'center',
+              justifyContent: 'center',
               opacity: !canReview ? 0.5 : pressed ? 0.7 : 1,
             })}
           >
-            <StarIcon
-              color={canReview ? theme.colors.warning : theme.colors.muted}
-              size={22}
-            />
+            <StarIcon color={canReview ? theme.colors.warning : theme.colors.muted} size={22} />
           </Pressable>
 
           {/*
@@ -458,7 +458,7 @@ export default function GarageDetailScreen() {
             décrit le véhicule et la panne avant d'engager qui que ce soit.
           */}
           <Button
-            label={t("garage.requestAssistance")}
+            label={t('garage.requestAssistance')}
             fullWidth
             style={{ flex: 1 }}
             onPress={() => sosEntry.start(garage.id)}
@@ -484,14 +484,55 @@ export default function GarageDetailScreen() {
   );
 }
 
+/**
+ * Description repliée sur quatre lignes, « Lire la suite » pour la déplier.
+ *
+ * Une présentation de garage peut faire dix lignes, et elle repoussait les
+ * horaires et les avis hors de l'écran. Le lien n'apparaît que si le texte
+ * dépasse vraiment : mesuré au premier rendu, pas deviné sur sa longueur.
+ */
+function ExpandableText({ text }: { text: string }) {
+  const theme = useTheme();
+  const { t } = useI18n();
+  const [expanded, setExpanded] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+  const [measured, setMeasured] = useState(false);
+
+  return (
+    <View style={{ gap: theme.space.xs }}>
+      <Text
+        variant="body"
+        tone="secondary"
+        numberOfLines={expanded || !measured ? undefined : COLLAPSED_LINES}
+        onTextLayout={(event) => {
+          if (measured) return;
+          setOverflows(event.nativeEvent.lines.length > COLLAPSED_LINES);
+          setMeasured(true);
+        }}
+      >
+        {text}
+      </Text>
+
+      {overflows ? (
+        <Pressable
+          onPress={() => setExpanded((value) => !value)}
+          accessibilityRole="button"
+          hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
+          style={({ pressed }) => ({ alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}
+        >
+          <Text variant="labelSm" tone="primary">
+            {expanded ? t('garage.readLess') : t('garage.readMore')}
+          </Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+const COLLAPSED_LINES = 4;
+
 /** Compétence du garage : une étiquette, pas un bouton — il n'y a rien à filtrer ici. */
-function ServiceTag({
-  service,
-  locale,
-}: {
-  service: Service;
-  locale: "fr" | "en";
-}) {
+function ServiceTag({ service, locale }: { service: Service; locale: 'fr' | 'en' }) {
   const theme = useTheme();
 
   return (
@@ -537,5 +578,5 @@ function DetailSkeleton() {
 }
 
 const styles = StyleSheet.create({
-  backLayer: { position: "absolute", top: 0, left: 0, right: 0 },
+  backLayer: { position: 'absolute', top: 0, left: 0, right: 0 },
 });

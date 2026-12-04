@@ -55,6 +55,8 @@ const lightColors = {
   fieldBorder: '#D6D1C6',
   /** Fond de champ de saisie. */
   fieldFill: '#FAF9F6',
+  /** Tuile derrière un pictogramme de liste (menu, réglages). */
+  iconTile: '#F1EEE7',
   /** Succès en texte et en icône : 5,32:1 sur blanc. */
   success: '#1F7A4D',
   /** Aplat de succès sous un texte `onPrimary` (5,32:1). */
@@ -219,6 +221,7 @@ const darkColors: Colors = {
   rule: '#2A2724',
   fieldBorder: '#3A3632',
   fieldFill: '#171614',
+  iconTile: '#262320',
   // Texte vert éclairci (7,7:1) ; l'aplat, lui, reste foncé pour porter du blanc.
   success: '#5BBF8A',
   successFill: '#1F7A4D',

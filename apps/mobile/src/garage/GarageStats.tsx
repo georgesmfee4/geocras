@@ -3,6 +3,7 @@ import type { OpeningHours } from '@geocras/shared';
 import { useI18n } from '../i18n/I18nProvider';
 import type { TranslationKey } from '../i18n/translations';
 import { useTheme } from '../theme/ThemeProvider';
+import { ClockIcon } from '../ui/icons';
 import { Text, type TextTone } from '../ui/Text';
 import { currentWeekDay, formatOpeningRange, todayRange, WEEK_DAYS, type WeekDay } from './hours';
 
@@ -102,15 +103,26 @@ function StatCell({
  * La semaine entière, jour courant mis en avant.
  *
  * Sept lignes plutôt qu'un dépliant : elles tiennent en un écran, et quelqu'un
- * qui prévoit de passer demain matin n'a pas à toucher quoi que ce soit pour le
- * savoir. Le jour courant est en encre, les autres en secondaire — la
- * hiérarchie porte l'information, sans surligneur ni pastille.
+ * qui prévoit de passer demain matin n'a rien à toucher pour le savoir.
+ *
+ * En tête, l'état du moment — ouvert ou fermé, avec la plage du jour — parce
+ * que c'est la question qu'on se pose d'abord. La ligne du jour porte un fond
+ * teinté et un filet rouge à gauche, comme la ligne active d'une liste : on la
+ * trouve sans lire les jours.
  */
-export function OpeningHoursTable({ hours }: { hours: OpeningHours | null }) {
+export function OpeningHoursTable({
+  hours,
+  openNow,
+}: {
+  hours: OpeningHours | null;
+  /** État calculé par le serveur ; sans lui, l'en-tête n'est pas affiché. */
+  openNow?: boolean;
+}) {
   const theme = useTheme();
   const { t, locale } = useI18n();
 
   const today = currentWeekDay();
+  const todayText = todayRange(hours, locale);
 
   return (
     <View
@@ -120,6 +132,35 @@ export function OpeningHoursTable({ hours }: { hours: OpeningHours | null }) {
         borderColor: theme.colors.rule,
       }}
     >
+      {openNow === undefined ? null : (
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: theme.space.sm,
+            paddingHorizontal: theme.space.lg,
+            paddingVertical: theme.space.md,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.colors.rule,
+          }}
+        >
+          <ClockIcon color={openNow ? theme.colors.success : theme.colors.warningText} size={18} />
+          <Text
+            variant="bodyStrong"
+            tone={openNow ? 'success' : 'warning'}
+            style={{ flex: 1 }}
+            numberOfLines={1}
+          >
+            {openNow ? t('garage.openNow') : t('garage.closedNow')}
+          </Text>
+          {todayText ? (
+            <Text variant="data" tone="secondary">
+              {todayText}
+            </Text>
+          ) : null}
+        </View>
+      )}
+
       {WEEK_DAYS.map((day, index) => {
         const range = hours ? formatOpeningRange(hours[day], locale) : null;
         const isToday = day === today;
@@ -130,22 +171,43 @@ export function OpeningHoursTable({ hours }: { hours: OpeningHours | null }) {
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              paddingHorizontal: theme.space.md,
-              paddingVertical: theme.space.sm + 2,
-              borderTopWidth: index === 0 ? 0 : 1,
+              minHeight: 44,
+              paddingHorizontal: theme.space.lg,
+              backgroundColor: isToday ? theme.colors.primaryTint : 'transparent',
+              borderTopWidth: index === 0 || isToday ? 0 : 1,
               borderTopColor: theme.colors.rule,
             }}
           >
+            {isToday ? (
+              <View
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: 3,
+                  backgroundColor: theme.colors.primaryVivid,
+                }}
+              />
+            ) : null}
+
             <Text
               variant={isToday ? 'bodyStrong' : 'body'}
               tone={isToday ? 'ink' : 'secondary'}
               style={{ flex: 1 }}
+              numberOfLines={1}
             >
               {t(DAY_LABELS[day])}
+              {isToday ? (
+                <Text variant="bodySm" tone="primary">
+                  {'  '}
+                  {t('garage.today')}
+                </Text>
+              ) : null}
             </Text>
 
-            {/* Fermé n'est pas une heure : ça reste en Inter, quand une plage
-                horaire passe en mono comme toute donnée mesurée. */}
+            {/* « Fermé » n'est pas une heure : il reste en Plex Sans, quand une
+                plage horaire passe en mono comme toute donnée mesurée. */}
             {range ? (
               <Text variant={isToday ? 'monoStrong' : 'mono'} tone={isToday ? 'ink' : 'secondary'}>
                 {range}

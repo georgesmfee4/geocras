@@ -1,12 +1,12 @@
-import { Pressable, View } from "react-native";
-import Svg, { Path } from "react-native-svg";
-import type { GarageSummary } from "@geocras/shared";
-import { useI18n } from "../i18n/I18nProvider";
-import { useTheme } from "../theme/ThemeProvider";
-import { ChamferView } from "./ChamferView";
-import { GarageThumb } from "./GarageThumb";
-import { Text } from "./Text";
-import { radius, fixedColors } from "../theme/tokens";
+import { Pressable, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import type { GarageSummary } from '@geocras/shared';
+import { useI18n } from '../i18n/I18nProvider';
+import { useTheme } from '../theme/ThemeProvider';
+import { ChamferView } from './ChamferView';
+import { GarageThumb } from './GarageThumb';
+import { Text } from './Text';
+import { radius, fixedColors } from '../theme/tokens';
 
 export type GarageCardProps = {
   garage: GarageSummary;
@@ -29,12 +29,7 @@ export type GarageCardProps = {
  * Toute la ligne de données est en mono avec `tabular-nums` : sans ça, passer
  * de « 500 m » à « 1,2 km » au défilement décale le badge certifié.
  */
-export function GarageCard({
-  garage,
-  onPress,
-  width = 250,
-  selected = false,
-}: GarageCardProps) {
+export function GarageCard({ garage, onPress, width = 250, selected = false }: GarageCardProps) {
   const theme = useTheme();
   const { t, formatNumber, formatDistance, formatDuration } = useI18n();
 
@@ -45,14 +40,14 @@ export function GarageCard({
       accessibilityState={{ selected }}
       accessibilityLabel={[
         `${garage.name}, numéro ${garage.rank}`,
-        garage.certified ? "certifié" : null,
+        garage.certified ? 'certifié' : null,
         `note ${formatNumber(garage.rating)} sur 5`,
         formatDistance(garage.distanceM),
         `${garage.etaMin} minutes`,
-        garage.openNow ? t("garage.open") : t("garage.closed"),
+        garage.openNow ? t('garage.open') : t('garage.closed'),
       ]
         .filter(Boolean)
-        .join(", ")}
+        .join(', ')}
       style={({ pressed }) => ({
         width,
         backgroundColor: theme.colors.surface,
@@ -65,9 +60,9 @@ export function GarageCard({
         shadowColor: theme.colors.shadow,
         ...theme.elevation.e3,
         padding: theme.space.md,
-        flexDirection: "row",
+        flexDirection: 'row',
         gap: theme.space.md,
-        alignItems: "center",
+        alignItems: 'center',
         opacity: pressed ? 0.85 : 1,
       })}
     >
@@ -89,7 +84,7 @@ export function GarageCard({
         <ChamferView
           fill={theme.colors.ink}
           style={{
-            position: "absolute",
+            position: 'absolute',
             top: 0,
             left: 0,
             width: 18,
@@ -98,8 +93,8 @@ export function GarageCard({
           contentStyle={{
             width: 18,
             height: 18,
-            alignItems: "center",
-            justifyContent: "center",
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
           <Text variant="rank" tone="onInk">
@@ -111,8 +106,8 @@ export function GarageCard({
       <View style={{ flex: 1, gap: 2 }}>
         <View
           style={{
-            flexDirection: "row",
-            alignItems: "center",
+            flexDirection: 'row',
+            alignItems: 'center',
             gap: theme.space.xs,
           }}
         >
@@ -128,13 +123,11 @@ export function GarageCard({
           >
             {garage.name}
           </Text>
-          {garage.certified ? (
-            <CertifiedTick color={theme.colors.primaryVivid} />
-          ) : null}
+          {garage.certified ? <CertifiedTick color={theme.colors.primaryVivid} /> : null}
         </View>
 
         <Text variant="dataSm" tone="secondary" numberOfLines={1}>
-          ★{formatNumber(garage.rating)} · {formatDistance(garage.distanceM)} ·{" "}
+          ★{formatNumber(garage.rating)} · {formatDistance(garage.distanceM)} ·{' '}
           {formatDuration(garage.etaMin)}
         </Text>
 
@@ -146,7 +139,7 @@ export function GarageCard({
         */}
         {!garage.openNow ? (
           <Text variant="caption" tone="warning" numberOfLines={1}>
-            {t("garage.closed")}
+            {t('garage.closed')}
           </Text>
         ) : null}
       </View>
@@ -162,8 +155,8 @@ function CertifiedTick({ color }: { color: string }) {
         height: 15,
         borderRadius: radius.xs,
         backgroundColor: color,
-        alignItems: "center",
-        justifyContent: "center",
+        alignItems: 'center',
+        justifyContent: 'center',
       }}
     >
       <Svg width={10} height={10} viewBox="0 0 24 24">

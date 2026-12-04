@@ -1,12 +1,12 @@
-import { Marker } from "@maplibre/maplibre-react-native";
-import { Pressable, View } from "react-native";
-import Svg, { Ellipse } from "react-native-svg";
-import type { GarageSummary } from "@geocras/shared";
-import { useI18n } from "../i18n/I18nProvider";
-import { useTheme } from "../theme/ThemeProvider";
-import { markerShadow } from "../theme/tokens";
-import { GarageMarker } from "../ui/GarageMarker";
-import { Text } from "../ui/Text";
+import { Marker } from '@maplibre/maplibre-react-native';
+import { Pressable, View } from 'react-native';
+import Svg, { Ellipse } from 'react-native-svg';
+import type { GarageSummary } from '@geocras/shared';
+import { useI18n } from '../i18n/I18nProvider';
+import { useTheme } from '../theme/ThemeProvider';
+import { markerShadow } from '../theme/tokens';
+import { GarageMarker } from '../ui/GarageMarker';
+import { Text } from '../ui/Text';
 
 export type GarageMarkersProps = {
   garages: readonly GarageSummary[];
@@ -47,18 +47,11 @@ const SELECTED_SCALE = 1.18;
  * La bulle va au garage sélectionné ; à défaut au n° 1, comme la maquette.
  * Deux bulles simultanées se chevaucheraient en zone dense.
  */
-function hasCallout(
-  garage: { id: string; rank: number },
-  selectedId: string | null,
-) {
+function hasCallout(garage: { id: string; rank: number }, selectedId: string | null) {
   return selectedId === null ? garage.rank === 1 : garage.id === selectedId;
 }
 
-export function GarageMarkers({
-  garages,
-  onSelect,
-  selectedId = null,
-}: GarageMarkersProps) {
+export function GarageMarkers({ garages, onSelect, selectedId = null }: GarageMarkersProps) {
   const theme = useTheme();
   const { formatDistance } = useI18n();
 
@@ -70,11 +63,7 @@ export function GarageMarkers({
         // lui couvrirait la fin du nom et la distance. Seul l'ordre d'affichage
         // change ; le rang reste celui du serveur.
         [...garages]
-          .sort(
-            (a, b) =>
-              Number(hasCallout(a, selectedId)) -
-              Number(hasCallout(b, selectedId)),
-          )
+          .sort((a, b) => Number(hasCallout(a, selectedId)) - Number(hasCallout(b, selectedId)))
           .map((garage) => {
             const isSelected = garage.id === selectedId;
             const showCallout = hasCallout(garage, selectedId);
@@ -92,14 +81,14 @@ export function GarageMarkers({
                   accessibilityRole="button"
                   accessibilityState={{ selected: isSelected }}
                   accessibilityLabel={`${garage.name}, numéro ${garage.rank}${
-                    garage.certified ? ", certifié" : ""
+                    garage.certified ? ', certifié' : ''
                   }, ${formatDistance(garage.distanceM)}`}
                   // La zone tactile déborde volontairement l'écusson : 38 px de
                   // large est en dessous de la cible de 44 px, et on tape debout,
                   // parfois en marchant.
                   hitSlop={{ top: 8, bottom: 8, left: 10, right: 10 }}
                   style={{
-                    alignItems: "center",
+                    alignItems: 'center',
                     paddingBottom: SHADOW_OVERHANG,
                   }}
                 >
@@ -111,17 +100,14 @@ export function GarageMarkers({
                   <View
                     pointerEvents="none"
                     style={{
-                      position: "absolute",
+                      position: 'absolute',
                       bottom: 0,
                       left: 0,
                       right: 0,
-                      alignItems: "center",
+                      alignItems: 'center',
                     }}
                   >
-                    <Svg
-                      width={markerShadow.width}
-                      height={markerShadow.height}
-                    >
+                    <Svg width={markerShadow.width} height={markerShadow.height}>
                       <Ellipse
                         cx={markerShadow.width / 2}
                         cy={markerShadow.height / 2}
@@ -142,8 +128,8 @@ export function GarageMarkers({
                         paddingVertical: theme.space.xs + 2,
                         marginBottom: theme.space.sm,
                         maxWidth: 220,
-                        flexDirection: "row",
-                        alignItems: "center",
+                        flexDirection: 'row',
+                        alignItems: 'center',
                         gap: theme.space.sm,
                       }}
                     >
@@ -155,11 +141,7 @@ export function GarageMarkers({
                       >
                         {garage.name}
                       </Text>
-                      <Text
-                        variant="dataSm"
-                        tone="onInk"
-                        style={{ opacity: 0.75 }}
-                      >
+                      <Text variant="dataSm" tone="onInk" style={{ opacity: 0.75 }}>
                         {formatDistance(garage.distanceM)}
                       </Text>
                     </View>
@@ -179,15 +161,12 @@ export function GarageMarkers({
                       isSelected
                         ? {
                             transform: [{ scale: SELECTED_SCALE }],
-                            transformOrigin: "bottom center",
+                            transformOrigin: 'bottom center',
                           }
                         : undefined
                     }
                   >
-                    <GarageMarker
-                      rank={garage.rank}
-                      certified={garage.certified}
-                    />
+                    <GarageMarker rank={garage.rank} certified={garage.certified} />
                   </View>
                 </Pressable>
               </Marker>
