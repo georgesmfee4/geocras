@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>GeoCras — Mettre le serveur en ligne</title>
+<style>
+/*FONTS*/
+
+:root{
+  --bg:#F6F4EF; --surface:#FFFFFF; --ink:#1C1A17; --ink2:#6E6A62;
+  --muted:#A39D91; --rule:#E8E4DB; --red:#E53935; --red-dark:#C62A26;
+  --tint:#FCECEA; --success:#2F8F5B; --warn:#E0A32E; --blue:#2D6FD6;
+}
+
+@page{ size:A4; margin:18mm 16mm; }
+
+*{ box-sizing:border-box; }
+
+html,body{
+  margin:0; padding:0;
+  background:var(--bg); color:var(--ink);
+  font-family:'IBM Plex Sans','Segoe UI',sans-serif;
+  font-size:10.2pt; line-height:1.52;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+
+@media screen{
+  body{ margin:0 auto; max-width:210mm; padding:18mm 16mm; }
+}
+
+.n{ font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; }
+
+.lbl{
+  font-size:8pt; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink2); display:flex; align-items:center; gap:8px; margin:0 0 6px;
+}
+.lbl::before{ content:''; display:block; width:14px; height:2px; background:var(--red); flex:none; }
+
+h1,h2,h3{ margin:0; font-weight:700; }
+h2{ font-size:17pt; line-height:1.2; letter-spacing:-.01em; margin:0 0 10px; }
+h3{ font-size:11pt; margin:0 0 4px; }
+h4{ font-size:9.6pt; margin:14px 0 4px; font-weight:600; }
+p{ margin:0 0 9px; }
+strong{ font-weight:600; }
+em{ font-style:normal; color:var(--red-dark); font-weight:600; }
+code{ font-family:'IBM Plex Mono',monospace; font-size:.92em; background:var(--tint); padding:0 3px; }
+
+section{ page-break-inside:auto; margin:0 0 20px; }
+section + section{ margin-top:22px; }
+.break{ page-break-before:always; }
+.keep{ page-break-inside:avoid; }
+
+/* ── Couverture ────────────────────────────────────────────────────── */
+.cover{
+  margin:-18mm -16mm; padding:34mm 22mm 20mm;
+  height:297mm; background:var(--ink); color:#FFF;
+  display:flex; flex-direction:column;
+  page-break-after:always;
+}
+.mark{
+  width:56px; height:56px; background:var(--red); margin-bottom:34mm;
+  clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%);
+}
+.wm{ font-size:15pt; letter-spacing:.11em; margin-bottom:26mm; }
+.wm .a{ font-weight:400; }
+.wm .b{ font-weight:700; }
+.cover h1{ font-size:34pt; line-height:1.08; letter-spacing:-.02em; max-width:15ch; }
+.cover .sub{
+  margin-top:14px; font-size:11.5pt; line-height:1.5;
+  color:rgba(255,255,255,.72); max-width:48ch;
+}
+.cover .foot{
+  margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,.18);
+  display:flex; gap:30px; font-size:8.5pt; color:rgba(255,255,255,.6);
+}
+.cover .foot b{ display:block; color:#FFF; font-weight:400; margin-top:3px; }
+
+/* ── Blocs ─────────────────────────────────────────────────────────── */
+.card{
+  background:var(--surface); border:1px solid var(--rule);
+  padding:13px 15px; page-break-inside:avoid; margin:0 0 11px;
+}
+.accent{ border-left:3px solid var(--red); }
+.accent-ink{ border-left:3px solid var(--ink); }
+.accent-ok{ border-left:3px solid var(--success); }
+
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+.grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:11px; }
+
+table{ width:100%; border-collapse:collapse; page-break-inside:avoid; margin:0 0 10px; }
+th,td{ text-align:left; padding:7px 9px; border-bottom:1px solid var(--rule); vertical-align:top; }
+th{
+  font-size:7.6pt; font-weight:600; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--ink2); border-bottom:1px solid var(--ink);
+}
+tbody tr:last-child td{ border-bottom:none; }
+table.boxed{ background:var(--surface); border:1px solid var(--rule); }
+td.n, th.n{ font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; }
+
+ol.brief{ list-style:none; margin:0; padding:0; counter-reset:b; }
+ol.brief li{
+  counter-increment:b; display:flex; gap:13px;
+  padding:11px 0; border-top:1px solid var(--rule); page-break-inside:avoid;
+}
+ol.brief li::before{
+  content:counter(b,decimal-leading-zero);
+  font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:600;
+  color:var(--red); flex:none; width:22px; padding-top:1px;
+}
+
+/* ── Points de rupture ─────────────────────────────────────────────── */
+.dec{ page-break-inside:avoid; margin:0 0 13px; background:var(--surface); border:1px solid var(--rule); }
+.dec-h{ display:flex; gap:12px; align-items:flex-start; padding:11px 14px 9px; }
+.dec-n{
+  flex:none; width:26px; height:26px; background:var(--ink); color:#FFF;
+  font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:600;
+  display:flex; align-items:center; justify-content:center;
+  clip-path:polygon(0 0,100% 0,100% 66%,66% 100%,0 100%);
+}
+.dec-n.red{ background:var(--red); }
+.dec-b{ padding:0 14px 12px 52px; }
+.dec-b .row{ display:flex; gap:9px; margin-top:7px; }
+.dec-b .k{
+  flex:none; width:96px; font-size:7.6pt; font-weight:600; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); padding-top:2px;
+}
+.dec-b .v{ flex:1; }
+.dec-b .v.no{ color:var(--ink2); }
+
+.diagram{ background:var(--surface); border:1px solid var(--rule); padding:15px; page-break-inside:avoid; margin:0 0 11px; }
+.diagram svg{ display:block; width:100%; height:auto; }
+
+.pill{
+  display:inline-block; border:1px solid var(--ink); padding:1px 7px;
+  font-size:7.6pt; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+}
+.pill.red{ border-color:var(--red); color:var(--red-dark); }
+.pill.ok{ border-color:var(--success); color:var(--success); }
+.pill.warn{ border-color:var(--warn); color:#8a6414; }
+.quote{ border-left:2px solid var(--rule); padding-left:13px; color:var(--ink2); }
+.big{ font-family:'IBM Plex Mono',monospace; font-size:20pt; font-weight:600; line-height:1; }
+.cap{ font-size:8.5pt; color:var(--ink2); }
+ul.tight{ margin:6px 0 9px; padding-left:17px; }
+ul.tight li{ margin-bottom:4px; }
+
+pre{
+  font-family:'IBM Plex Mono',monospace; font-size:8.4pt; line-height:1.5;
+  background:var(--ink); color:#F2EFE8; padding:11px 13px; margin:0 0 10px;
+  white-space:pre-wrap; word-break:break-word; page-break-inside:avoid;
+}
+pre .c{ color:#A39D91; }
+pre.light{ background:var(--surface); color:var(--ink); border:1px solid var(--rule); }
+pre.light .c{ color:var(--muted); }
+
+.end{
+  margin-top:24px; padding-top:11px; border-top:2px solid var(--ink);
+  font-size:8.5pt; color:var(--ink2); page-break-inside:avoid;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ COUVERTURE ═══════════════════════════ -->
+<div class="cover">
+  <div class="mark"></div>
+  <div class="wm"><span class="a">GEO</span><span class="b">CRAS</span></div>
+
+  <h1>Mettre le serveur en ligne</h1>
+  <div class="sub">
+    Du serveur local à un backend hébergé, et d’Expo&nbsp;Go à un APK qu’on
+    installe sur un vrai téléphone. Ce qui bloque aujourd’hui, ce qui change,
+    dans quel ordre — et pourquoi le temps de réponse se décide avant la
+    première ligne de configuration.
+  </div>
+
+  <div class="foot">
+    <div>Note de déploiement<b>Infrastructure &amp; livraison</b></div>
+    <div>Date<b class="n">3 septembre 2026</b></div>
+    <div>Périmètre<b>Yaoundé — première mise en ligne</b></div>
+    <div>Statut<b>À exécuter — aucun code modifié</b></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ EN BREF ══════════════════════════════ -->
+<section>
+  <div class="lbl">En bref</div>
+  <h2>Six points, si vous ne lisez que cette page</h2>
+
+  <ol class="brief">
+    <li><div>Une seule chose empêche réellement un APK de fonctionner :
+      <strong>il ne sait pas où appeler</strong>. En développement, l’adresse du
+      serveur est déduite de l’IP de Metro. Dans un APK il n’y a pas de Metro :
+      le code retombe sur <code>http://localhost:3000</code>, c’est-à-dire
+      <em>le téléphone lui-même</em>. L’app s’ouvre, et rien ne répond.</div></li>
+
+    <li><div>Le fichier <code>apps/mobile/.env</code> ne partira pas avec le
+      build : EAS construit à partir de ce qui est versionné, et
+      <code>.env</code> est ignoré par git. L’adresse doit donc vivre
+      <strong>dans le profil de build</strong>, pas dans un fichier local.</div></li>
+
+    <li><div>Android refuse le HTTP en clair depuis la version&nbsp;9. Le serveur
+      devra être <strong>en HTTPS</strong>, ce qui exclut d’exposer une machine
+      de développement et rend le certificat non négociable — c’est l’hébergeur
+      qui le fournit.</div></li>
+
+    <li><div>La base actuelle est en <strong>Ohio</strong>. Le serveur ira à
+      <strong>Francfort</strong>. Une base à 6 500&nbsp;km de son serveur ajoute
+      environ <span class="n">90&nbsp;ms</span> à <em>chaque</em> requête SQL, et
+      une route API en fait plusieurs. Neon ne change pas la région d’un projet :
+      il faut en créer un nouveau et rejouer les migrations.</div></li>
+
+    <li><div>On part sur <strong>une seule instance</strong>, volontairement.
+      Trois choses du code l’exigent aujourd’hui — le minuteur de maturation des
+      points, le cache d’itinéraires en mémoire, et le repli long-polling de
+      Socket.io sans adaptateur partagé. Passer à deux instances sans traiter ces
+      trois points casserait la fidélité et le temps réel.</div></li>
+
+    <li><div><strong>Aucun fichier de code métier ne change.</strong> Trois
+      fichiers modifiés, trois créés, deux doublons à supprimer. Le serveur est
+      déjà écrit pour vivre derrière un proxy : <code>trust proxy</code>, arrêt
+      propre sur SIGTERM, validation d’environnement au démarrage et
+      <code>/health</code> existent déjà.</div></li>
+  </ol>
+</section>
+
+<!-- ═══════════════════ 1. LES POINTS DE RUPTURE ═════════════════════ -->
+<section class="break">
+  <div class="lbl">1 — Diagnostic</div>
+  <h2>Ce qui vous retient en local, exactement</h2>
+
+  <p>Rien de ce qui suit n’est une opinion : ce sont trois comportements du code
+  et de la plateforme, vérifiables ligne à ligne. Ils expliquent pourquoi un APK
+  construit aujourd’hui s’installerait correctement et ne servirait à rien.</p>
+
+  <div class="dec">
+    <div class="dec-h">
+      <div class="dec-n red">01</div>
+      <div><h3>L’app ne sait pas où appeler</h3>
+        <div class="cap n">apps/mobile/src/config/env.ts</div></div>
+    </div>
+    <div class="dec-b">
+      <p>L’adresse du serveur se résout en trois temps :
+      <code>EXPO_PUBLIC_API_URL</code>, puis l’hôte de Metro, puis
+      <code>http://localhost:3000</code>. Le deuxième temps est un confort de
+      développement remarquable — le téléphone trouve tout seul l’IP du poste de
+      travail — et c’est précisément lui qui disparaît dans un APK.</p>
+      <div class="row"><div class="k">En dev</div><div class="v">
+        <code>hostUri</code> vaut l’IP de Metro. Tout marche.</div></div>
+      <div class="row"><div class="k">En APK</div><div class="v no">
+        <code>hostUri</code> est <code>null</code>. Reste
+        <code>http://localhost:3000</code> — sur un téléphone, c’est le téléphone.
+        Toutes les requêtes échouent, le disjoncteur de
+        <code>reachability.ts</code> s’ouvre, l’app affiche « connexion
+        impossible » sans qu’aucun réglage ne paraisse faux.</div></div>
+      <div class="row"><div class="k">Correctif</div><div class="v">
+        Renseigner <code>EXPO_PUBLIC_API_URL</code> <em>au moment du build</em>.
+        Le code n’a pas à changer : il lit déjà la variable en premier, et le
+        <code>||</code> plutôt que <code>??</code> y est déjà expliqué.</div></div>
+    </div>
+  </div>
+
+  <div class="dec">
+    <div class="dec-h">
+      <div class="dec-n red">02</div>
+      <div><h3>Le <code>.env</code> mobile ne monte pas dans le build</h3>
+        <div class="cap n">.gitignore · docs.expo.dev</div></div>
+    </div>
+    <div class="dec-b">
+      <p>EAS Build travaille sur une copie versionnée du dépôt. La documentation
+      Expo est explicite : les fichiers <code>.env</code> locaux ne sont pas
+      téléversés vers EAS Build. Or <code>.gitignore</code> ignore
+      <code>.env</code> et <code>.env.*</code>.</p>
+      <div class="row"><div class="k">Conséquence</div><div class="v no">
+        Un build lancé aujourd’hui verrait <code>EXPO_PUBLIC_API_URL</code>
+        <strong>absente</strong>, donc la chaîne vide, donc le repli du point 01.
+        La clé MapTiler manquerait aussi : carte grise, sans message d’erreur.</div></div>
+      <div class="row"><div class="k">Correctif</div><div class="v">
+        Un bloc <code>env</code> par profil dans <code>apps/mobile/eas.json</code>.
+        Ces trois valeurs sont <code>EXPO_PUBLIC_*</code>, donc publiques par
+        construction — elles sont déjà inlinées dans le bundle que n’importe qui
+        peut ouvrir. Les versionner est honnête et relisible ; c’est un secret
+        Cloudinary qui n’aurait rien à faire là.</div></div>
+    </div>
+  </div>
+
+  <div class="dec">
+    <div class="dec-h">
+      <div class="dec-n red">03</div>
+      <div><h3>La base est à 6 500 km du serveur qu’on va créer</h3>
+        <div class="cap n">apps/api/.env → …us-east-2.aws.neon.tech</div></div>
+    </div>
+    <div class="dec-b">
+      <p>Le projet Neon actuel est en <code>us-east-2</code> (Ohio). Tant que le
+      serveur tourne sur votre poste, cette distance se paie une fois par requête
+      et passe presque inaperçue. Dès que l’API est hébergée, elle devient le
+      poste de coût dominant : chaque aller-retour SQL traverse l’Atlantique.</p>
+      <div class="row"><div class="k">Le chiffre</div><div class="v">
+        Francfort ↔ Ohio : <span class="n">~90 ms</span> par requête. Une route
+        qui enchaîne quatre requêtes paie <span class="n">~360 ms</span> avant
+        d’avoir calculé quoi que ce soit.</div></div>
+      <div class="row"><div class="k">Contrainte</div><div class="v no">
+        La région d’un projet Neon <strong>ne se change pas</strong>. Il faut
+        créer un projet en <code>aws-eu-central-1</code> et y rejouer migrations
+        et seed.</div></div>
+      <div class="row"><div class="k">Bonne nouvelle</div><div class="v">
+        Les données actuelles sont du seed. La migration se résume à deux
+        commandes, pas à un transfert.</div></div>
+    </div>
+  </div>
+
+  <div class="card accent-ink">
+    <h3>Ce qui, à l’inverse, est déjà prêt</h3>
+    <p style="margin-bottom:0">Le serveur n’a pas été écrit pour le local. Il
+    porte déjà <code>app.set('trust proxy', 1)</code> pour que la limitation de
+    débit voie l’IP réelle derrière le proxy ; un arrêt propre sur
+    <code>SIGTERM</code> qui laisse finir les requêtes en vol avant de fermer le
+    pool — ce qui évite de couper une demande SOS pendant un redéploiement ; une
+    validation zod de l’environnement qui <em>refuse de démarrer</em> plutôt que
+    de tourner avec un secret par défaut ; et une route <code>/health</code> que
+    l’hébergeur pourra interroger telle quelle.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ 2. LA TOPOLOGIE ══════════════════════════════ -->
+<section class="break">
+  <div class="lbl">2 — Architecture cible</div>
+  <h2>Quatre pièces, une seule région</h2>
+
+  <p>La règle qui organise tout le reste : <strong>l’API et la base doivent être
+  dans le même centre de données</strong>. Le trajet lointain — Yaoundé vers
+  l’Europe — se paie une fois par appel ; les trajets serveur-vers-base se paient
+  autant de fois qu’il y a de requêtes SQL. On rapproche donc ce qui se répète,
+  pas ce qui est visible.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans">
+      <!-- Téléphone -->
+      <rect x="8" y="96" width="132" height="92" fill="#FFFFFF" stroke="#1C1A17" stroke-width="1.5"/>
+      <rect x="8" y="96" width="132" height="20" fill="#1C1A17"/>
+      <text x="18" y="110" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="1">TÉLÉPHONE</text>
+      <text x="18" y="134" font-size="11" font-weight="600" fill="#1C1A17">APK GeoCras</text>
+      <text x="18" y="150" font-size="9.5" fill="#6E6A62">Yaoundé · 3G / 4G</text>
+      <text x="18" y="170" font-size="9" fill="#6E6A62" font-family="IBM Plex Mono">EXPO_PUBLIC_API_URL</text>
+
+      <!-- flèche 1 -->
+      <line x1="140" y1="132" x2="246" y2="132" stroke="#E53935" stroke-width="1.5"/>
+      <polygon points="246,132 238,128 238,136" fill="#E53935"/>
+      <text x="150" y="126" font-size="9" font-weight="600" fill="#C62A26" font-family="IBM Plex Mono">HTTPS</text>
+      <text x="150" y="146" font-size="8.5" fill="#6E6A62">REST · JWT</text>
+
+      <line x1="140" y1="166" x2="246" y2="166" stroke="#2D6FD6" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <polygon points="246,166 238,162 238,170" fill="#2D6FD6"/>
+      <text x="150" y="160" font-size="9" font-weight="600" fill="#2D6FD6" font-family="IBM Plex Mono">WSS</text>
+      <text x="150" y="180" font-size="8.5" fill="#6E6A62">Socket.io · suivi</text>
+
+      <!-- Région Francfort -->
+      <rect x="252" y="34" width="290" height="282" fill="none" stroke="#A39D91" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="262" y="52" font-size="8.5" font-weight="600" fill="#6E6A62" letter-spacing="1.4">RÉGION UNIQUE — FRANCFORT</text>
+
+      <!-- API -->
+      <rect x="268" y="72" width="180" height="104" fill="#FFFFFF" stroke="#1C1A17" stroke-width="1.5"/>
+      <rect x="268" y="72" width="180" height="20" fill="#E53935"/>
+      <text x="278" y="86" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="1">API — 1 INSTANCE</text>
+      <text x="278" y="110" font-size="11" font-weight="600" fill="#1C1A17">Express 5 + Socket.io</text>
+      <text x="278" y="126" font-size="9.5" fill="#6E6A62">node dist/index.js</text>
+      <text x="278" y="144" font-size="9" fill="#6E6A62" font-family="IBM Plex Mono">TLS terminé par l’hôte</text>
+      <text x="278" y="160" font-size="9" fill="#6E6A62" font-family="IBM Plex Mono">/health · SIGTERM</text>
+
+      <!-- Base -->
+      <rect x="268" y="212" width="180" height="88" fill="#FFFFFF" stroke="#1C1A17" stroke-width="1.5"/>
+      <rect x="268" y="212" width="180" height="20" fill="#1C1A17"/>
+      <text x="278" y="226" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="1">BASE</text>
+      <text x="278" y="250" font-size="11" font-weight="600" fill="#1C1A17">Neon · PostGIS</text>
+      <text x="278" y="266" font-size="9.5" fill="#6E6A62">aws-eu-central-1</text>
+      <text x="278" y="284" font-size="9" fill="#6E6A62" font-family="IBM Plex Mono">pooler · sslmode=require</text>
+
+      <line x1="358" y1="176" x2="358" y2="206" stroke="#1C1A17" stroke-width="1.5"/>
+      <polygon points="358,212 354,204 362,204" fill="#1C1A17"/>
+      <text x="368" y="196" font-size="9" font-weight="600" fill="#2F8F5B" font-family="IBM Plex Mono">1–3 ms</text>
+
+      <!-- Services externes -->
+      <rect x="470" y="72" width="212" height="60" fill="#FFFFFF" stroke="#E8E4DB" stroke-width="1.5"/>
+      <text x="480" y="92" font-size="10" font-weight="700" fill="#1C1A17">OSRM — itinéraires</text>
+      <text x="480" y="108" font-size="9" fill="#6E6A62">Phase 1 : serveur de démo public</text>
+      <text x="480" y="122" font-size="9" fill="#C62A26" font-weight="600">Phase 2 : VPS dédié (obligatoire)</text>
+
+      <rect x="470" y="146" width="212" height="52" fill="#FFFFFF" stroke="#E8E4DB" stroke-width="1.5"/>
+      <text x="480" y="166" font-size="10" font-weight="700" fill="#1C1A17">Cloudinary — photos</text>
+      <text x="480" y="182" font-size="9" fill="#6E6A62">Optionnel. Absent = SOS sans image.</text>
+
+      <rect x="470" y="212" width="212" height="66" fill="#FFFFFF" stroke="#E8E4DB" stroke-width="1.5"/>
+      <text x="480" y="232" font-size="10" font-weight="700" fill="#1C1A17">MapTiler — fond de carte</text>
+      <text x="480" y="248" font-size="9" fill="#6E6A62">Appelé par le téléphone,</text>
+      <text x="480" y="262" font-size="9" fill="#6E6A62">jamais par le serveur.</text>
+
+      <line x1="448" y1="102" x2="464" y2="102" stroke="#A39D91" stroke-width="1.2"/>
+      <line x1="448" y1="170" x2="464" y2="170" stroke="#A39D91" stroke-width="1.2"/>
+      <path d="M74 96 L74 60 L560 60 L560 206" fill="none" stroke="#A39D91" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <polygon points="560,212 556,204 564,204" fill="#A39D91"/>
+    </svg>
+    <div class="cap" style="margin-top:9px">Le trait plein rouge est l’appel REST,
+    le pointillé bleu le canal temps réel — <strong>tous deux vers la même
+    adresse</strong> : <code>env.apiUrl</code> sert aussi bien au client HTTP
+    qu’à <code>socket.ts</code>. Une seule variable à régler, pas deux.</div>
+  </div>
+
+  <h3>Pourquoi Francfort, et pas plus près</h3>
+  <p>Le Cameroun n’a pas de région cloud. La question n’est donc pas « où est le
+  plus proche en kilomètres » mais « où le trafic camerounais arrive-t-il
+  réellement ». Les câbles qui desservent Douala et Kribi remontent vers
+  l’Europe : un serveur à Francfort, à Paris ou à Amsterdam est <em>sur le
+  chemin</em>. Le Cap paraît plus proche sur une carte, mais le trafic y transite
+  souvent par l’Europe avant de redescendre — le gain géographique se paie en
+  détour. C’est à mesurer, jamais à supposer.</p>
+
+  <table class="boxed">
+    <thead><tr><th>Trajet</th><th class="n">Aller-retour attendu</th><th>Ce qu’il coûte</th></tr></thead>
+    <tbody>
+      <tr><td>Yaoundé → Francfort, 4G</td><td class="n">120 – 220 ms</td><td>Une fois par appel API. Incompressible.</td></tr>
+      <tr><td>Yaoundé → Virginie / Ohio</td><td class="n">200 – 280 ms</td><td>Le même appel, <strong>+80 ms</strong>. Pour rien.</td></tr>
+      <tr><td>API → base, même région</td><td class="n">1 – 3 ms</td><td>× le nombre de requêtes SQL. Invisible.</td></tr>
+      <tr><td>API → base, régions différentes</td><td class="n">~90 ms</td><td>× le nombre de requêtes SQL. <em>Rédhibitoire.</em></td></tr>
+      <tr><td>Travail serveur (<code>ST_DWithin</code> + GIST)</td><td class="n">5 – 25 ms</td><td>Déjà optimisé, index en place.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card accent">
+    <h3>La cible à tenir</h3>
+    <p style="margin-bottom:0"><span class="big">&lt; 400 ms</span>
+    &nbsp;pour <code>GET /garages/nearby</code> mesuré <strong>depuis un
+    téléphone à Yaoundé</strong>, pas depuis l’hébergeur. Un chiffre relevé à
+    Francfort mesure la qualité du centre de données, pas celle du produit. Le
+    seul chiffre qui compte est celui de l’utilisateur en panne au bord de la
+    route.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ 3. LE SERVEUR ════════════════════════════════ -->
+<section class="break">
+  <div class="lbl">3 — Le serveur</div>
+  <h2>Où l’héberger, et comment il démarre</h2>
+
+  <h3>Le choix</h3>
+  <table class="boxed">
+    <thead><tr><th>Option</th><th>Pour</th><th>Contre</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Render — Francfort</strong><br><span class="pill ok">recommandé</span></td>
+        <td>TLS fourni, WebSocket natif, déploiement depuis git, <code>healthCheckPath</code>, arrêt par SIGTERM, variables au tableau de bord. Une région exactement là où il faut.</td>
+        <td>Le plan gratuit s’endort — inutilisable ici : un SOS ne peut pas attendre un réveil de 30 s. Prévoir le plan payant d’emblée.</td></tr>
+      <tr><td>Fly.io — <code>cdg</code> / <code>fra</code></td>
+        <td>Encore plus proche du chemin réseau, facturation fine, WebSocket excellent.</td>
+        <td>Plus de configuration à écrire soi-même (<code>fly.toml</code>, volumes, santé). À réserver au moment où l’on hébergera aussi OSRM.</td></tr>
+      <tr><td>VPS (Hetzner, Scaleway)</td>
+        <td>Le moins cher de loin, et la seule option qui héberge OSRM confortablement.</td>
+        <td>TLS, reverse proxy, redémarrage, sauvegardes et mises à jour système à votre charge. C’est un métier de plus.</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">Render ne permet pas de changer la région d’un service après
+  création — comme Neon. Choisir Francfort <strong>au moment de créer</strong>,
+  pas après.</p>
+
+  <h3>Comment se construit un dépôt en espaces de travail</h3>
+  <p>Le piège du monorepo : <code>@geocras/api</code> dépend de
+  <code>@geocras/shared</code>, qui n’existe qu’en <code>dist/</code> après
+  compilation. Un hébergeur qui lance <code>npm install &amp;&amp; npm start</code>
+  dans <code>apps/api</code> ne trouvera rien. La commande doit partir de la
+  racine et construire dans l’ordre.</p>
+
+  <pre><span class="c"># Build (à la racine du dépôt)</span>
+npm ci
+npm run build --workspace @geocras/shared
+npm run build --workspace @geocras/api
+
+<span class="c"># Démarrage</span>
+node apps/api/dist/index.js
+
+<span class="c"># Étape de release, avant que la nouvelle version prenne le trafic</span>
+npm run db:migrate --workspace @geocras/api</pre>
+
+  <div class="card accent-ink">
+    <h3>Les migrations sont une étape de release, jamais un effet du démarrage</h3>
+    <p style="margin-bottom:0">Les lancer depuis <code>index.ts</code> paraît
+    pratique et ne l’est pas : au premier jour où deux instances démarrent
+    ensemble, elles se marchent dessus. Le runner refuse d’ailleurs déjà une
+    migration dont la somme de contrôle a changé — il verrait la divergence, mais
+    après coup. On les lance donc explicitement, une fois, avant la bascule.</p>
+  </div>
+
+  <h3>Les variables d’environnement</h3>
+  <p>La liste est celle que <code>apps/api/src/config/env.ts</code> valide au
+  démarrage. Une variable manquante ou douteuse empêche le processus de démarrer
+  — ce qui est voulu, et ce qui rend ce tableau exhaustif.</p>
+
+  <table class="boxed">
+    <thead><tr><th>Variable</th><th>Valeur en production</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td class="n">NODE_ENV</td><td class="n">production</td>
+        <td><em>Critique.</em> C’est elle qui fait passer <code>rejectUnauthorized</code> à <code>true</code> dans le pool : sans elle, le TLS vers la base n’est pas vérifié. Elle porte aussi le pool à 10 connexions.</td></tr>
+      <tr><td class="n">PORT</td><td class="n">injecté par l’hôte</td>
+        <td>Ne pas figer <span class="n">3000</span> : l’hébergeur impose son port et sonde celui-là.</td></tr>
+      <tr><td class="n">DATABASE_URL</td><td>Neon Francfort, <strong>chaîne « pooler »</strong>, <code>?sslmode=require</code></td>
+        <td>Le pooler encaisse les pics de connexions sans que Postgres ne fabrique un processus par client.</td></tr>
+      <tr><td class="n">JWT_ACCESS_SECRET</td><td>48 octets aléatoires</td>
+        <td rowspan="2">Le code refuse de démarrer si les deux sont identiques : un jeton d’accès volé pourrait sinon servir de jeton de rafraîchissement. <strong>Différents de ceux du développement.</strong></td></tr>
+      <tr><td class="n">JWT_REFRESH_SECRET</td><td>48 octets aléatoires, <em>autres</em></td></tr>
+      <tr><td class="n">ACCESS_TOKEN_TTL</td><td class="n">15m</td><td>Défaut. Court, parce que le rafraîchissement est déjà géré côté mobile — et sérialisé, un seul en vol à la fois.</td></tr>
+      <tr><td class="n">REFRESH_TOKEN_TTL_DAYS</td><td class="n">30</td><td>Défaut. Un garagiste ne doit pas ressaisir son mot de passe chaque semaine.</td></tr>
+      <tr><td class="n">BCRYPT_ROUNDS</td><td class="n">12</td><td>Défaut. À laisser tel quel : le baisser affaiblit les mots de passe, le monter allonge chaque connexion.</td></tr>
+      <tr><td class="n">CORS_ORIGINS</td><td><strong>vide</strong></td><td>Une app mobile n’envoie pas d’<code>Origin</code>. Vide signifie « aucune origine navigateur autorisée » — c’est le réglage juste tant qu’il n’y a pas de back-office web.</td></tr>
+      <tr><td class="n">OSRM_URL</td><td>Phase 1 : le défaut public.<br>Phase 2 : votre instance.</td><td>Voir §6 — le défaut est un serveur de démonstration dont la politique d’usage <em>interdit</em> la production.</td></tr>
+      <tr><td class="n">CLOUDINARY_*</td><td>Les trois, ou aucune</td><td>Absentes, le serveur le dit au démarrage et les SOS partent sans photo. C’est dégradé, pas cassé.</td></tr>
+      <tr><td class="n">LOG_LEVEL</td><td class="n">info</td><td><code>debug</code> en production noie le signal et coûte en I/O.</td></tr>
+    </tbody>
+  </table>
+
+  <pre><span class="c"># Générer les deux secrets — deux exécutions distinctes</span>
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"</pre>
+
+  <h3>Une seule instance, et ce n’est pas de la prudence</h3>
+  <p>Trois éléments du code supposent aujourd’hui un processus unique. Aucun
+  n’est un défaut : ce sont des choix assumés et documentés, qui ont chacun leur
+  contrepartie à payer le jour où l’on montera en charge.</p>
+
+  <table class="boxed">
+    <thead><tr><th>Ce qui suppose l’unicité</th><th>Où</th><th>Ce qui casserait à deux instances</th></tr></thead>
+    <tbody>
+      <tr><td>Minuteur de maturation des crédits de fidélité, toutes les 15 min</td>
+        <td class="n">src/index.ts</td>
+        <td>Chaque instance rejouerait le travail. L’<code>UPDATE</code> est idempotent, donc rien de faux — mais du gaspillage, et le commentaire du fichier le dit déjà.</td></tr>
+      <tr><td>Cache d’itinéraires en mémoire</td>
+        <td class="n">modules/routing/routing.service.ts</td>
+        <td>Un cache par processus : le taux de succès s’effondre et les appels OSRM se multiplient d’autant.</td></tr>
+      <tr><td>Rooms Socket.io sans adaptateur partagé</td>
+        <td class="n">realtime/io.ts</td>
+        <td><em>Le vrai danger.</em> Client et garagiste tombant sur deux instances ne se voient plus : le suivi d’intervention se fige. Le repli long-polling exige en plus des sessions collantes.</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">La conclusion pratique : monter d’abord <strong>en taille</strong>
+  (plus de CPU/RAM sur une instance), jamais en nombre. Le passage à plusieurs
+  instances est un chantier à part — adaptateur Redis, sessions collantes,
+  maturation déplacée dans une tâche planifiée unique.</p>
+</section>
+
+<!-- ═══════════════════ 4. LE MOBILE ═════════════════════════════════ -->
+<section class="break">
+  <div class="lbl">4 — Le mobile</div>
+  <h2>Comment l’APK trouve le serveur</h2>
+
+  <p>Toute la question tient dans une variable, et dans le fait qu’elle doit être
+  connue <strong>au moment où le bundle est fabriqué</strong> — pas au
+  lancement. <code>EXPO_PUBLIC_API_URL</code> est inlinée dans le JavaScript :
+  après le build, elle est gravée.</p>
+
+  <h4>Le bloc à ajouter dans <code>apps/mobile/eas.json</code></h4>
+  <pre class="light"><span class="c">// Un profil = une adresse de serveur = un canal de mise à jour.</span>
+{
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "development"
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "android": { "buildType": "apk" },        <span class="c">// ← APK installable</span>
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api.geocras.cm",
+        "EXPO_PUBLIC_MAPTILER_KEY": "…",
+        "EXPO_PUBLIC_SUPPORT_PHONE": "+237…"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "channel": "production",
+      "env": { <span class="c">/* les mêmes, adresse de production */</span> }
+    }
+  }
+}</pre>
+
+  <div class="card accent">
+    <h3>APK ou AAB : ce n’est pas le même fichier</h3>
+    <p style="margin-bottom:0">Pour installer sur de vrais téléphones sans passer
+    par le Play Store, il faut un <strong>APK</strong>. La documentation Expo
+    liste quatre déclencheurs, dont <code>"distribution": "internal"</code> et
+    <code>"android": { "buildType": "apk" }</code>. Le profil <code>preview</code>
+    porte déjà le premier ; ajouter le second rend l’intention explicite plutôt
+    que déduite. Le profil <code>production</code>, lui, produit un AAB destiné
+    au Store — parfaitement inutile à installer à la main.</p>
+  </div>
+
+  <h4>Les deux doublons à supprimer avant de builder</h4>
+  <p>Il existe <strong>deux <code>eas.json</code></strong> et <strong>deux
+  <code>app.json</code></strong> : un jeu à la racine, un jeu dans
+  <code>apps/mobile/</code>. Ils ne disent pas la même chose, et l’EAS CLI lit
+  celui du répertoire courant.</p>
+
+  <table class="boxed">
+    <thead><tr><th>Fichier racine</th><th>Ce qu’il dit</th><th>Fichier mobile</th><th>Le risque</th></tr></thead>
+    <tbody>
+      <tr><td class="n">/eas.json</td><td><strong>Aucun canal</strong> sur les trois profils</td><td class="n">apps/mobile/eas.json</td>
+        <td>Un build lancé de la racine ne recevrait jamais les mises à jour OTA — sans erreur, juste un silence.</td></tr>
+      <tr><td class="n">/app.json</td><td>package <code>com.georgesmfee.geocras</code></td><td class="n">apps/mobile/app.json → <code>cm.geocras.app</code></td>
+        <td>Deux identifiants Android <em>différents</em> : deux applications distinctes aux yeux du système, signatures et mises à jour incompatibles.</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">Le mode d’emploi OTA le dit déjà — « toutes les commandes se
+  lancent depuis <code>apps/mobile/</code> ». Cette note recommande d’aller plus
+  loin : supprimer les deux fichiers racine, pour qu’une erreur de répertoire
+  devienne impossible plutôt que seulement déconseillée.</p>
+
+  <h4>La chaîne, une fois le serveur en ligne</h4>
+  <pre><span class="c"># toujours depuis apps/mobile/</span>
+eas build --platform android --profile preview
+
+<span class="c"># puis : télécharger l'APK depuis l'URL affichée, ou</span>
+adb install chemin/vers/le.apk</pre>
+
+  <p>Le dossier <code>apps/mobile/android/</code> présent sur votre machine n’est
+  pas versionné : EAS repart d’une copie propre et régénère le natif depuis
+  <code>app.json</code>. Les permissions de localisation, l’icône adaptative et
+  les plugins y sont déjà déclarés — rien à reprendre.</p>
+
+  <h4>Ce que les mises à jour OTA changent au tableau</h4>
+  <p><code>expo-updates</code> est déjà configuré, avec
+  <code>runtimeVersion</code> en empreinte et un canal par profil. Concrètement :
+  <strong>une correction JavaScript ne demande pas de reconstruire un APK</strong>
+  — <code>eas update --channel preview</code> et les téléphones l’ont au
+  lancement suivant. En revanche, changer <code>EXPO_PUBLIC_API_URL</code> passe
+  par un nouveau bundle : c’est une valeur de build. Elle voyage donc bien en
+  OTA, mais seulement au prochain <code>eas update</code>, jamais toute seule.</p>
+</section>
+
+<!-- ═══════════════════ 5. LE TEMPS DE RÉPONSE ═══════════════════════ -->
+<section class="break">
+  <div class="lbl">5 — Performance</div>
+  <h2>Ce qui fait le temps de réponse, et ce qui le défait</h2>
+
+  <p>La moitié du travail est déjà faite dans le code, et elle a été faite au bon
+  endroit — sur le réseau, pas sur le CPU. C’est la bonne priorité pour un
+  produit qui vivra en 3G.</p>
+
+  <div class="grid2">
+    <div class="card accent-ok">
+      <h3>Acquis</h3>
+      <ul class="tight" style="margin-bottom:0">
+        <li><strong>Index GIST + <code>ST_DWithin</code></strong> avant tout tri par distance. Le seed vérifie le plan d’exécution et s’arrête si l’index n’est pas utilisé.</li>
+        <li><strong>Trois classes de délai</strong> côté client — <span class="n">6</span> / <span class="n">12</span> / <span class="n">25 s</span> — au lieu d’un plafond unique.</li>
+        <li><strong>Disjoncteur de joignabilité</strong> : on cesse de marteler un serveur injoignable.</li>
+        <li><strong>Positions throttlées</strong> : intervalle minimal <em>et</em> seuil de distance. Un véhicule à l’arrêt n’émet rien. ~<span class="n">30 ko</span> pour 20 minutes d’intervention.</li>
+        <li><strong>Cache d’itinéraires</strong> à maille ≈ <span class="n">110 m</span>, pour ne pas payer un appel OSRM par rafraîchissement.</li>
+        <li><strong>WebSocket d’abord</strong>, long-polling en repli — souvent le seul transport qui s’établit en 2G.</li>
+        <li><strong>Un seul rafraîchissement de jeton en vol</strong>, ce qui évite de déconnecter l’utilisateur au pire moment.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>À décider, mesure en main</h3>
+      <ul class="tight" style="margin-bottom:0">
+        <li><strong>Compression HTTP.</strong> Le paquet <code>compression</code> n’est pas installé. Sur une liste de garages en JSON, le gain est réel ; sur une réponse de 400 octets, la compression coûte plus qu’elle ne rapporte. À activer avec un seuil, après mesure.</li>
+        <li><strong>Taille du pool.</strong> <span class="n">10</span> connexions en production, derrière le pooler Neon. Correct pour une instance ; à revoir seulement si les journaux montrent de l’attente.</li>
+        <li><strong>Pas de CDN.</strong> L’API ne sert aucun statique et tout est authentifié : un CDN devant n’apporterait rien et ajouterait un saut.</li>
+        <li><strong>OSRM.</strong> Le serveur de démo public est lent, partagé et hors politique. C’est le premier gain de latence à aller chercher après la mise en ligne.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card accent">
+    <h3>La seule mesure qui compte</h3>
+    <pre style="margin:8px 0 0"><span class="c"># depuis une connexion camerounaise, pas depuis l'hébergeur</span>
+curl -o /dev/null -s -w "dns %{time_namelookup}  tls %{time_appconnect}  total %{time_total}\n" \
+  "https://api.geocras.cm/garages/nearby?lat=3.848&lng=11.5021&sort=certified"</pre>
+    <p class="cap" style="margin:8px 0 0">Si <code>time_appconnect</code> domine,
+    c’est la poignée de main TLS — donc la distance, donc la région. Si c’est
+    <code>total</code> moins <code>appconnect</code>, c’est le serveur ou la
+    base : là, et seulement là, on regarde le SQL.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ 6. LES FICHIERS ══════════════════════════════ -->
+<section class="break">
+  <div class="lbl">6 — Le périmètre exact</div>
+  <h2>Les fichiers qui changent, et pourquoi</h2>
+
+  <p>Six fichiers touchés, deux supprimés. <strong>Aucun fichier de code
+  métier</strong> : ni les modules du serveur, ni les écrans, ni les contrats
+  partagés, ni les migrations.</p>
+
+  <table class="boxed">
+    <thead><tr><th>Fichier</th><th>Nature</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td class="n">apps/mobile/eas.json</td><td><span class="pill">modifié</span></td>
+        <td>Un bloc <code>env</code> par profil — sans quoi l’APK ignore l’adresse du serveur (§1.02) — et <code>android.buildType: "apk"</code> sur <code>preview</code> pour rendre explicite le format installable.</td></tr>
+      <tr><td class="n">apps/api/.env.example</td><td><span class="pill red">créé</span></td>
+        <td>Le fichier est <strong>absent</strong> alors que le README demande de le copier. Il sert de liste de contrôle à recopier dans le tableau de bord de l’hébergeur, sans jamais contenir de valeur réelle.</td></tr>
+      <tr><td class="n">render.yaml</td><td><span class="pill red">créé</span></td>
+        <td>Décrit région, commandes de build et de démarrage, <code>healthCheckPath: /health</code> et la liste des variables. Versionner l’infrastructure évite qu’elle ne vive que dans les souvenirs d’une session de tableau de bord.</td></tr>
+      <tr><td class="n">apps/api/Dockerfile<br>.dockerignore</td><td><span class="pill warn">alternative</span></td>
+        <td>Uniquement si l’on part sur Fly.io ou un VPS. Inutile avec Render, qui construit depuis les commandes ci-dessus. <em>Ne pas écrire les deux.</em></td></tr>
+      <tr><td class="n">apps/mobile/.env</td><td><span class="pill">local</span></td>
+        <td>Ne change pas, et surtout : <code>EXPO_PUBLIC_API_URL</code> y reste <strong>vide</strong>, pour que le développement continue de déduire l’IP de Metro.</td></tr>
+      <tr><td class="n">/eas.json<br>/app.json</td><td><span class="pill red">supprimés</span></td>
+        <td>Doublons contradictoires — canaux absents, identifiant Android différent (§4). Les garder, c’est garder une erreur à commettre.</td></tr>
+      <tr><td class="n">README.md</td><td><span class="pill">modifié</span></td>
+        <td>Une section « Mise en ligne » qui pointe vers cette note, et la correction du <code>cp .env.example</code> qui référence un fichier inexistant.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ce qui ne change pas, et pourquoi c’est le point important</h3>
+  <div class="grid3">
+    <div class="card"><h3 style="color:var(--success)">Le serveur</h3>
+      <p class="cap" style="margin:0">Aucun module, aucune route, aucune migration.
+      <code>trust proxy</code>, arrêt propre et validation d’environnement sont
+      déjà écrits pour l’hébergement.</p></div>
+    <div class="card"><h3 style="color:var(--success)">Le mobile</h3>
+      <p class="cap" style="margin:0">Aucun écran, aucun composant.
+      <code>env.ts</code> lit déjà la variable en priorité ; il n’attend qu’une
+      valeur.</p></div>
+    <div class="card"><h3 style="color:var(--success)">Le partagé</h3>
+      <p class="cap" style="margin:0">Aucun contrat, aucun barème. Le passage en
+      ligne ne touche à rien de ce qui est testé par les 306 tests
+      existants.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 7. LA PROCÉDURE ══════════════════════════════ -->
+<section class="break">
+  <div class="lbl">7 — Exécution</div>
+  <h2>La procédure, dans l’ordre</h2>
+
+  <p>L’ordre n’est pas indifférent : chaque étape produit une valeur dont la
+  suivante a besoin. Rien ici ne se fait sur le téléphone avant que le serveur ne
+  réponde.</p>
+
+  <ol class="brief">
+    <li><div><strong>Créer le projet Neon en <code class="n">aws-eu-central-1</code></strong>,
+      avec une branche <code>dev</code> et une branche <code>main</code>.
+      Activer PostGIS : <code>CREATE EXTENSION IF NOT EXISTS postgis;</code> —
+      sur les deux branches.</div></li>
+
+    <li><div><strong>Rejouer le schéma.</strong>
+      <code>npm run db:migrate</code> puis <code>npm run db:seed</code> avec la
+      nouvelle <code>DATABASE_URL</code>. Le seed affiche le plan d’exécution :
+      s’il ne contient pas <code>garages_location_idx</code>, s’arrêter là. Cette
+      vérification vaut autant en production qu’en local.</div></li>
+
+    <li><div><strong>Générer les deux secrets JWT de production</strong>, distincts
+      l’un de l’autre et distincts de ceux du développement. Ne jamais réutiliser
+      un secret qui a existé sur un poste de travail.</div></li>
+
+    <li><div><strong>Créer le service web à Francfort</strong>, avec les commandes
+      de build et de démarrage du §3, <code>healthCheckPath</code> sur
+      <code>/health</code>, et un plan qui ne met pas l’instance en veille.</div></li>
+
+    <li><div><strong>Renseigner les variables</strong> du tableau du §3.
+      <code>NODE_ENV=production</code> en premier : c’est elle qui verrouille la
+      vérification TLS vers la base.</div></li>
+
+    <li><div><strong>Vérifier le serveur avant de toucher au mobile.</strong>
+      <code>curl https://…/health</code> doit répondre
+      <code>{"status":"ok"}</code>, puis <code>/garages/nearby</code> doit
+      renvoyer des garages de Yaoundé. Tant que ces deux appels ne passent pas,
+      construire un APK ne peut rien apprendre.</div></li>
+
+    <li><div><strong>Brancher un nom de domaine</strong> — <code>api.geocras.cm</code>
+      ou équivalent — et laisser l’hébergeur émettre le certificat. Le nom peut
+      changer d’hébergeur ; une URL <code>onrender.com</code> gravée dans un APK,
+      non.</div></li>
+
+    <li><div><strong>Écrire les blocs <code>env</code> dans
+      <code>apps/mobile/eas.json</code></strong>, supprimer les deux doublons
+      racine, et vérifier que le canal du profil correspond bien à celui visé.</div></li>
+
+    <li><div><strong>Construire l’APK</strong> :
+      <code>eas build -p android --profile preview</code>, <em>depuis
+      <code>apps/mobile/</code></em>.</div></li>
+
+    <li><div><strong>Installer et éprouver sur un vrai téléphone</strong>, en
+      données mobiles et non en Wi-Fi : connexion, carte, SOS, acceptation côté
+      garagiste, suivi temps réel, double confirmation d’arrivée. Le temps réel
+      est ce qui révèle un problème de WebSocket que le REST masque.</div></li>
+
+    <li><div><strong>Mesurer depuis Yaoundé</strong>, avec la commande du §5, et
+      consigner les chiffres. Ce sont eux qui décideront de la compression et de
+      l’instance OSRM — pas une intuition.</div></li>
+
+    <li><div><strong>Vérifier la chaîne OTA</strong> : un
+      <code>eas update --channel preview</code> anodin doit arriver sur le
+      téléphone au lancement suivant. Si ce lien ne marche pas, chaque correctif
+      futur coûtera un APK.</div></li>
+  </ol>
+</section>
+
+<!-- ═══════════════════ 8. PLUS TARD ═════════════════════════════════ -->
+<section>
+  <div class="lbl">8 — Hors périmètre</div>
+  <h2>Ce qu’on ne fait pas maintenant, et pourquoi</h2>
+
+  <h3>Héberger OSRM</h3>
+  <p>Le défaut est le serveur de démonstration public du projet OSRM. Sa
+  politique d’usage <em>interdit</em> la production, il est lent et partagé, et —
+  point plus sérieux — chaque appel envoie à un tiers la position d’un garagiste
+  et le lieu d’une panne. C’est la première dette à solder après la mise en
+  ligne, pas pendant : un extrait Cameroun tient sur un petit VPS, et le
+  basculement ne coûte qu’une variable, <code>OSRM_URL</code>. Rien d’autre ne
+  bouge — c’est exactement ce que la configuration annonçait.</p>
+
+  <h3>Plusieurs instances</h3>
+  <p>Voir §3. Trois verrous, dont un qui casse le suivi d’intervention. On monte
+  en taille avant de monter en nombre, et le jour venu ce sera un chantier à
+  part entière.</p>
+
+  <h3>Le Play Store</h3>
+  <p>L’APK en distribution interne suffit largement à la phase de Yaoundé : on
+  installe sur les téléphones des garages partenaires, on corrige en OTA, on
+  observe. Le Store impose une fiche, une politique de confidentialité publiée et
+  des délais de revue qui n’apprendraient rien de plus à ce stade.</p>
+
+  <h3>Supervision et sauvegardes</h3>
+  <p>À traiter dès que du trafic réel arrive, et pas avant d’en avoir : une
+  alerte sur <code>/health</code>, la rétention des journaux, et surtout la
+  vérification qu’une restauration Neon fonctionne. Une sauvegarde qu’on n’a
+  jamais restaurée n’est pas une sauvegarde.</p>
+</section>
+
+<!-- ═══════════════════ 9. VÉRIFIER ══════════════════════════════════ -->
+<section>
+  <div class="lbl">9 — Contrôle</div>
+  <h2>Vérifier que tout tient</h2>
+
+  <pre><span class="c"># Avant de déployer — l'état actuel du dépôt, vérifié le 3 septembre 2026</span>
+npm run typecheck        <span class="c"># les trois espaces de travail — passe</span>
+npm test                 <span class="c"># 42 API · 145 mobiles · 119 partagés — passent</span>
+
+<span class="c"># Après déploiement</span>
+curl https://api.geocras.cm/health
+curl "https://api.geocras.cm/garages/nearby?lat=3.848&lng=11.5021&sort=certified"
+
+<span class="c"># Sur le téléphone : les trois choses qu'un curl ne peut pas dire</span>
+<span class="c">#  1. le WebSocket s'établit et survit à un passage sous un tunnel</span>
+<span class="c">#  2. la carte MapTiler s'affiche (clé inlinée au build)</span>
+<span class="c">#  3. la double confirmation d'arrivée crédite bien les points</span></pre>
+
+  <div class="card accent-ink">
+    <h3>Le signe qu’on s’est trompé de région</h3>
+    <p style="margin-bottom:0">Une API qui répond vite au <code>curl</code> lancé
+    depuis l’hébergeur et lentement depuis un téléphone à Yaoundé : la région est
+    en cause, pas le code. Une API lente <em>des deux côtés</em> : c’est la base
+    ou le SQL. Distinguer les deux avant de toucher à quoi que ce soit fait
+    gagner des jours.</p>
+  </div>
+
+  <div class="end">
+    <strong>GeoCras — Note de déploiement.</strong> Établie le 3 septembre 2026
+    sur l’état du dépôt à cette date : Expo SDK 54, Express 5, Neon
+    <span class="n">us-east-2</span> à migrer, neuf migrations appliquées,
+    <span class="n">306</span> tests au vert. Aucun fichier n’a été modifié pour
+    produire cette note.
+  </div>
+</section>
+
+</body>
+</html>
