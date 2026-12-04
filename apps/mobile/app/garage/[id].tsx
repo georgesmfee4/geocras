@@ -108,8 +108,17 @@ export default function GarageDetailScreen() {
   const canReview = eligibility.data?.canReview === true;
 
   /** Adresse lisible : libellé de rue puis quartier, ce qu'on dit à un taxi. */
+  // Le quartier n'est ajouté que si le libellé ne le contient pas déjà :
+  // « Angalé, Ebolowa · Angalé » répétait le même mot.
   const address = garage
-    ? [garage.addressLabel, garage.quarter].filter(Boolean).join(' · ') || null
+    ? [
+        garage.addressLabel,
+        garage.quarter && !garage.addressLabel?.toLowerCase().includes(garage.quarter.toLowerCase())
+          ? garage.quarter
+          : null,
+      ]
+        .filter(Boolean)
+        .join(' · ') || null
     : null;
 
   /**
