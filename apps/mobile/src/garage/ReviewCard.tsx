@@ -123,7 +123,9 @@ export function ReviewSummary({ rating, count }: { rating: number; count: number
           justifyContent: 'center',
         }}
       >
-        <Text variant="dataXl" style={{ color: theme.colors.onHero }}>
+        {/* dataLg et non dataXl : en 52 px, « 3,0 » ne tient pas sur une
+            ligne dans 76 px et repousse « sur 5 » hors du carré. */}
+        <Text variant="dataLg" numberOfLines={1} style={{ color: theme.colors.onHero }}>
           {formatNumber(rating)}
         </Text>
         <Text variant="caption" style={{ color: theme.colors.onHeroSecondary }}>

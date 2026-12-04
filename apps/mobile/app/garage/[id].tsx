@@ -13,7 +13,7 @@ import {
 import { forceProbe } from '../../src/api/reachability';
 import { useAuth } from '../../src/auth/AuthProvider';
 import { OpeningHoursTable, StatStrip } from '../../src/garage/GarageStats';
-import { PhotoCarousel } from '../../src/garage/PhotoCarousel';
+import { PHOTO_BANNER_HEIGHT, PhotoCarousel } from '../../src/garage/PhotoCarousel';
 import { ReviewCard, ReviewSummary } from '../../src/garage/ReviewCard';
 import { ReviewSheet } from '../../src/garage/ReviewSheet';
 import { RoutePreview } from '../../src/garage/RoutePreview';
@@ -96,6 +96,10 @@ export default function GarageDetailScreen() {
    * après une fermeture volontaire, tant que le paramètre reste dans l'URL.
    */
   const autoReviewDone = useRef(false);
+
+  /** La photo est passée sous la barre : la bande du haut devient une barre de titre. */
+  const [scrolled, setScrolled] = useState(false);
+  const headerHeight = insets.top + theme.space.sm * 2 + MIN_TOUCH_TARGET;
 
   const garage = detail.data ?? null;
   const pages = reviews.data?.pages ?? [];
@@ -212,6 +216,11 @@ export default function GarageDetailScreen() {
         style={{ flex: 1 }}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: theme.space.xxxl }}
+        scrollEventThrottle={32}
+        onScroll={(event) => {
+          const past = event.nativeEvent.contentOffset.y > PHOTO_BANNER_HEIGHT - headerHeight;
+          if (past !== scrolled) setScrolled(past);
+        }}
       >
         <PhotoCarousel photos={garage.photos} name={garage.name} />
 
@@ -378,10 +387,39 @@ export default function GarageDetailScreen() {
         Bande opaque sous la barre d'état : sans elle, le contenu qui défile
         passe sous l'heure et la batterie et les deux se mélangent.
       */}
+      {/*
+        Une fois la photo passée, la bande devient une vraie barre de titre :
+        assez haute pour loger le retour, filet en bas, nom du garage au
+        centre. Le bouton ne flotte plus sur le texte qui défile.
+      */}
       <View
         pointerEvents="none"
-        style={[styles.backLayer, { height: insets.top, backgroundColor: theme.colors.background }]}
-      />
+        style={[
+          styles.backLayer,
+          {
+            height: scrolled ? headerHeight : insets.top,
+            backgroundColor: theme.colors.background,
+            borderBottomWidth: scrolled ? 1 : 0,
+            borderBottomColor: theme.colors.rule,
+            justifyContent: 'flex-end',
+          },
+        ]}
+      >
+        {scrolled ? (
+          <Text
+            variant="h3"
+            numberOfLines={1}
+            style={{
+              textAlign: 'center',
+              marginHorizontal: MIN_TOUCH_TARGET + theme.space.lg * 2,
+              lineHeight: MIN_TOUCH_TARGET,
+              marginBottom: theme.space.sm,
+            }}
+          >
+            {garage.name}
+          </Text>
+        ) : null}
+      </View>
 
       {/*
         Retour flottant : rond de surface surélevé, le contrôle flottant des
@@ -404,7 +442,8 @@ export default function GarageDetailScreen() {
             backgroundColor: theme.colors.surface,
             borderRadius: theme.radius.pill,
             shadowColor: theme.colors.shadow,
-            ...theme.elevation.e2,
+            // Posé sur la barre de titre, il n'a plus besoin de s'en détacher.
+            ...(scrolled ? theme.elevation.e0 : theme.elevation.e2),
             opacity: pressed ? 0.8 : 1,
           })}
         >
