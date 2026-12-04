@@ -15,7 +15,9 @@ export type TextTone =
   | 'success'
   | 'warning'
   | 'error'
-  | 'inverse';
+  | 'inverse'
+  | 'onPrimary'
+  | 'onInk';
 
 export type TextProps = RNTextProps & {
   variant?: TextVariant;
@@ -64,6 +66,10 @@ export function Text({ variant = 'body', tone = 'ink', style, ...rest }: TextPro
     warning: theme.colors.warningText,
     error: theme.colors.error,
     inverse: theme.scheme === 'light' ? theme.colors.surface : theme.colors.ink,
+    /** Sur un aplat primaire ou succès : blanc dans les deux thèmes. */
+    onPrimary: theme.colors.onPrimary,
+    /** Sur un aplat d'encre (chip active, bouton secondaire) : suit le thème. */
+    onInk: theme.colors.background,
   };
 
   /**

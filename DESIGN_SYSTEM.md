@@ -242,6 +242,28 @@ A) et un filet de 1 px.
 | Champ OTP | 4 cases 56 × 64, mono `dataLg` — *uniquement si le serveur envoie un jour un code*. |
 | Skeleton | Blocs `gray200` (sombre `#262320`), balayage 1,2 s, statique si « réduire les animations ». |
 
+### Implémentation (étape 4, `apps/mobile/src/ui/`)
+
+| Besoin | Composant |
+|---|---|
+| Boutons primaire, secondaire, contour, fantôme, pilule, succès, danger | `Button` (`variant`, `icon`, `size`) |
+| Bouton icône rond | `IconButton` (`floating`, `primary`, `plain`) |
+| Champ de saisie | `TextField`, `FloatingField`, `PhoneField` |
+| Barre de recherche | `SearchBar` (`floating`, `inline`) |
+| Chips / filtres | `Chip` |
+| Carte de lieu | `GarageCard` |
+| Élément de liste | `ListItem` (générique), `MenuRow`, `SettingsCard` |
+| Avatar | `Avatar` (chamfré, initiales en repli) |
+| Badge | `Badge` (`chamfer` pour la fidélité) |
+| Notes étoilées | `Stars` |
+| Bottom sheet | `BottomSheet` (habillage seul, sans geste) |
+| En-tête | `ScreenHeader` |
+| Onglets | `Segmented` |
+| Interrupteur | `Switch` |
+| États vide / erreur / chargement | `StateView`, `Skeleton` |
+
+Le champ OTP n'est pas construit : l'app n'a pas de connexion par code.
+
 ---
 
 ## 5. Style de carte

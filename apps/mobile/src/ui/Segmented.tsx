@@ -43,16 +43,17 @@ export function Segmented<T extends string>({
     <View
       style={{
         flexDirection: 'row',
-        borderWidth: 1,
-        borderColor: theme.colors.rule,
-        backgroundColor: theme.colors.surface,
+        padding: theme.space.xs,
+        gap: theme.space.xs,
+        borderRadius: theme.radius.sm,
+        backgroundColor: theme.colors.rule,
       }}
     >
-      {options.map((option, index) => {
+      {options.map((option) => {
         const active = option.value === value;
         // Sur l'aplat rouge, tout passe en blanc — y compris la pastille, qui
         // perdrait sa lisibilité en gardant sa couleur propre.
-        const contentColor = active ? theme.colors.onPrimary : theme.colors.ink;
+        const contentColor = active ? theme.colors.background : theme.colors.inkSecondary;
 
         return (
           <Pressable
@@ -63,21 +64,22 @@ export function Segmented<T extends string>({
             accessibilityLabel={option.label}
             style={{
               flex: 1,
-              minHeight: MIN_TOUCH_TARGET + 12,
+              minHeight: MIN_TOUCH_TARGET,
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'center',
               gap: theme.space.sm,
-              backgroundColor: active ? theme.colors.primary : 'transparent',
-              borderLeftWidth: index === 0 ? 0 : 1,
-              borderLeftColor: theme.colors.rule,
+              // Actif en encre et non en rouge : le rouge plein signale l'action et
+              // l'urgence, pas un choix d'affichage.
+              backgroundColor: active ? theme.colors.ink : 'transparent',
+              borderRadius: theme.radius.xs,
             }}
           >
             {option.glyph?.(contentColor)}
 
             <Text
-              variant={active ? 'h2' : 'txt'}
-              style={{ color: active ? contentColor : theme.colors.inkSecondary }}
+              variant="labelSm"
+              style={{ color: contentColor }}
               numberOfLines={1}
               ellipsizeMode="tail"
             >

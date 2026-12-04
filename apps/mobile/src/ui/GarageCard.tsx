@@ -51,10 +51,14 @@ export function GarageCard({ garage, onPress, width = 250, selected = false }: G
       style={({ pressed }) => ({
         width,
         backgroundColor: theme.colors.surface,
-        // La sélection se lit à la bordure encre, pas à un fond teinté : sur une
-        // vignette déjà dense, un aplat de couleur écraserait le texte.
-        borderWidth: selected ? 1.5 : 1,
-        borderColor: selected ? theme.colors.ink : theme.colors.rule,
+        borderRadius: theme.radius.sm,
+        // La sélection se lit à la bordure, pas à un fond teinté : sur une
+        // vignette déjà dense, un aplat de couleur écraserait le texte. Rouge
+        // vif, celui de l'écusson, pour relier la carte à son marqueur.
+        borderWidth: selected ? 2 : 1,
+        borderColor: selected ? theme.colors.primaryVivid : theme.colors.rule,
+        shadowColor: theme.colors.shadow,
+        ...theme.elevation.e3,
         padding: theme.space.md,
         flexDirection: 'row',
         gap: theme.space.md,
@@ -63,7 +67,12 @@ export function GarageCard({ garage, onPress, width = 250, selected = false }: G
       })}
     >
       <View>
-        <GarageThumb uri={garage.photos[0]} name={garage.name} size={52} />
+        <GarageThumb
+          uri={garage.photos[0]}
+          name={garage.name}
+          size={60}
+          style={{ borderRadius: theme.radius.md }}
+        />
 
         {/*
           Le rang, repris de l'écusson planté sur la carte. Il n'est pas dans la
@@ -86,17 +95,17 @@ export function GarageCard({ garage, onPress, width = 250, selected = false }: G
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
           <Text
-            variant="h2b"
+            variant="h3"
             numberOfLines={1}
             ellipsizeMode="tail"
             style={{ flexShrink: 1 }}
           >
             {garage.name}
           </Text>
-          {garage.certified ? <CertifiedTick color={theme.colors.primary} /> : null}
+          {garage.certified ? <CertifiedTick color={theme.colors.primaryVivid} /> : null}
         </View>
 
-        <Text variant="numSm" tone="secondary" numberOfLines={1}>
+        <Text variant="dataSm" tone="secondary" numberOfLines={1}>
           ★{formatNumber(garage.rating)} · {formatDistance(garage.distanceM)} ·{' '}
           {formatDuration(garage.etaMin)}
         </Text>

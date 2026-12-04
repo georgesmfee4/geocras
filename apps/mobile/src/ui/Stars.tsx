@@ -64,12 +64,12 @@ export function Stars({ value, size = 13, showValue = false, reviewCount, style 
             key={index}
             size={size}
             fill={index < filled ? theme.colors.warning : 'transparent'}
-            stroke={index < filled ? theme.colors.warning : theme.colors.muted}
+            stroke={index < filled ? theme.colors.warning : theme.colors.disabled}
           />
         ))}
       </View>
       {showValue ? (
-        <Text variant="numSm" tone="secondary">
+        <Text variant="dataSm" tone="secondary">
           {label}
         </Text>
       ) : null}

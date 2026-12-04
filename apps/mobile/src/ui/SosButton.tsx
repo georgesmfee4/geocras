@@ -139,11 +139,11 @@ export function SosButton({ title, subtitle, onPress, disabled = false }: SosBut
           <WaveIcon pulse={pulse} animated={!reducedMotion && !disabled} />
 
           <View style={{ flex: 1 }}>
-            <Text variant="btn" tone="inverse" numberOfLines={1} adjustsFontSizeToFit>
+            <Text variant="label" tone="inverse" numberOfLines={1} adjustsFontSizeToFit>
               {title}
             </Text>
             <Text
-              variant="txt"
+              variant="body"
               tone="inverse"
               numberOfLines={1}
               adjustsFontSizeToFit

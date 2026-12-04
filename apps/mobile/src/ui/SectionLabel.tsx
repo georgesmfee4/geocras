@@ -67,7 +67,7 @@ export function SectionLabel({
         copies exactes des capitales, la casse est donc acquise sans lui. Le
         repli le remet, lui en a besoin.
       */}
-      <Text variant="lblb" style={{ color: theme.colors.sectionLabel }}>
+      <Text variant="overline" style={{ color: theme.colors.sectionLabel }}>
         {children}
       </Text>
 

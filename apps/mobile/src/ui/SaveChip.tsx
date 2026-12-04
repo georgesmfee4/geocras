@@ -105,7 +105,7 @@ export function SaveChip({ state, onPress }: { state: SaveState; onPress: () => 
           ) : null}
 
           <Text
-            variant="btnSm"
+            variant="labelSm"
             style={{ color: saved ? theme.colors.onPrimary : theme.colors.onHighlight }}
           >
             {saved ? t('account.saved') : t('common.save')}

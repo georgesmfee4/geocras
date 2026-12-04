@@ -160,12 +160,12 @@ export function EmptyRadius({ radiusKm }: EmptyRadiusProps) {
       </Svg>
 
       <View style={{ flex: 1, gap: 2 }}>
-        <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+        <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
           {t('map.noneInRadius')}
         </Text>
-        <Text variant="txt" tone="secondary" numberOfLines={2}>
+        <Text variant="body" tone="secondary" numberOfLines={2}>
           {t('map.noneInRadiusLead')}{' '}
-          <Text variant="numSm" tone="secondary">
+          <Text variant="dataSm" tone="secondary">
             {formatNumber(radiusKm, 0)} km
           </Text>
           .

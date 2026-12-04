@@ -84,7 +84,8 @@ export function Switch({ value, onValueChange, disabled = false, accessibilityLa
         style={{
           width: TRACK_WIDTH,
           height: TRACK_HEIGHT,
-          backgroundColor: value ? theme.colors.primary : theme.colors.rule,
+          backgroundColor: value ? theme.colors.successFill : theme.colors.fieldBorder,
+          borderRadius: theme.radius.pill,
           justifyContent: 'center',
         }}
       >
@@ -93,7 +94,10 @@ export function Switch({ value, onValueChange, disabled = false, accessibilityLa
             width: KNOB,
             height: KNOB,
             marginLeft: INSET,
-            backgroundColor: value ? theme.colors.onPrimary : theme.colors.muted,
+            backgroundColor: theme.colors.onPrimary,
+            borderRadius: theme.radius.pill,
+            shadowColor: theme.colors.shadow,
+            ...theme.elevation.e1,
             transform: [
               {
                 translateX: slide.interpolate({

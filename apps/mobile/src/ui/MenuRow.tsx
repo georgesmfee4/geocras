@@ -36,7 +36,7 @@ export function MenuRow({
   tone?: 'ink' | 'danger';
 }) {
   const theme = useTheme();
-  const color = tone === 'danger' ? theme.colors.primary : theme.colors.ink;
+  const color = tone === 'danger' ? theme.colors.primaryText : theme.colors.ink;
 
   return (
     <Pressable
@@ -58,10 +58,10 @@ export function MenuRow({
         gap: theme.space.md,
       })}
     >
-      <Icon color={color} size={21} />
+      <Icon color={color} size={20} />
 
       <View style={{ flex: 1 }}>
-        <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail" style={{ color }}>
+        <Text variant="bodyStrong" numberOfLines={1} ellipsizeMode="tail" style={{ color }}>
           {label}
         </Text>
         {hint ? (
@@ -74,14 +74,14 @@ export function MenuRow({
             et l'app doit rester lisible en plein soleil, au bord d'une route.
             Un texte d'aide qu'on ne lit pas ne vaut pas mieux que pas de texte.
           */
-          <Text variant="txt" tone="secondary" numberOfLines={2} ellipsizeMode="tail">
+          <Text variant="bodySm" tone="secondary" numberOfLines={2} ellipsizeMode="tail">
             {hint}
           </Text>
         ) : null}
       </View>
 
       {trailing}
-      <ChevronRightSmallIcon color={theme.colors.muted} size={14} />
+      <ChevronRightSmallIcon color={theme.colors.muted} size={16} />
     </Pressable>
   );
 }

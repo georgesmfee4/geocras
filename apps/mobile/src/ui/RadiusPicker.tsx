@@ -107,11 +107,11 @@ export function RadiusPicker<T extends number>({ options, value, onChange }: Rad
               sur les trois tuiles et que seul le chiffre les distingue.
             */}
             <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 3 }}>
-              <Text variant="num" tone={selected ? 'primary' : 'ink'}>
+              <Text variant="data" tone={selected ? 'primary' : 'ink'}>
                 {option}
               </Text>
               <Text
-                variant="numSm"
+                variant="dataSm"
                 tone={selected ? 'primary' : 'muted'}
                 style={{ paddingBottom: 2 }}
               >

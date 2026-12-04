@@ -112,7 +112,7 @@ export function OfflineBanner() {
           }}
         >
           <Text
-            variant="lblb"
+            variant="overline"
             style={{ color: theme.colors.onHighlight }}
             numberOfLines={1}
             ellipsizeMode="tail"
