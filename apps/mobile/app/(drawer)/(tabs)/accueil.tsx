@@ -1,7 +1,14 @@
 import * as Haptics from 'expo-haptics';
 import { useNavigation, useRouter } from 'expo-router';
-import { useMemo, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import {
+  Image,
+  Pressable,
+  ScrollView,
+  TextInput,
+  View,
+  type ImageSourcePropType,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { GarageSummary, Service } from '@geocras/shared';
 import { useMyRequests, useNearbyGarages } from '../../../src/api/hooks';
@@ -15,24 +22,27 @@ import { usePreferences } from '../../../src/settings/preferences';
 import { ActiveRequestSearch } from '../../../src/sos/ActiveRequestSearch';
 import { screenForStatus, useSosEntry } from '../../../src/sos/useSosEntry';
 import { useTheme } from '../../../src/theme/ThemeProvider';
-import { MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
+import {
+  fixedColors,
+  MIN_TOUCH_TARGET,
+  needPalette,
+  type NeedKey,
+} from '../../../src/theme/tokens';
 import { Avatar } from '../../../src/ui/Avatar';
+import { Button } from '../../../src/ui/Button';
 import { BlinkingDot } from '../../../src/ui/BlinkingDot';
 import { ChamferView } from '../../../src/ui/ChamferView';
 import { Chip } from '../../../src/ui/Chip';
 import {
   AccountGearIcon,
-  BatteryIcon,
+  ArrowRightIcon,
+  CheckIcon,
   ChevronRightSmallIcon,
   ClearIcon,
   ClockIcon,
   MagnifierIcon,
   MapPinIcon,
   ShieldCheckIcon,
-  TowTruckIcon,
-  TyreIcon,
-  WrenchIcon,
-  type IconProps,
 } from '../../../src/ui/icons';
 import { SectionLabel } from '../../../src/ui/SectionLabel';
 import { Skeleton } from '../../../src/ui/Skeleton';
@@ -46,30 +56,54 @@ const ACTIVE_STATUSES = ['pending', 'selected', 'accepted', 'en_route', 'awaitin
 const NEARBY_LIMIT = 5;
 
 type Need = {
+  key: NeedKey;
   service: Service;
   label: TranslationKey;
   hint: TranslationKey;
-  icon: (props: IconProps) => ReactNode;
+  /** Photo détourée, licence libre — sources dans `assets/needs/CREDITS.md`. */
+  image: ImageSourcePropType;
 };
 
 /**
  * Les quatre besoins les plus fréquents au bord d'une route.
  *
  * Choisis parmi les compétences que le serveur sait filtrer : toucher une
- * tuile restreint la liste des garages à ceux qui ont cette compétence, sans
+ * tuile restreint les garages proposés à ceux qui ont cette compétence, sans
  * rien inventer côté client.
  */
 const NEEDS: readonly Need[] = [
-  { service: 'towing', label: 'home.needTowing', hint: 'home.needTowingHint', icon: TowTruckIcon },
-  { service: 'engine', label: 'home.needEngine', hint: 'home.needEngineHint', icon: WrenchIcon },
   {
+    key: 'towing',
+    service: 'towing',
+    label: 'home.needTowing',
+    hint: 'home.needTowingHint',
+    image: require('../../../assets/needs/towing.png'),
+  },
+  {
+    key: 'engine',
+    service: 'engine',
+    label: 'home.needEngine',
+    hint: 'home.needEngineHint',
+    image: require('../../../assets/needs/engine.png'),
+  },
+  {
+    key: 'battery',
     service: 'battery',
     label: 'home.needBattery',
     hint: 'home.needBatteryHint',
-    icon: BatteryIcon,
+    image: require('../../../assets/needs/battery.png'),
   },
-  { service: 'tyre', label: 'home.needTyre', hint: 'home.needTyreHint', icon: TyreIcon },
+  {
+    key: 'tyre',
+    service: 'tyre',
+    label: 'home.needTyre',
+    hint: 'home.needTyreHint',
+    image: require('../../../assets/needs/tyre.png'),
+  },
 ];
+
+/** Largeur d'une carte de garage du carrousel ; la suivante dépasse du bord. */
+const SLIDE_WIDTH = 288;
 
 function normalize(value: string): string {
   return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -413,45 +447,86 @@ export default function AccueilScreen() {
               />
             </ScrollView>
 
-            <View
-              style={{
-                marginHorizontal: theme.space.lg,
-                backgroundColor: theme.colors.surface,
-                borderWidth: 1,
-                borderColor: theme.colors.rule,
-              }}
-            >
-              {loading ? (
-                [0, 1, 2].map((index) => (
-                  <View
+            {/*
+              Les garages disponibles défilent, chacun avec son bouton
+              d'assistance : on choisit et on demande sans quitter l'accueil.
+              La carte suivante dépasse du bord pour dire qu'il y a une suite.
+            */}
+            {loading ? (
+              <ScrollView
+                horizontal
+                scrollEnabled={false}
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ gap: theme.space.md, paddingHorizontal: theme.space.lg }}
+              >
+                {[0, 1].map((index) => (
+                  <Skeleton
                     key={index}
-                    style={{
-                      padding: theme.space.lg,
-                      borderTopWidth: index === 0 ? 0 : 1,
-                      borderTopColor: theme.colors.rule,
-                    }}
-                  >
-                    <Skeleton width="70%" height={16} />
-                    <Skeleton width="45%" height={12} style={{ marginTop: theme.space.sm }} />
-                  </View>
-                ))
-              ) : garages.length === 0 ? (
-                <Text variant="body" tone="muted" style={{ padding: theme.space.lg }}>
-                  {t('home.empty')}
-                </Text>
-              ) : (
-                garages
-                  .slice(0, NEARBY_LIMIT)
-                  .map((garage, index) => (
-                    <GarageRow
-                      key={garage.id}
-                      garage={garage}
-                      first={index === 0}
-                      onPress={() => router.push(`/garage/${garage.id}`)}
-                    />
-                  ))
-              )}
+                    width={SLIDE_WIDTH}
+                    height={176}
+                    style={{ borderRadius: SLIDE_RADIUS }}
+                  />
+                ))}
+              </ScrollView>
+            ) : garages.length === 0 ? (
+              <Text variant="body" tone="muted" style={{ paddingHorizontal: theme.space.lg }}>
+                {t('home.empty')}
+              </Text>
+            ) : (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                snapToInterval={SLIDE_WIDTH + theme.space.md}
+                decelerationRate="fast"
+                contentContainerStyle={{
+                  gap: theme.space.md,
+                  paddingHorizontal: theme.space.lg,
+                  paddingVertical: theme.space.sm,
+                }}
+              >
+                {garages.slice(0, NEARBY_LIMIT).map((garage) => (
+                  <GarageSlide
+                    key={garage.id}
+                    garage={garage}
+                    onOpen={() => router.push(`/garage/${garage.id}`)}
+                    onAssist={() => sosEntry.start(garage.id)}
+                  />
+                ))}
+              </ScrollView>
+            )}
+          </View>
+
+          {/* 6. À savoir : ce que l'app fait de plus, une action par carte. */}
+          <View style={{ gap: theme.space.md }}>
+            <View style={{ paddingHorizontal: theme.space.lg }}>
+              <SectionLabel>{t('home.infoTitle')}</SectionLabel>
             </View>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              snapToInterval={SLIDE_WIDTH + theme.space.md}
+              decelerationRate="fast"
+              contentContainerStyle={{ gap: theme.space.md, paddingHorizontal: theme.space.lg }}
+            >
+              <InfoSlide
+                title={t('home.infoCertifiedTitle')}
+                body={t('home.infoCertifiedBody')}
+                action={t('home.infoCertifiedCta')}
+                onPress={() => setCertifiedOnly(true)}
+              />
+              <InfoSlide
+                title={t('home.infoLoyaltyTitle')}
+                body={t('home.infoLoyaltyBody')}
+                action={t('home.infoLoyaltyCta')}
+                onPress={() => router.push((signedIn ? '/fidelite' : '/connexion') as never)}
+              />
+              <InfoSlide
+                title={t('home.infoDrivingTitle')}
+                body={t('home.infoDrivingBody')}
+                action={t('home.infoDrivingCta')}
+                onPress={() => router.push('/(drawer)/(tabs)/conduite' as never)}
+              />
+            </ScrollView>
           </View>
         </ScrollView>
       </SafeAreaView>
@@ -461,18 +536,22 @@ export default function AccueilScreen() {
   );
 }
 
+/** Rayon des tuiles et cartes de l'accueil, comme sur la référence. */
+const TILE_RADIUS = 18;
+const SLIDE_RADIUS = 16;
+
 /**
- * Tuile de besoin, deux par ligne.
+ * Tuile de besoin, deux par ligne, sur le modèle de la référence : fond
+ * pastel propre au besoin, photo détourée en haut, libellé et précision en
+ * bas, rond fléché de la couleur du besoin.
  *
- * Grande, pour un pouce qui tremble : pictogramme sur une case teintée,
- * libellé, et une ligne qui dit ce que le besoin recouvre. Active, elle passe
- * en aplat encre — le même langage que les puces de filtre, parce que c'en est
- * une, en plus grand.
+ * Active, elle se cerne d'un trait de son accent et le rond devient une
+ * coche : le filtre est posé, la liste en dessous le montre.
  */
 function NeedTile({ need, active, onPress }: { need: Need; active: boolean; onPress: () => void }) {
   const theme = useTheme();
   const { t } = useI18n();
-  const Icon = need.icon;
+  const colors = needPalette[theme.scheme][need.key];
 
   return (
     <Pressable
@@ -484,113 +563,194 @@ function NeedTile({ need, active, onPress }: { need: Need; active: boolean; onPr
         // Deux colonnes : la moitié moins la demi-gouttière.
         flexBasis: '47%',
         flexGrow: 1,
-        minHeight: 112,
+        height: 168,
         padding: theme.space.md,
-        gap: theme.space.sm,
-        justifyContent: 'space-between',
-        backgroundColor: active ? theme.colors.ink : theme.colors.surface,
-        borderWidth: 1,
-        borderColor: active ? theme.colors.ink : theme.colors.rule,
-        shadowColor: theme.colors.shadow,
-        ...(active ? theme.elevation.e0 : theme.elevation.e1),
-        opacity: pressed ? 0.85 : 1,
+        borderRadius: TILE_RADIUS,
+        backgroundColor: colors.fill,
+        borderWidth: 2,
+        borderColor: active ? colors.accent : 'transparent',
+        transform: [{ scale: pressed ? 0.97 : 1 }],
       })}
     >
-      <View
-        style={{
-          width: 40,
-          height: 40,
-          borderRadius: theme.radius.xs,
-          backgroundColor: active ? theme.colors.primary : theme.colors.primaryTint,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <Icon color={active ? theme.colors.onPrimary : theme.colors.primaryText} size={22} />
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+        <Image
+          source={need.image}
+          resizeMode="contain"
+          style={{ width: '100%', height: 84 }}
+          accessibilityIgnoresInvertColors
+        />
       </View>
-      <View style={{ gap: 2 }}>
-        <Text variant="bodyStrong" tone={active ? 'onInk' : 'ink'} numberOfLines={1}>
-          {t(need.label)}
-        </Text>
-        <Text
-          variant="caption"
-          tone={active ? 'onInk' : 'secondary'}
-          numberOfLines={1}
-          style={active ? { opacity: 0.75 } : undefined}
+
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: theme.space.sm }}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text variant="bodyStrong" numberOfLines={1}>
+            {t(need.label)}
+          </Text>
+          <Text variant="caption" tone="secondary" numberOfLines={1}>
+            {t(need.hint)}
+          </Text>
+        </View>
+        <View
+          style={{
+            width: 30,
+            height: 30,
+            borderRadius: 15,
+            backgroundColor: colors.accent,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
         >
-          {t(need.hint)}
-        </Text>
+          {active ? (
+            <CheckIcon color={fixedColors.onBrand} size={16} />
+          ) : (
+            <ArrowRightIcon color={fixedColors.onBrand} size={16} />
+          )}
+        </View>
       </View>
     </Pressable>
   );
 }
 
 /**
- * Un garage proche, ligne d'une liste continue.
+ * Un garage disponible, carte du carrousel.
  *
- * Le rang du serveur en écusson à angle coupé, le nom sur deux lignes au
- * besoin, puis les mesures en mono — note, distance, temps — et l'état en
- * clair. Rien à déchiffrer : on choisit un garage en lisant une ligne.
+ * Le haut s'ouvre sur la fiche ; le bas porte l'action — demander une
+ * assistance à ce garage, qui passe par le parcours SOS avec ce garage en
+ * tête des résultats. Le rang vient du serveur, en écusson à angle coupé.
  */
-function GarageRow({
+function GarageSlide({
   garage,
-  first,
-  onPress,
+  onOpen,
+  onAssist,
 }: {
   garage: GarageSummary;
-  first: boolean;
-  onPress: () => void;
+  onOpen: () => void;
+  onAssist: () => void;
 }) {
   const theme = useTheme();
   const { t, formatNumber, formatDistance, formatDuration } = useI18n();
 
   return (
+    <View
+      style={{
+        width: SLIDE_WIDTH,
+        borderRadius: SLIDE_RADIUS,
+        backgroundColor: theme.colors.surface,
+        borderWidth: 1,
+        borderColor: theme.colors.rule,
+        padding: theme.space.lg,
+        gap: theme.space.md,
+        shadowColor: theme.colors.shadow,
+        ...theme.elevation.e2,
+      }}
+    >
+      <Pressable
+        onPress={onOpen}
+        accessibilityRole="button"
+        accessibilityLabel={[
+          garage.name,
+          garage.certified ? t('garage.certified') : null,
+          `${formatNumber(garage.rating)} / 5`,
+          formatDistance(garage.distanceM),
+          garage.openNow ? t('garage.open') : t('garage.closed'),
+        ]
+          .filter(Boolean)
+          .join(', ')}
+        style={({ pressed }) => ({
+          flexDirection: 'row',
+          gap: theme.space.md,
+          opacity: pressed ? 0.7 : 1,
+        })}
+      >
+        <ChamferView
+          fill={garage.certified ? theme.colors.primary : theme.colors.ink}
+          style={{ width: 36, height: 36 }}
+          contentStyle={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Text variant="monoStrong" tone={garage.certified ? 'onPrimary' : 'onInk'}>
+            {garage.rank}
+          </Text>
+        </ChamferView>
+
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text variant="bodyStrong" numberOfLines={2} style={{ minHeight: 44 }}>
+            {garage.name}
+          </Text>
+          <Text variant="dataSm" tone="secondary" numberOfLines={1}>
+            ★{formatNumber(garage.rating)} · {formatDistance(garage.distanceM)} ·{' '}
+            {formatDuration(garage.etaMin)}
+          </Text>
+          <Text variant="labelSm" tone={garage.openNow ? 'success' : 'warning'}>
+            {garage.openNow ? t('garage.open') : t('garage.closed')}
+            {garage.certified ? `  ·  ${t('garage.certified')}` : ''}
+          </Text>
+        </View>
+      </Pressable>
+
+      <Button label={t('garage.requestAssistance')} fullWidth onPress={onAssist} />
+    </View>
+  );
+}
+
+/**
+ * Carte d'information du carrousel « À savoir » : un titre, une phrase, une
+ * action. Fond encre, comme les blocs de mise en avant des références : elle
+ * se distingue des garages sans emprunter le rouge du SOS.
+ */
+function InfoSlide({
+  title,
+  body,
+  action,
+  onPress,
+}: {
+  title: string;
+  body: string;
+  action: string;
+  onPress: () => void;
+}) {
+  const theme = useTheme();
+
+  return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={[
-        garage.name,
-        garage.certified ? t('garage.certified') : null,
-        `${formatNumber(garage.rating)} / 5`,
-        formatDistance(garage.distanceM),
-        garage.openNow ? t('garage.open') : t('garage.closed'),
-      ]
-        .filter(Boolean)
-        .join(', ')}
+      accessibilityLabel={`${title}. ${body}. ${action}`}
       style={({ pressed }) => ({
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: theme.space.md,
+        width: SLIDE_WIDTH,
+        minHeight: 148,
+        borderRadius: SLIDE_RADIUS,
+        backgroundColor: theme.colors.hero,
         padding: theme.space.lg,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: theme.colors.rule,
-        backgroundColor: pressed ? theme.colors.primaryTint : 'transparent',
+        gap: theme.space.sm,
+        justifyContent: 'space-between',
+        opacity: pressed ? 0.9 : 1,
       })}
     >
-      <ChamferView
-        fill={garage.certified ? theme.colors.primary : theme.colors.ink}
-        style={{ width: 32, height: 32 }}
-        contentStyle={{ width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }}
-      >
-        <Text variant="monoStrong" tone={garage.certified ? 'onPrimary' : 'onInk'}>
-          {garage.rank}
+      <View style={{ gap: theme.space.xs }}>
+        <Text variant="h3" style={{ color: theme.colors.onHero }} numberOfLines={2}>
+          {title}
         </Text>
-      </ChamferView>
-
-      <View style={{ flex: 1, gap: 4 }}>
-        <Text variant="bodyStrong" numberOfLines={2}>
-          {garage.name}
-        </Text>
-        <Text variant="dataSm" tone="secondary" numberOfLines={1}>
-          ★{formatNumber(garage.rating)} · {formatDistance(garage.distanceM)} ·{' '}
-          {formatDuration(garage.etaMin)}
+        <Text variant="bodySm" style={{ color: theme.colors.onHeroSecondary }} numberOfLines={3}>
+          {body}
         </Text>
       </View>
-
-      <Text variant="labelSm" tone={garage.openNow ? 'success' : 'warning'}>
-        {garage.openNow ? t('garage.open') : t('garage.closed')}
-      </Text>
-      <ChevronRightSmallIcon color={theme.colors.muted} size={16} />
+      <View
+        style={{
+          alignSelf: 'flex-start',
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: theme.space.xs,
+          minHeight: MIN_TOUCH_TARGET - 8,
+          paddingHorizontal: theme.space.md,
+          borderRadius: theme.radius.pill,
+          backgroundColor: theme.colors.onHero,
+        }}
+      >
+        <Text variant="labelSm" style={{ color: theme.colors.hero }}>
+          {action}
+        </Text>
+        <ArrowRightIcon color={theme.colors.hero} size={14} />
+      </View>
     </Pressable>
   );
 }

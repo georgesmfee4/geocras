@@ -827,3 +827,19 @@ export function WrenchIcon({ color, size = 22 }: IconProps) {
     </Svg>
   );
 }
+
+/** Flèche vers la droite, pour les ronds d'action des tuiles et cartes. */
+export function ArrowRightIcon({ color, size = 16 }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d="M5 12h13M13 6l6 6-6 6"
+        fill="none"
+        stroke={color}
+        strokeWidth={2.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}

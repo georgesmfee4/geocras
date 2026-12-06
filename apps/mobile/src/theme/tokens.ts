@@ -542,3 +542,32 @@ export const tabBarHeight = 82;
 // Le tiroir occupe désormais tout l'écran : il n'y a plus de ratio de largeur
 // à régler. `DRAWER_WIDTH_RATIO` a été retiré plutôt que laissé à 0,81 — un
 // jeton que plus personne ne lit finit par être repris de travers.
+
+/**
+ * Tuiles « De quoi avez-vous besoin ? » de l'accueil.
+ *
+ * Une teinte pastel par besoin, et un accent plus soutenu pour le rond fléché :
+ * la couleur aide à retrouver une tuile sans relire son nom. Les pastels
+ * restent chauds — sable, pêche, menthe, lin — pour ne pas casser le blanc
+ * chaud de l'app, et aucun n'est rouge : le rouge reste au SOS.
+ *
+ * Les accents sont choisis pour porter une flèche blanche à 3:1 au moins
+ * (élément graphique, WCAG 1.4.11).
+ */
+export type NeedKey = 'towing' | 'engine' | 'battery' | 'tyre';
+export type NeedColors = Record<NeedKey, { fill: string; accent: string }>;
+
+export const needPalette: Record<'light' | 'dark', NeedColors> = {
+  light: {
+    towing: { fill: '#FBEBD3', accent: '#B86A00' },
+    engine: { fill: '#E3EEE4', accent: '#2F7A4E' },
+    battery: { fill: '#E6E9F5', accent: '#3F55B5' },
+    tyre: { fill: '#EFE7F1', accent: '#7A4A8C' },
+  },
+  dark: {
+    towing: { fill: '#2B2216', accent: '#E0A32E' },
+    engine: { fill: '#1A261E', accent: '#5BBF8A' },
+    battery: { fill: '#1C2030', accent: '#8C9EF0' },
+    tyre: { fill: '#251C28', accent: '#C49AD6' },
+  },
+};
