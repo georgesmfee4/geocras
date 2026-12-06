@@ -1,5 +1,5 @@
 import type { StyleSpecification } from '@maplibre/maplibre-react-native';
-import { mapColors } from '../theme/tokens';
+import { mapPalette, type ColorScheme } from '../theme/tokens';
 
 /**
  * Style de carte GeoCras.
@@ -21,27 +21,29 @@ import { mapColors } from '../theme/tokens';
 /**
  * Police des libellés de carte.
  *
- * ⚠️ Écart connu : Inter n'est pas disponible en glyphes SDF chez MapTiler.
- * Les étiquettes de rues utilisent donc Noto Sans, alors que l'interface est en
- * Inter. Pour aligner les deux, il faudra téléverser Inter dans MapTiler Cloud
- * et remplacer l'URL `glyphs` ci-dessous. Sans conséquence sur la règle
+ * ⚠️ Écart connu : IBM Plex Sans n'est pas disponible en glyphes SDF chez
+ * MapTiler. Les étiquettes de rues utilisent donc Noto Sans. Pour aligner les
+ * deux, il faudra téléverser Plex dans MapTiler Cloud et remplacer l'URL
+ * `glyphs` ci-dessous. Sans conséquence sur la règle
  * « chiffres en mono » : elle porte sur l'interface, pas sur le rendu carte.
  */
 const LABEL_FONT = ['Noto Sans Regular'];
 const LABEL_FONT_BOLD = ['Noto Sans Bold'];
-
-const INK_LABEL = '#6E6A62';
-const INK_HALO = 'rgba(254, 251, 240, 0.9)';
 
 /** Largeur de route, interpolée par niveau de zoom. */
 function roadWidth(stops: [number, number][]): unknown {
   return ['interpolate', ['exponential', 1.5], ['zoom'], ...stops.flat()];
 }
 
-export function buildMapStyle(apiKey: string): StyleSpecification {
+/**
+ * Un seul tracé de couches, deux jeux de couleurs (`mapPalette`). Le style
+ * sombre accompagne le thème sombre et la conduite de nuit.
+ */
+export function buildMapStyle(apiKey: string, scheme: ColorScheme = 'light'): StyleSpecification {
+  const mapColors = mapPalette[scheme];
   return {
     version: 8,
-    name: 'GeoCras',
+    name: scheme === 'dark' ? 'GeoCras — sombre' : 'GeoCras',
     glyphs: `https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key=${apiKey}`,
     sources: {
       openmaptiles: {
@@ -105,6 +107,7 @@ export function buildMapStyle(apiKey: string): StyleSpecification {
         minzoom: 13,
         paint: {
           'fill-color': mapColors.building,
+          'fill-outline-color': mapColors.buildingOutline,
           'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 15, 1] as unknown as number,
         },
       },
@@ -154,7 +157,7 @@ export function buildMapStyle(apiKey: string): StyleSpecification {
         filter: ['in', 'class', 'motorway', 'trunk', 'primary'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': mapColors.roadCasing,
+          'line-color': mapColors.roadCasingMajor,
           'line-width': roadWidth([
             [6, 2],
             [13, 6],
@@ -206,7 +209,7 @@ export function buildMapStyle(apiKey: string): StyleSpecification {
         filter: ['in', 'class', 'motorway', 'trunk', 'primary'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': mapColors.road,
+          'line-color': mapColors.roadMajor,
           'line-width': roadWidth([
             [6, 1.2],
             [13, 4],
@@ -233,8 +236,8 @@ export function buildMapStyle(apiKey: string): StyleSpecification {
           'text-letter-spacing': 0.02,
         },
         paint: {
-          'text-color': INK_LABEL,
-          'text-halo-color': INK_HALO,
+          'text-color': mapColors.label,
+          'text-halo-color': mapColors.labelHalo,
           'text-halo-width': 1.2,
         },
       },
@@ -252,8 +255,8 @@ export function buildMapStyle(apiKey: string): StyleSpecification {
           'text-transform': 'uppercase',
         },
         paint: {
-          'text-color': INK_LABEL,
-          'text-halo-color': INK_HALO,
+          'text-color': mapColors.placeLabel,
+          'text-halo-color': mapColors.labelHalo,
           'text-halo-width': 1.5,
         },
       },

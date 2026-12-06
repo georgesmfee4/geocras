@@ -42,14 +42,14 @@ export function DeclinedNotice({ onDismiss }: { onDismiss: () => void }) {
       }}
     >
       <View style={{ flex: 1, gap: 4 }}>
-        <Text variant="lblb" style={{ color: theme.colors.onHighlight, opacity: 0.7 }}>
+        <Text variant="overline" style={{ color: theme.colors.onHighlight, opacity: 0.7 }}>
           {t('results.declinedLabel')}
         </Text>
         {/* « Ce garage ne peut pas intervenir » : phrase, pas intitulé. */}
       <Text variant="h2" style={{ color: theme.colors.onHighlight }}>
           {t('results.declinedTitle')}
         </Text>
-        <Text variant="txt" style={{ color: theme.colors.onHighlight, opacity: 0.85 }}>
+        <Text variant="body" style={{ color: theme.colors.onHighlight, opacity: 0.85 }}>
           {t('results.declinedLead')}
         </Text>
       </View>

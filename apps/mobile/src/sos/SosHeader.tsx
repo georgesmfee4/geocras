@@ -51,12 +51,12 @@ export function SosHeader({ title, step, totalSteps, onBack, backLabel }: SosHea
           <ChevronLeftIcon color={theme.colors.ink} />
         </Pressable>
 
-        <Text variant="h1b" style={{ flex: 1 }} numberOfLines={1} ellipsizeMode="tail">
+        <Text variant="h1" style={{ flex: 1 }} numberOfLines={1} ellipsizeMode="tail">
           {title}
         </Text>
 
         {step !== undefined && totalSteps !== undefined ? (
-          <Text variant="numSm" tone="muted">
+          <Text variant="dataSm" tone="muted">
             {step}/{totalSteps}
           </Text>
         ) : null}

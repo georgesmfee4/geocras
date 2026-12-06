@@ -3,6 +3,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
+  PanResponder,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -22,7 +24,7 @@ import { GarageMarkers } from '../../../src/map/GarageMarkers';
 import { MapCanvas, type MapCanvasRef } from '../../../src/map/MapCanvas';
 import { UserPuck } from '../../../src/map/UserPuck';
 import { useTheme } from '../../../src/theme/ThemeProvider';
-import { chromeShadow, mapControlSize, MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
+import { chromeShadow, mapControlSize, MIN_TOUCH_TARGET, radius, space } from '../../../src/theme/tokens';
 import { CarteSkeleton } from '../../../src/screens/CarteSkeleton';
 import { EmptyRadius } from '../../../src/ui/EmptyRadius';
 import { ActiveRequestSearch } from '../../../src/sos/ActiveRequestSearch';
@@ -38,11 +40,10 @@ import {
   CrosshairIcon,
   MagnifierIcon,
   ShieldCheckIcon,
-  TiltIcon,
   TowTruckIcon,
 } from '../../../src/ui/icons';
 import { Skeleton } from '../../../src/ui/Skeleton';
-import { SosButton } from '../../../src/ui/SosButton';
+import { SosFab } from '../../../src/ui/SosFab';
 import { Text, Wordmark } from '../../../src/ui/Text';
 
 /** Hauteur du voile haut, pour que la barre de recherche reste lisible. */
@@ -55,10 +56,16 @@ const SCRIM_HEIGHT = 190;
  * caméra, et une constante fausse ferait atterrir « recentrer » derrière la
  * feuille sur les écrans qui ne font pas la taille de la maquette.
  */
-const SHEET_HEIGHT_ESTIMATE = 268;
+const SHEET_HEIGHT_ESTIMATE = 200;
 
-const CARD_WIDTH = 250;
+const CARD_WIDTH = 272;
 const CARD_GAP = 12;
+/** Carte de lieu : vignette de 56 + rembourrage de 12 en haut et en bas. */
+const CARD_HEIGHT = 80;
+/** Hauteur de la bulle posée au-dessus de l'écusson sélectionné. */
+const CALLOUT_ALLOWANCE = 40;
+/** Rangée du carrousel : la carte plus la marge qui laisse passer son ombre. */
+const CARD_ROW_HEIGHT = CARD_HEIGHT + 16;
 
 /**
  * Distance au-delà de laquelle on ne cadre plus l'utilisateur avec le garage
@@ -112,7 +119,6 @@ export default function CarteScreen() {
   });
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [tilted, setTilted] = useState(false);
   /**
    * Mode suivi : la carte reste centrée sur l'utilisateur qui se déplace.
    *
@@ -132,6 +138,66 @@ export default function CarteScreen() {
   const [mapReady, setMapReady] = useState(false);
   const [sheetHeight, setSheetHeight] = useState(SHEET_HEIGHT_ESTIMATE);
   const [chromeHeight, setChromeHeight] = useState(SCRIM_HEIGHT);
+
+  /**
+   * Feuille repliable.
+   *
+   * Deux positions : ouverte, ou repliée sur sa tête (poignée + position). On
+   * la tire vers le bas pour dégager la carte, vers le haut pour retrouver les
+   * garages. Elle ne disparaît jamais entièrement : une feuille cachée serait
+   * une feuille qu'on ne sait plus rouvrir.
+   */
+  const [peekHeight, setPeekHeight] = useState(96);
+  const [sheetCollapsed, setSheetCollapsed] = useState(false);
+  const sheetOffset = useRef(new Animated.Value(0)).current;
+  const collapsedOffset = Math.max(0, sheetHeight - peekHeight);
+  const collapsedRef = useRef(false);
+  const collapsedOffsetRef = useRef(collapsedOffset);
+  collapsedOffsetRef.current = collapsedOffset;
+
+  const snapSheet = useCallback(
+    (collapse: boolean) => {
+      collapsedRef.current = collapse;
+      setSheetCollapsed(collapse);
+      Animated.spring(sheetOffset, {
+        toValue: collapse ? collapsedOffsetRef.current : 0,
+        useNativeDriver: true,
+        bounciness: 0,
+        speed: 16,
+      }).start();
+    },
+    [sheetOffset],
+  );
+
+  const sheetPan = useMemo(
+    () =>
+      PanResponder.create({
+        // Le geste ne prend la main que s'il est franchement vertical : un
+        // appui sur la poignée reste un appui.
+        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dy) > 6 && Math.abs(g.dy) > Math.abs(g.dx),
+        onPanResponderMove: (_, g) => {
+          const base = collapsedRef.current ? collapsedOffsetRef.current : 0;
+          const next = Math.min(collapsedOffsetRef.current, Math.max(0, base + g.dy));
+          sheetOffset.setValue(next);
+        },
+        onPanResponderRelease: (_, g) => {
+          if (g.dy > 40 || g.vy > 0.5) snapSheet(true);
+          else if (g.dy < -40 || g.vy < -0.5) snapSheet(false);
+          else snapSheet(collapsedRef.current);
+        },
+        onPanResponderTerminate: () => snapSheet(collapsedRef.current),
+      }),
+    [sheetOffset, snapSheet],
+  );
+
+  // La hauteur de la feuille change (chargement, liste vide…) : la position
+  // repliée suit, sans saut.
+  useEffect(() => {
+    if (collapsedRef.current) sheetOffset.setValue(collapsedOffset);
+  }, [collapsedOffset, sheetOffset]);
+
+  /** Ce que la feuille cache réellement de la carte, pour cadrer la caméra. */
+  const visibleSheetHeight = sheetCollapsed ? peekHeight : sheetHeight;
 
   /**
    * La recherche part d'une origine **ancrée**, pas du point brut.
@@ -255,6 +321,8 @@ export default function CarteScreen() {
     (garage: GarageSummary) => {
       void Haptics.selectionAsync();
       setSelectedId(garage.id);
+      // La vignette du garage est dans la feuille : repliée, on la rouvre.
+      if (collapsedRef.current) snapSheet(false);
       // Regarder un garage, c'est regarder ailleurs que soi : laisser le suivi
       // actif ramènerait la caméra sur l'utilisateur au bout de quinze mètres,
       // en emportant le garage qu'on vient d'ouvrir.
@@ -266,7 +334,7 @@ export default function CarteScreen() {
         carouselRef.current?.scrollTo({ x: index * (CARD_WIDTH + CARD_GAP), animated: true });
       }
     },
-    [mapped],
+    [mapped, snapSheet],
   );
 
   const openGarage = useCallback(
@@ -276,15 +344,6 @@ export default function CarteScreen() {
     },
     [router],
   );
-
-  const toggleTilt = useCallback(() => {
-    void Haptics.selectionAsync();
-    setTilted((current) => {
-      const next = !current;
-      mapRef.current?.setTilted(next);
-      return next;
-    });
-  }, []);
 
   const recenter = useCallback(() => {
     if (!origin) return;
@@ -392,8 +451,10 @@ export default function CarteScreen() {
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <MapCanvas
         ref={mapRef}
-        paddingTop={chromeHeight}
-        paddingBottom={sheetHeight}
+        // La bulle du garage sélectionné monte au-dessus de son écusson : on
+        // réserve sa hauteur pour qu'elle ne passe pas sous la recherche.
+        paddingTop={chromeHeight + CALLOUT_ALLOWANCE}
+        paddingBottom={visibleSheetHeight}
         onPress={() => setSelectedId(null)}
         onUserGesture={releaseFollow}
         onReady={handleMapReady}
@@ -448,11 +509,11 @@ export default function CarteScreen() {
                 gap: theme.space.sm,
               }}
             >
-              <Text variant="lblb" style={{ color: theme.colors.ink }}>
+              <Text variant="overline" style={{ color: theme.colors.ink }}>
                 Position simulée
               </Text>
               {origin ? (
-                <Text variant="numSm" style={{ color: theme.colors.ink }}>
+                <Text variant="dataSm" style={{ color: theme.colors.ink }}>
                   {origin.lat.toFixed(4)} · {origin.lng.toFixed(4)}
                 </Text>
               ) : null}
@@ -472,17 +533,17 @@ export default function CarteScreen() {
             style={{
               height: 48,
               backgroundColor: theme.colors.surface,
-              // 2 px : le rayon que la charte réserve aux champs de saisie.
-              // La barre était à angle vif, ce qui la faisait lire comme une
-              // dalle posée plutôt que comme un champ.
-              borderRadius: theme.radius.field,
+              // Pilule : la barre de recherche des références carte. Elle se
+              // lit tout de suite comme un champ flottant, distinct des
+              // cartes de contenu à angle presque vif.
+              borderRadius: theme.radius.pill,
               flexDirection: 'row',
               alignItems: 'center',
-              paddingLeft: theme.space.md,
-              paddingRight: theme.space.sm,
+              paddingLeft: theme.space.lg,
+              paddingRight: theme.space.xs,
               gap: theme.space.md,
               shadowColor: theme.colors.shadow,
-              ...chromeShadow,
+              ...theme.elevation.e2,
             }}
           >
             {/* Encre secondaire et non « discret » : à `#A39D91` sur blanc, la
@@ -494,7 +555,7 @@ export default function CarteScreen() {
               value={query}
               onChangeText={setQuery}
               placeholder={t('map.searchPlaceholder')}
-              placeholderTextColor={theme.colors.muted}
+              placeholderTextColor={theme.colors.inkSecondary}
               returnKeyType="search"
               autoCorrect={false}
               accessibilityLabel={t('map.searchPlaceholder')}
@@ -517,7 +578,7 @@ export default function CarteScreen() {
               <Pressable
                 onPress={() => setQuery('')}
                 accessibilityRole="button"
-                accessibilityLabel={t('common.close')}
+                accessibilityLabel={t('common.clear')}
                 hitSlop={10}
                 style={{ paddingHorizontal: theme.space.xs }}
               >
@@ -563,7 +624,7 @@ export default function CarteScreen() {
                 hitSlop={8}
                 style={styles.centered36}
               >
-                <AccountGearIcon color={theme.colors.primary} size={20} />
+                <AccountGearIcon color={theme.colors.primaryText} size={20} />
               </Pressable>
             </ChamferView>
           </View>
@@ -585,12 +646,16 @@ export default function CarteScreen() {
             keyboardShouldPersistTaps="handled"
             // Rembourrage vertical : sans lui le `ScrollView` rogne l'ombre des
             // puces au ras de leur boîte, et le décollement disparaît.
+            // Pleine largeur d'écran : la rangée sort de la marge et file
+            // jusqu'au bord. Une puce coupée par le bord de l'écran dit qu'il
+            // y a une suite à faire défiler ; coupée par la marge, elle avait
+            // l'air tronquée.
             contentContainerStyle={{
               gap: theme.space.md,
-              paddingRight: theme.space.lg,
+              paddingHorizontal: theme.space.lg,
               paddingVertical: 4,
             }}
-            style={{ marginVertical: -4 }}
+            style={{ marginVertical: -4, marginHorizontal: -theme.space.lg }}
           >
             <Chip
               label={t('map.filterCertified')}
@@ -624,17 +689,18 @@ export default function CarteScreen() {
         </View>
       </SafeAreaView>
 
-      <View style={[styles.sideControls, { bottom: sheetHeight + theme.space.lg }]}>
-        <Pressable
-          onPress={toggleTilt}
-          accessibilityRole="button"
-          accessibilityLabel={tilted ? t('map.tiltFlat') : t('map.tiltTilted')}
-          accessibilityState={{ selected: tilted }}
-          style={[styles.sideButton, { backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadow }]}
-        >
-          <TiltIcon color={theme.colors.ink} tilted={tilted} />
-        </Pressable>
-
+      {/*
+        Colonne flottante : recentrage puis SOS, alignés sur le même axe. Le
+        bouton d'inclinaison 3D est retiré — personne ne s'en servait. Elle
+        suit la feuille quand on la replie, pour rester juste au-dessus.
+      */}
+      <Animated.View
+        pointerEvents="box-none"
+        style={[
+          styles.sideControls,
+          { bottom: sheetHeight + theme.space.lg, transform: [{ translateY: sheetOffset }] },
+        ]}
+      >
         {/*
           Le bouton porte l'état du suivi, il ne se contente pas de le
           déclencher. Rempli en jaune = la carte vous suit ; blanc = elle est
@@ -677,9 +743,18 @@ export default function CarteScreen() {
             }
           />
         </Pressable>
-      </View>
 
-      <View
+        {/*
+          Le SOS a quitté le pied de la feuille : flottant, il reste visible
+          que la feuille soit ouverte ou repliée.
+        */}
+        <SosFab
+          accessibilityLabel={`${t('sos.title')}. ${t('sos.subtitle')}`}
+          onPress={() => sosEntry.start()}
+        />
+      </Animated.View>
+
+      <Animated.View
         onLayout={onSheetLayout}
         style={[
           styles.sheet,
@@ -687,14 +762,39 @@ export default function CarteScreen() {
             backgroundColor: theme.colors.background,
             borderTopLeftRadius: theme.radius.sheet,
             borderTopRightRadius: theme.radius.sheet,
+            shadowColor: theme.colors.shadow,
+            ...theme.elevation.e4,
+            transform: [{ translateY: sheetOffset }],
           },
         ]}
       >
-        <View style={{ alignItems: 'center', paddingVertical: theme.space.md }}>
-          <View style={{ width: 34, height: 3, backgroundColor: theme.colors.rule }} />
-        </View>
+        {/*
+          Tête de la feuille : poignée et position. C'est elle qu'on tire vers
+          le bas pour replier et vers le haut pour rouvrir, et c'est elle qui
+          reste visible une fois repliée — la feuille ne descend jamais à fond,
+          on peut toujours la relever.
+        */}
+        <View
+          {...sheetPan.panHandlers}
+          onLayout={(event) => setPeekHeight(event.nativeEvent.layout.height)}
+          style={{ paddingHorizontal: theme.space.lg, paddingBottom: theme.space.lg }}
+        >
+          <Pressable
+            onPress={() => snapSheet(!sheetCollapsed)}
+            accessibilityRole="button"
+            accessibilityLabel={t(sheetCollapsed ? 'map.sheetExpand' : 'map.sheetCollapse')}
+            style={{ alignItems: 'center', justifyContent: 'center', height: 28 }}
+          >
+            <View
+              style={{
+                width: 40,
+                height: 5,
+                borderRadius: theme.radius.pill,
+                backgroundColor: theme.colors.fieldBorder,
+              }}
+            />
+          </Pressable>
 
-        <View style={{ paddingHorizontal: theme.space.lg, gap: theme.space.lg }}>
           <PositionRow
             addressLabel={geocodedLabel}
             origin={origin}
@@ -702,8 +802,11 @@ export default function CarteScreen() {
             accuracyM={accuracyM}
             onRetry={retry}
           />
+        </View>
 
-          <View style={{ height: 78, justifyContent: 'center' }}>
+        <View style={{ paddingHorizontal: theme.space.lg, paddingBottom: theme.space.lg }}>
+
+          <View style={{ height: CARD_ROW_HEIGHT, justifyContent: 'center' }}>
             {loadingCards ? (
               <ScrollView
                 horizontal
@@ -712,7 +815,12 @@ export default function CarteScreen() {
                 contentContainerStyle={{ gap: CARD_GAP }}
               >
                 {[0, 1, 2].map((index) => (
-                  <Skeleton key={index} width={CARD_WIDTH} height={78} />
+                  <Skeleton
+                    key={index}
+                    width={CARD_WIDTH}
+                    height={CARD_HEIGHT}
+                    style={{ borderRadius: theme.radius.sm }}
+                  />
                 ))}
               </ScrollView>
             ) : mapped.length > 0 ? (
@@ -725,7 +833,13 @@ export default function CarteScreen() {
                 // coupée en deux au repos donne l'impression d'un rendu raté.
                 snapToInterval={CARD_WIDTH + CARD_GAP}
                 decelerationRate="fast"
-                contentContainerStyle={{ gap: CARD_GAP, paddingRight: theme.space.lg }}
+                // Rembourrage vertical : l'ombre e3 des cartes déborde de leur
+                // boîte, le défilement la rognerait sans lui.
+                contentContainerStyle={{
+                  gap: CARD_GAP,
+                  paddingRight: theme.space.lg,
+                  paddingVertical: theme.space.sm,
+                }}
               >
                 {mapped.map((garage) => (
                   <GarageCard
@@ -742,26 +856,14 @@ export default function CarteScreen() {
               // plutôt que de le dire en petit texte gris.
               <EmptyRadius radiusKm={nearby.data?.meta.radiusKm ?? searchRadiusKm} />
             ) : (
-              <Text variant="txt" tone="muted">
+              <Text variant="body" tone="muted">
                 {emptyMessage}
               </Text>
             )}
           </View>
         </View>
 
-        <View style={{ padding: theme.space.lg }}>
-          {/*
-            Le SOS ne mène plus droit au formulaire : `useSosEntry` demande
-            d'abord au serveur si une demande est déjà ouverte, et rouvre
-            l'écran correspondant à son avancement le cas échéant.
-          */}
-          <SosButton
-            title={t('sos.title')}
-            subtitle={t('sos.subtitle')}
-            onPress={() => sosEntry.start()}
-          />
-        </View>
-      </View>
+      </Animated.View>
 
       {/*
         Posé en dernier, donc au-dessus de tout : il masque la carte tant
@@ -819,13 +921,13 @@ function ContextLine({
     return (
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
         <View
-          style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: theme.colors.primary }}
+          style={{ width: 8, height: 8, borderRadius: radius.pill, backgroundColor: theme.colors.primary }}
         />
-        <Text variant="txt" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
+        <Text variant="body" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
           {errorLabel ?? t('map.loadFailed')}
         </Text>
         <Pressable onPress={onRetry} accessibilityRole="button" hitSlop={8}>
-          <Text variant="btn" tone="primary">
+          <Text variant="label" tone="primary">
             {t('common.retry')}
           </Text>
         </Pressable>
@@ -838,7 +940,7 @@ function ContextLine({
       {/* La pastille passe au rouge pendant un rechargement : elle signale une
           donnée vivante, sa couleur dit si elle est à jour. */}
       <BlinkingDot color={loading ? theme.colors.primary : theme.colors.success} />
-      <Text variant="txt" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
+      <Text variant="body" tone="secondary" numberOfLines={1} style={{ flexShrink: 1 }}>
         {!hasOrigin ? (
           // Sans position, il n'y a pas de « autour de vous » : annoncer
           // « 0 garages » attribuerait au parc de garages ce qui relève du GPS.
@@ -911,6 +1013,7 @@ function PositionRow({
           width: 40,
           height: 40,
           backgroundColor: `${theme.colors.userPosition}26`,
+          borderRadius: theme.radius.pill,
           alignItems: 'center',
           justifyContent: 'center',
         }}
@@ -919,7 +1022,7 @@ function PositionRow({
           style={{
             width: 14,
             height: 14,
-            borderRadius: 7,
+            borderRadius: radius.pill,
             borderWidth: 3,
             borderColor: theme.colors.userPositionDeep,
           }}
@@ -927,7 +1030,7 @@ function PositionRow({
       </View>
 
       <View style={{ flex: 1 }}>
-        <Text variant="lblb" style={{ color: theme.colors.sectionLabel }}>
+        <Text variant="overline" style={{ color: theme.colors.sectionLabel }}>
           {t('map.exactPosition')}
         </Text>
 
@@ -966,19 +1069,20 @@ function PositionRow({
             alignItems: 'center',
             gap: theme.space.xs,
             backgroundColor: `${theme.colors.success}1A`,
+            borderRadius: theme.radius.pill,
             paddingHorizontal: theme.space.md,
             paddingVertical: theme.space.sm,
           }}
         >
           <BlinkingDot size={6} />
           {/* Précision réelle du GPS, jamais une valeur décorative. */}
-          <Text variant="numSm" tone="success">
+          <Text variant="dataSm" tone="success">
             ±{accuracyM === null ? '—' : Math.round(accuracyM)}m
           </Text>
         </View>
       ) : blocked ? (
         <Pressable onPress={onRetry} accessibilityRole="button" hitSlop={8}>
-          <Text variant="btn" tone="primary">
+          <Text variant="label" tone="primary">
             {t('location.retry')}
           </Text>
         </Pressable>
@@ -995,7 +1099,7 @@ const styles = StyleSheet.create({
   scrim: { position: 'absolute', top: 0, left: 0, right: 0 },
   chrome: { position: 'absolute', top: 0, left: 0, right: 0 },
   centered36: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  sideControls: { position: 'absolute', right: 16, gap: 12 },
+  sideControls: { position: 'absolute', right: space.lg, gap: space.lg, alignItems: 'center' },
   sideButton: {
     width: mapControlSize,
     height: mapControlSize,
@@ -1003,7 +1107,8 @@ const styles = StyleSheet.create({
     minHeight: MIN_TOUCH_TARGET,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 2,
+    // Ronds, comme tous les contrôles flottants des références carte.
+    borderRadius: radius.pill,
     // Même couche que la recherche et les filtres : tout ce qui flotte sur la
     // carte porte la même ombre, sinon la hiérarchie se lit de travers.
     ...chromeShadow,

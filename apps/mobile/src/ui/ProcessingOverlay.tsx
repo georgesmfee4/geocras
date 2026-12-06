@@ -50,8 +50,8 @@ export function ProcessingOverlay({ label }: { label: string }) {
           borderColor: theme.colors.rule,
         }}
       >
-        <ActivityIndicator color={theme.colors.primary} />
-        <Text variant="h2b" numberOfLines={2} style={{ flexShrink: 1 }}>
+        <ActivityIndicator color={theme.colors.primaryText} />
+        <Text variant="h3" numberOfLines={2} style={{ flexShrink: 1 }}>
           {label}
         </Text>
       </View>

@@ -6,6 +6,7 @@ import { useTheme } from '../theme/ThemeProvider';
 import { ChamferView } from './ChamferView';
 import { GarageThumb } from './GarageThumb';
 import { Text } from './Text';
+import { radius, fixedColors } from '../theme/tokens';
 
 export type GarageCardProps = {
   garage: GarageSummary;
@@ -50,10 +51,14 @@ export function GarageCard({ garage, onPress, width = 250, selected = false }: G
       style={({ pressed }) => ({
         width,
         backgroundColor: theme.colors.surface,
-        // La sélection se lit à la bordure encre, pas à un fond teinté : sur une
-        // vignette déjà dense, un aplat de couleur écraserait le texte.
-        borderWidth: selected ? 1.5 : 1,
-        borderColor: selected ? theme.colors.ink : theme.colors.rule,
+        borderRadius: theme.radius.sm,
+        // La sélection se lit à la bordure, pas à un fond teinté : sur une
+        // vignette déjà dense, un aplat de couleur écraserait le texte. Rouge
+        // vif, celui de l'écusson, pour relier la carte à son marqueur.
+        borderWidth: selected ? 2 : 1,
+        borderColor: selected ? theme.colors.primaryVivid : theme.colors.rule,
+        shadowColor: theme.colors.shadow,
+        ...theme.elevation.e3,
         padding: theme.space.md,
         flexDirection: 'row',
         gap: theme.space.md,
@@ -62,7 +67,12 @@ export function GarageCard({ garage, onPress, width = 250, selected = false }: G
       })}
     >
       <View>
-        <GarageThumb uri={garage.photos[0]} name={garage.name} size={52} />
+        <GarageThumb
+          uri={garage.photos[0]}
+          name={garage.name}
+          size={56}
+          style={{ borderRadius: theme.radius.md }}
+        />
 
         {/*
           Le rang, repris de l'écusson planté sur la carte. Il n'est pas dans la
@@ -73,29 +83,50 @@ export function GarageCard({ garage, onPress, width = 250, selected = false }: G
         */}
         <ChamferView
           fill={theme.colors.ink}
-          style={{ position: 'absolute', top: 0, left: 0, width: 18, height: 18 }}
-          contentStyle={{ width: 18, height: 18, alignItems: 'center', justifyContent: 'center' }}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: 18,
+            height: 18,
+          }}
+          contentStyle={{
+            width: 18,
+            height: 18,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
         >
-          <Text variant="numSm" tone="inverse" style={{ fontSize: 10, lineHeight: 13 }}>
+          <Text variant="rank" tone="onInk">
             {garage.rank}
           </Text>
         </ChamferView>
       </View>
 
       <View style={{ flex: 1, gap: 2 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: theme.space.xs,
+          }}
+        >
           <Text
-            variant="h2b"
-            numberOfLines={1}
+            variant="bodyStrong"
+            // Deux lignes quand la vignette n'a pas de mention « Fermé » : les
+            // noms de garage sont longs et la fin est souvent ce qui distingue.
+            numberOfLines={garage.openNow ? 2 : 1}
             ellipsizeMode="tail"
-            style={{ flexShrink: 1 }}
+            // Interligne resserré : deux lignes de nom plus la ligne de mesures
+            // tiennent dans les 56 points utiles de la vignette.
+            style={{ flexShrink: 1, lineHeight: 19 }}
           >
             {garage.name}
           </Text>
-          {garage.certified ? <CertifiedTick color={theme.colors.primary} /> : null}
+          {garage.certified ? <CertifiedTick color={theme.colors.primaryVivid} /> : null}
         </View>
 
-        <Text variant="numSm" tone="secondary" numberOfLines={1}>
+        <Text variant="dataSm" tone="secondary" numberOfLines={1}>
           ★{formatNumber(garage.rating)} · {formatDistance(garage.distanceM)} ·{' '}
           {formatDuration(garage.etaMin)}
         </Text>
@@ -122,7 +153,7 @@ function CertifiedTick({ color }: { color: string }) {
       style={{
         width: 15,
         height: 15,
-        borderRadius: 2,
+        borderRadius: radius.xs,
         backgroundColor: color,
         alignItems: 'center',
         justifyContent: 'center',
@@ -132,7 +163,7 @@ function CertifiedTick({ color }: { color: string }) {
         <Path
           d="M5 12.5l4.5 4.5L19 7"
           fill="none"
-          stroke="#FFFFFF"
+          stroke={fixedColors.onBrand}
           strokeWidth={3.5}
           strokeLinecap="round"
           strokeLinejoin="round"

@@ -83,7 +83,7 @@ export function PhotoCarousel({ photos, name }: PhotoCarouselProps) {
           ))}
         </Svg>
 
-        <Text variant="monoStrong" tone="muted" style={{ fontSize: 42, lineHeight: 52 }}>
+        <Text variant="dataHero" tone="muted">
           {name.trim().charAt(0).toUpperCase()}
         </Text>
       </View>

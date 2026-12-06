@@ -13,6 +13,7 @@ import { Text } from '../ui/Text';
 import { useReducedMotion } from '../ui/useReducedMotion';
 import { CockpitHalo } from './CockpitHalo';
 import { cockpitPalette } from './palette';
+import { fixedColors } from '../theme/tokens';
 
 /**
  * Conversion du gabarit de référence.
@@ -255,17 +256,17 @@ export function IdleCockpit({ onStart }: IdleCockpitProps) {
           <View style={[styles.titleBlock, { marginTop: descent }]}>
             <View style={styles.eyebrow}>
             <View style={[styles.eyebrowRule, { backgroundColor: c.rule }]} />
-            <Text variant="lblb" style={[styles.eyebrowLabel, { color: c.eyebrow }]}>
+            <Text variant="overline" style={[styles.eyebrowLabel, { color: c.eyebrow }]}>
               {t('driving.mode')}
             </Text>
             <View style={[styles.eyebrowRule, { backgroundColor: c.rule }]} />
           </View>
 
-          <Text variant="h1b" style={[styles.title, { color: c.title }]}>
+          <Text variant="h1" style={[styles.title, { color: c.title }]}>
             {t('driving.ready')}
           </Text>
 
-          <Text variant="txt" style={[styles.body, { color: c.body }]}>
+          <Text variant="bodySm" style={[styles.body, { color: c.body }]}>
             {t('driving.readyLead')}
           </Text>
         </View>
@@ -331,10 +332,10 @@ export function IdleCockpit({ onStart }: IdleCockpitProps) {
                   vide autour de lui, pas le bouton.
                 */}
                 <Svg width={35} height={29} viewBox="0 0 35 29" style={styles.play}>
-                  <Polygon points="0,0 35,14.5 0,29" fill="#FFFFFF" />
+                  <Polygon points="0,0 35,14.5 0,29" fill={fixedColors.onBrand} />
                 </Svg>
 
-                <Text variant="btn" style={styles.discLabel}>
+                <Text variant="label" style={styles.discLabel}>
                   {t('driving.start')}
                 </Text>
               </Pressable>
@@ -396,7 +397,7 @@ function SettingRow({
       style={({ pressed }) => [styles.row, { backgroundColor: background }, pressed ? styles.rowPressed : null]}
     >
       <Text
-        variant="h2b"
+        variant="labelSm"
         style={[styles.rowLabel, { color: labelColor }]}
         numberOfLines={1}
         ellipsizeMode="tail"
@@ -446,10 +447,10 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   eyebrowRule: { width: 14, height: 2 },
-  eyebrowLabel: { fontSize: 10, lineHeight: 12, letterSpacing: 1.8 },
+  eyebrowLabel: {},
 
-  title: { fontSize: 25.1, lineHeight: 30, textAlign: 'center', marginBottom: 12 },
-  body: { fontSize: 13, lineHeight: 21, textAlign: 'center' },
+  title: { textAlign: 'center', marginBottom: 12 },
+  body: { textAlign: 'center' },
 
   discBlock: { position: 'absolute', top: percent(DISC_TOP), left: 0, right: 0, alignItems: 'center' },
   discAnchor: { width: DISC, height: DISC },
@@ -469,19 +470,19 @@ const styles = StyleSheet.create({
     width: DISC,
     height: DISC,
     borderRadius: DISC / 2,
-    backgroundColor: '#E53935',
+    backgroundColor: fixedColors.brand,
   },
   disc: {
     width: DISC,
     height: DISC,
     borderRadius: DISC / 2,
-    backgroundColor: '#E53935',
+    backgroundColor: fixedColors.brand,
     alignItems: 'center',
     justifyContent: 'center',
   },
   discPressed: { opacity: 0.88 },
   play: { marginLeft: 9, marginBottom: 9 },
-  discLabel: { fontSize: 15.3, lineHeight: 18, letterSpacing: 2.1, textAlign: 'center', color: '#FFFFFF' },
+  discLabel: { textAlign: 'center', color: fixedColors.onBrand },
 
   card: {
     position: 'absolute',
@@ -501,6 +502,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   rowPressed: { opacity: 0.75 },
-  rowLabel: { flex: 1, fontSize: 13, lineHeight: 16 },
+  rowLabel: { flex: 1 },
   separator: { height: 1 },
 });

@@ -36,7 +36,7 @@ export default function SplashRoute() {
     status === 'ready' || status === 'unavailable' || status === 'denied';
 
   if (locationResolved && minimumElapsed) {
-    return <Redirect href="/(drawer)/(tabs)/carte" />;
+    return <Redirect href="/(drawer)/(tabs)/accueil" />;
   }
 
   return (

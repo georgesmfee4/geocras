@@ -36,7 +36,7 @@ export function MenuRow({
   tone?: 'ink' | 'danger';
 }) {
   const theme = useTheme();
-  const color = tone === 'danger' ? theme.colors.primary : theme.colors.ink;
+  const color = tone === 'danger' ? theme.colors.primaryText : theme.colors.ink;
 
   return (
     <Pressable
@@ -58,10 +58,27 @@ export function MenuRow({
         gap: theme.space.md,
       })}
     >
-      <Icon color={color} size={21} />
+      {/*
+        Pictogramme posé sur une tuile teintée, comme les listes de réglages des
+        références : la colonne d'icônes devient un repère qu'on balaie, au
+        lieu de traits fins perdus dans la marge. Tuile carrée, rayon de puce
+        — l'angle coupé reste aux avatars et aux boutons d'action.
+      */}
+      <View
+        style={{
+          width: 36,
+          height: 36,
+          borderRadius: theme.radius.xs,
+          backgroundColor: tone === 'danger' ? theme.colors.primaryTint : theme.colors.iconTile,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Icon color={color} size={18} />
+      </View>
 
       <View style={{ flex: 1 }}>
-        <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail" style={{ color }}>
+        <Text variant="bodyStrong" numberOfLines={1} ellipsizeMode="tail" style={{ color }}>
           {label}
         </Text>
         {hint ? (
@@ -74,14 +91,14 @@ export function MenuRow({
             et l'app doit rester lisible en plein soleil, au bord d'une route.
             Un texte d'aide qu'on ne lit pas ne vaut pas mieux que pas de texte.
           */
-          <Text variant="txt" tone="secondary" numberOfLines={2} ellipsizeMode="tail">
+          <Text variant="bodySm" tone="secondary" numberOfLines={2} ellipsizeMode="tail">
             {hint}
           </Text>
         ) : null}
       </View>
 
       {trailing}
-      <ChevronRightSmallIcon color={theme.colors.muted} size={14} />
+      <ChevronRightSmallIcon color={theme.colors.muted} size={16} />
     </Pressable>
   );
 }

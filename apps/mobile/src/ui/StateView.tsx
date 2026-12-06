@@ -145,13 +145,13 @@ export function StateView({
 
       <View style={{ alignItems: 'center', gap: theme.space.sm }}>
         {shownTitle ? (
-          <Text variant="h1b" style={{ textAlign: 'center' }}>
+          <Text variant="h2" style={{ textAlign: 'center' }}>
             {shownTitle}
           </Text>
         ) : null}
 
         {shownBody ? (
-          <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+          <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
             {shownBody}
           </Text>
         ) : null}
@@ -192,7 +192,7 @@ function Line({ label, spinner = false }: { label: string; spinner?: boolean }) 
       accessibilityLabel={label}
     >
       {spinner ? <ActivityIndicator size="small" color={theme.colors.muted} /> : null}
-      <Text variant="txt" tone="secondary">
+      <Text variant="bodySm" tone="secondary">
         {label}
       </Text>
     </View>

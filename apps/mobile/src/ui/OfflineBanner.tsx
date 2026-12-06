@@ -111,10 +111,14 @@ export function OfflineBanner() {
             backgroundColor: theme.colors.highlight,
           }}
         >
+          {/* Phrase en bas-de-casse : en capitales espacées elle ne tient pas
+              sur un petit écran. Elle rétrécit un peu avant de se couper. */}
           <Text
-            variant="lblb"
-            style={{ color: theme.colors.onHighlight }}
+            variant="labelSm"
+            style={{ color: theme.colors.onHighlight, flexShrink: 1 }}
             numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.85}
             ellipsizeMode="tail"
           >
             {t('state.offlineBanner')}

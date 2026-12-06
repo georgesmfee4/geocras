@@ -5,6 +5,7 @@ import { useTheme } from '../theme/ThemeProvider';
 import { formatElapsed } from '../time/clock';
 import { BlinkingDot } from '../ui/BlinkingDot';
 import { Text } from '../ui/Text';
+import { radius } from '../theme/tokens';
 
 /**
  * Le bandeau de session : pastille, « SESSION ACTIVE », chronomètre.
@@ -43,15 +44,15 @@ export function SessionBanner({ paused }: { paused: boolean }) {
           style={{
             width: 8,
             height: 8,
-            borderRadius: 4,
+            borderRadius: radius.pill,
             backgroundColor: theme.colors.muted,
           }}
         />
       ) : (
-        <BlinkingDot size={8} color={theme.colors.primary} />
+        <BlinkingDot size={8} color={theme.colors.primaryText} />
       )}
 
-      <Text variant="lblb" tone={paused ? 'secondary' : 'primary'} numberOfLines={1}>
+      <Text variant="overline" tone={paused ? 'secondary' : 'primary'} numberOfLines={1}>
         {paused ? t('driving.pause') : t('driving.activeSession')}
       </Text>
 
@@ -61,7 +62,7 @@ export function SessionBanner({ paused }: { paused: boolean }) {
         déjà celui du suivi d'intervention — un même chiffre s'écrit d'une
         seule façon dans toute l'application.
       */}
-      <Text variant="num" tone="secondary">
+      <Text variant="data" tone="secondary">
         {formatElapsed(seconds)}
       </Text>
     </View>

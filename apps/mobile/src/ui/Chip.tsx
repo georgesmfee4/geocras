@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
-import { chromeShadow, MIN_TOUCH_TARGET } from '../theme/tokens';
+import { iconSize, MIN_TOUCH_TARGET } from '../theme/tokens';
 import type { IconProps } from './icons';
 import { Text } from './Text';
 
@@ -20,7 +20,7 @@ export type ChipProps = {
 };
 
 /** Hauteur visuelle de la puce. */
-const HEIGHT = 34;
+const HEIGHT = 36;
 
 /**
  * Rattrapage de zone tactile.
@@ -45,7 +45,7 @@ export function Chip({ label, active = false, onPress, icon, style }: ChipProps)
 
   // Sur fond encre, tout passe en blanc. Inactif, le pictogramme reste plus
   // discret que le libellé : il situe le filtre, il ne le crie pas.
-  const iconColor = active ? theme.colors.surface : theme.colors.inkSecondary;
+  const iconColor = active ? theme.colors.background : theme.colors.inkSecondary;
 
   return (
     <Pressable
@@ -57,17 +57,17 @@ export function Chip({ label, active = false, onPress, icon, style }: ChipProps)
         {
           height: HEIGHT,
           paddingHorizontal: theme.space.md,
-          borderRadius: theme.radius.chip,
+          borderRadius: theme.radius.pill,
           backgroundColor: active ? theme.colors.ink : theme.colors.surface,
           // Le filet reste sur la puce inactive : sur fond de carte crème,
           // l'ombre seule ne suffit pas à dessiner le bord.
           borderWidth: active ? 0 : 1,
-          borderColor: theme.colors.rule,
+          borderColor: theme.colors.fieldBorder,
           flexDirection: 'row',
           alignItems: 'center',
           gap: theme.space.sm,
           shadowColor: theme.colors.shadow,
-          ...chromeShadow,
+          ...theme.elevation.e2,
           // Une puce active est un aplat encre : elle porte déjà son poids, une
           // ombre l'alourdirait sans rien séparer.
           ...(active ? { shadowOpacity: 0, elevation: 0 } : null),
@@ -76,11 +76,11 @@ export function Chip({ label, active = false, onPress, icon, style }: ChipProps)
         style,
       ]}
     >
-      {icon?.({ color: iconColor, size: 15 })}
+      {icon?.({ color: iconColor, size: iconSize.inline })}
 
       <Text
-        variant="btnSm"
-        tone={active ? 'inverse' : 'ink'}
+        variant="labelSm"
+        tone={active ? 'onInk' : 'ink'}
         numberOfLines={1}
         ellipsizeMode="tail"
       >

@@ -54,7 +54,7 @@ export function PhoneField({ label, value, onChangeText, hint, error }: PhoneFie
 
   return (
     <View style={{ gap: theme.space.sm }}>
-      <Text variant="h2b">{label}</Text>
+      <Text variant="h3">{label}</Text>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
         <View
@@ -84,7 +84,7 @@ export function PhoneField({ label, value, onChangeText, hint, error }: PhoneFie
             height: FIELD_HEIGHT,
             backgroundColor: theme.colors.surface,
             borderWidth: 1,
-            borderColor: error ? theme.colors.primary : theme.colors.rule,
+            borderColor: error ? theme.colors.error : theme.colors.fieldBorder,
             borderRadius: theme.radius.field,
             paddingHorizontal: theme.space.md,
             fontFamily: theme.type.mono.fontFamily,
@@ -96,11 +96,11 @@ export function PhoneField({ label, value, onChangeText, hint, error }: PhoneFie
       </View>
 
       {error ? (
-        <Text variant="txt" tone="primary">
+        <Text variant="body" tone="primary">
           {error}
         </Text>
       ) : hint ? (
-        <Text variant="txt" tone="muted">
+        <Text variant="body" tone="muted">
           {hint}
         </Text>
       ) : null}

@@ -25,7 +25,7 @@ import { WaitingClock } from '../../src/jobs/WaitingClock';
 import { useLocation } from '../../src/location/LocationProvider';
 import { usePreferences } from '../../src/settings/preferences';
 import { useTheme } from '../../src/theme/ThemeProvider';
-import { MIN_TOUCH_TARGET } from '../../src/theme/tokens';
+import { radius, MIN_TOUCH_TARGET } from '../../src/theme/tokens';
 import { Callout } from '../../src/ui/Callout';
 import {
   CheckIcon,
@@ -173,14 +173,14 @@ export default function JobDetailScreen() {
         <BackButton />
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: theme.space.md }}>
           {jobs.isLoading ? (
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={theme.colors.primaryText} />
           ) : (
             /*
               La demande a quitté la file pendant qu'on la regardait : le client
               l'a annulée, ou un autre appareil du garage l'a traitée. On le dit
               — un écran vide laisserait croire à une panne de chargement.
             */
-            <Text variant="txt" tone="secondary" style={{ textAlign: 'center', paddingHorizontal: theme.space.xxxl }}>
+            <Text variant="body" tone="secondary" style={{ textAlign: 'center', paddingHorizontal: theme.space.xxxl }}>
               {t('jobs.gone')}
             </Text>
           )}
@@ -216,8 +216,8 @@ export default function JobDetailScreen() {
               paddingVertical: theme.space.sm,
             }}
           >
-            <AlertIcon color={theme.colors.surface} size={16} />
-            <Text variant="h2" style={{ color: theme.colors.surface }}>
+            <AlertIcon color={theme.colors.onPrimary} size={16} />
+            <Text variant="h2" style={{ color: theme.colors.onPrimary }}>
               {t('jobs.dangerBanner')}
             </Text>
           </View>
@@ -228,7 +228,7 @@ export default function JobDetailScreen() {
           <View style={{ gap: theme.space.sm }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
               {job.urgency !== 'danger' ? <UrgencyTag urgency={job.urgency} /> : null}
-              <Text variant="numSm" tone="muted">
+              <Text variant="dataSm" tone="muted">
                 {t(STATE_LABELS[job.status] ?? 'jobs.stateOngoing')}
               </Text>
             </View>
@@ -243,7 +243,7 @@ export default function JobDetailScreen() {
                 flexWrap: 'wrap',
               }}
             >
-              <Text variant="txt" tone="secondary">
+              <Text variant="body" tone="secondary">
                 {job.vehicleLabel ??
                   job.client.vehicleLabel ??
                   VEHICLE_LABELS[job.vehicleType][locale]}
@@ -318,19 +318,19 @@ export default function JobDetailScreen() {
                 style={{
                   width: 42,
                   height: 42,
-                  borderRadius: 21,
+                  borderRadius: radius.pill,
                   backgroundColor: theme.colors.primaryTint,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Text variant="h1b" tone="primary">
+                <Text variant="h1" tone="primary">
                   {job.client.initials}
                 </Text>
               </View>
 
               <View style={{ flex: 1, gap: 2 }}>
-                <Text variant="h2b" numberOfLines={1}>
+                <Text variant="h3" numberOfLines={1}>
                   {job.client.fullName}
                 </Text>
                 {job.client.phone ? (
@@ -340,7 +340,7 @@ export default function JobDetailScreen() {
                 ) : (
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
                     <ShieldLockIcon color={theme.colors.muted} size={13} />
-                    <Text variant="txt" tone="muted">
+                    <Text variant="body" tone="muted">
                       {t('jobs.phoneHidden')}
                     </Text>
                   </View>
@@ -425,7 +425,7 @@ function Metrics({ job }: { job: Job }) {
       <Divider />
       <Cell
         label={t('jobs.waiting')}
-        node={<WaitingClock since={job.selectedAt ?? job.createdAt} variant="num" />}
+        node={<WaitingClock since={job.selectedAt ?? job.createdAt} variant="data" />}
       />
     </View>
   );
@@ -445,10 +445,10 @@ function Cell({
   return (
     <View style={{ flex: 1, padding: theme.space.md, gap: theme.space.xs }}>
       {/* 2,45:1 en Bebas 11 px sur fond clair : on remonte d'un cran. */}
-      <Text variant="lblb" tone="secondary">
+      <Text variant="overline" tone="secondary">
         {label}
       </Text>
-      {node ?? <Text variant="num">{value}</Text>}
+      {node ?? <Text variant="data">{value}</Text>}
     </View>
   );
 }
@@ -491,10 +491,10 @@ function Constraint({
     >
       <View style={{ paddingTop: 2 }}>{Icon({ color: tone, size: 18 })}</View>
       <View style={{ flex: 1, gap: 2 }}>
-        <Text variant="h2b" style={{ color: tone }}>
+        <Text variant="h3" style={{ color: tone }}>
           {title}
         </Text>
-        <Text variant="txt" tone="secondary">
+        <Text variant="body" tone="secondary">
           {lead}
         </Text>
       </View>

@@ -93,7 +93,7 @@ export function PhotoField({ uri, state, onChange }: PhotoFieldProps) {
         />
 
         <View style={{ flex: 1 }}>
-          <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+          <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
             {t('sos.photoAttached')}
           </Text>
 
@@ -105,25 +105,25 @@ export function PhotoField({ uri, state, onChange }: PhotoFieldProps) {
           {state === 'uploading' ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
               <ActivityIndicator size="small" color={theme.colors.inkSecondary} />
-              <Text variant="txt" tone="secondary">
+              <Text variant="body" tone="secondary">
                 {t('sos.photoUploading')}
               </Text>
             </View>
           ) : state === 'unavailable' ? (
             // Rien à réessayer : c'est une clé absente sur le serveur.
-            <Text variant="txt" tone="warning">
+            <Text variant="body" tone="warning">
               {t('sos.photoNotConfigured')}
             </Text>
           ) : state === 'failed' ? (
-            <Text variant="txt" tone="warning">
+            <Text variant="body" tone="warning">
               {t('sos.photoUnavailable')}
             </Text>
           ) : state === 'ready' ? (
-            <Text variant="txt" tone="success">
+            <Text variant="body" tone="success">
               {t('sos.photoReady')}
             </Text>
           ) : (
-            <Text variant="txt" tone="muted">
+            <Text variant="body" tone="muted">
               {t('sos.photoOptional')}
             </Text>
           )}
@@ -136,7 +136,7 @@ export function PhotoField({ uri, state, onChange }: PhotoFieldProps) {
           hitSlop={12}
           style={{ padding: theme.space.sm }}
         >
-          <TrashIcon color={theme.colors.primary} />
+          <TrashIcon color={theme.colors.primaryText} />
         </Pressable>
       </View>
     );
@@ -189,7 +189,7 @@ function SourceButton({
       })}
     >
       <CameraIcon color={theme.colors.inkSecondary} size={19} />
-      <Text variant="btnSm" numberOfLines={1} ellipsizeMode="tail">
+      <Text variant="labelSm" numberOfLines={1} ellipsizeMode="tail">
         {label}
       </Text>
     </Pressable>

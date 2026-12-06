@@ -267,10 +267,10 @@ export default function ConnexionScreen() {
             />
 
             {isSignup ? (
-              <Text variant="txt" tone="muted" style={{ textAlign: 'center' }}>
+              <Text variant="body" tone="muted" style={{ textAlign: 'center' }}>
                 {t('auth.legalPrefix')}{' '}
                 <Text
-                  variant="txt"
+                  variant="body"
                   tone="secondary"
                   accessibilityRole="link"
                   onPress={() => router.push('/conditions' as never)}
@@ -298,10 +298,10 @@ export default function ConnexionScreen() {
                 opacity: pressed ? 0.6 : 1,
               })}
             >
-              <Text variant="txt" tone="secondary">
+              <Text variant="body" tone="secondary">
                 {t(isSignup ? 'auth.hasAccount' : 'auth.noAccount')}
               </Text>
-              <Text variant="btnSm" tone="primary">
+              <Text variant="labelSm" tone="primary">
                 {t(isSignup ? 'auth.login' : 'auth.signupTitle')}
               </Text>
             </Pressable>

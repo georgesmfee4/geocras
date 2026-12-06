@@ -89,7 +89,7 @@ export function AlertStack() {
           combler : on l'écrit comme un état, sans pictogramme d'attente ni
           silhouette grise.
         */}
-        <Text variant="txt" tone="secondary">
+        <Text variant="body" tone="secondary">
           {t('driving.watching')}
         </Text>
       </View>
@@ -192,7 +192,7 @@ function AlertRow({
    * est exactement le jeton qui bascule avec lui.
    */
   const glyphBySeverity: Record<AlertSeverity, string> = {
-    critical: '#FFFFFF',
+    critical: theme.colors.onPrimary,
     warning: theme.colors.onHighlight,
     info: theme.colors.surface,
   };
@@ -283,7 +283,7 @@ function AlertRow({
 
         <View style={{ flex: 1 }}>
           <Text
-            variant="h2b"
+            variant="h3"
             tone={live ? 'ink' : 'secondary'}
             numberOfLines={1}
             ellipsizeMode="tail"
@@ -291,7 +291,7 @@ function AlertRow({
             {labels.title}
           </Text>
           <Text
-            variant="txt"
+            variant="body"
             tone={live ? 'secondary' : 'muted'}
             numberOfLines={1}
             ellipsizeMode="tail"
@@ -301,7 +301,7 @@ function AlertRow({
         </View>
 
         {live && alert.distanceM !== null ? (
-          <Measure formatted={formatDistance(alert.distanceM)} variant="num" color={accent} />
+          <Measure formatted={formatDistance(alert.distanceM)} variant="data" color={accent} />
         ) : null}
       </View>
     </Animated.View>

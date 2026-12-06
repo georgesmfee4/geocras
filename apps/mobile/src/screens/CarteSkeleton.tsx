@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
-import { mapColors } from '../theme/tokens';
+import { radius, mapPalette } from '../theme/tokens';
 import { GhostMap } from '../ui/GhostMap';
 import { Skeleton } from '../ui/Skeleton';
 import { Wordmark } from '../ui/Text';
@@ -23,9 +23,9 @@ export type CarteSkeletonProps = {
  * La réponse n'est pas un indicateur de chargement mais la **silhouette de
  * l'écran qui arrive** : mêmes blocs, mêmes positions, mêmes hauteurs. Quand
  * la carte prend le relais, rien ne bouge — le wordmark, la barre de recherche
- * et le bouton SOS sont déjà à leur place définitive.
+ * sont déjà à leur place définitive.
  *
- * Le fond reprend `mapColors.land` et non la couleur de fond de l'app : c'est
+ * Le fond reprend `mapPalette[scheme].land` et non la couleur de fond de l'app : c'est
  * la teinte qu'aura la carte une fois chargée, donc la substitution ne produit
  * aucun changement de valeur.
  */
@@ -34,7 +34,7 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
 
   return (
     <View
-      style={[StyleSheet.absoluteFill, { backgroundColor: mapColors.land }]}
+      style={[StyleSheet.absoluteFill, { backgroundColor: mapPalette[theme.scheme].land }]}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
@@ -59,17 +59,17 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
             <Wordmark size={15} />
           </View>
 
-          <Skeleton width="100%" height={48} />
+          <Skeleton width="100%" height={48} style={{ borderRadius: radius.pill }} />
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-            <Skeleton width={8} height={8} style={{ borderRadius: 4 }} />
+            <Skeleton width={8} height={8} style={{ borderRadius: radius.pill }} />
             <Skeleton width={188} height={14} />
           </View>
 
           <View style={{ flexDirection: 'row', gap: theme.space.md }}>
-            <Skeleton width={104} height={34} />
-            <Skeleton width={92} height={34} />
-            <Skeleton width={128} height={34} />
+            <Skeleton width={104} height={36} style={{ borderRadius: radius.pill }} />
+            <Skeleton width={92} height={36} style={{ borderRadius: radius.pill }} />
+            <Skeleton width={128} height={36} style={{ borderRadius: radius.pill }} />
           </View>
         </View>
       </SafeAreaView>
@@ -86,12 +86,12 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
         ]}
       >
         <View style={{ alignItems: 'center', paddingVertical: theme.space.md }}>
-          <View style={{ width: 34, height: 3, backgroundColor: theme.colors.rule }} />
+          <View style={{ width: 36, height: 4, borderRadius: radius.pill, backgroundColor: theme.colors.fieldBorder }} />
         </View>
 
         <View style={{ paddingHorizontal: theme.space.lg, gap: theme.space.lg }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.md }}>
-            <Skeleton width={40} height={40} />
+            <Skeleton width={40} height={40} style={{ borderRadius: radius.pill }} />
             <View style={{ flex: 1, gap: 6 }}>
               <Skeleton width={92} height={9} />
               <Skeleton width={168} height={15} />
@@ -99,15 +99,14 @@ export function CarteSkeleton({ sheetHeight }: CarteSkeletonProps) {
             <Skeleton width={58} height={28} />
           </View>
 
-          <View style={{ flexDirection: 'row', gap: 12 }}>
-            <Skeleton width={250} height={78} />
-            <Skeleton width={250} height={78} />
+          <View style={{ flexDirection: 'row', gap: theme.space.md, paddingVertical: theme.space.sm }}>
+            <Skeleton width={272} height={80} style={{ borderRadius: radius.sm }} />
+            <Skeleton width={272} height={80} style={{ borderRadius: radius.sm }} />
           </View>
         </View>
 
-        <View style={{ padding: theme.space.lg }}>
-          <Skeleton width="100%" height={64} />
-        </View>
+        {/* Le SOS a quitté la feuille : il flotte au-dessus, à droite. */}
+        <View style={{ height: theme.space.lg }} />
       </View>
     </View>
   );

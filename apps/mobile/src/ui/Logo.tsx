@@ -28,8 +28,8 @@ export type LogoProps = {
 export function Logo({ size = 94, variant = 'light', style }: LogoProps) {
   const theme = useTheme();
 
-  const squareColor = variant === 'light' ? '#FFFFFF' : theme.colors.primary;
-  const markColor = variant === 'light' ? theme.colors.primary : '#FFFFFF';
+  const squareColor = variant === 'light' ? theme.colors.onPrimary : theme.colors.primaryVivid;
+  const markColor = variant === 'light' ? theme.colors.primaryVivid : theme.colors.onPrimary;
 
   // Proportions relevées sur la maquette : cible à ~40 % du carré, anneau épais.
   // L'anneau et le point sont exprimés dans le repère 0–40 du viewBox, donc

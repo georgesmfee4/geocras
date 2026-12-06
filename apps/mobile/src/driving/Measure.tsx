@@ -22,8 +22,8 @@ export function splitMeasure(formatted: string): { value: string; unit: string }
 export type MeasureProps = {
   /** Mesure formatée, unité comprise — « 24 km », « 120 m ». */
   formatted: string;
-  /** Niveau du chiffre. L'unité prend toujours `numSm`. */
-  variant: Extract<TextVariant, 'num' | 'numLg' | 'numXl'>;
+  /** Niveau du chiffre. L'unité prend toujours `dataSm`. */
+  variant: Extract<TextVariant, 'data' | 'dataLg' | 'dataXl'>;
   color: string;
   style?: StyleProp<TextStyle>;
 };
@@ -50,7 +50,7 @@ export function Measure({ formatted, variant, color, style }: MeasureProps) {
     <Text variant={variant} style={[{ color }, style]} numberOfLines={1}>
       {value}
       {unit ? (
-        <Text variant="numSm" style={{ color }}>
+        <Text variant="dataSm" style={{ color }}>
           {unit}
         </Text>
       ) : null}

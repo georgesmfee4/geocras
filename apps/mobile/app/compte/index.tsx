@@ -7,6 +7,8 @@ import { useAuth } from '../../src/auth/AuthProvider';
 import { closeDrawerFromAnywhere } from '../../src/navigation/drawerControl';
 import { useI18n } from '../../src/i18n/I18nProvider';
 import { useTheme } from '../../src/theme/ThemeProvider';
+import { Avatar } from '../../src/ui/Avatar';
+import { Badge } from '../../src/ui/Badge';
 import { Button } from '../../src/ui/Button';
 import { Callout } from '../../src/ui/Callout';
 import { TowTruckIcon, TrashIcon } from '../../src/ui/icons';
@@ -216,7 +218,7 @@ export default function CompteScreen() {
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.colors.background }} edges={['top']}>
         <ScreenHeader title={t('account.title')} />
         <View style={{ padding: theme.space.xl, gap: theme.space.lg }}>
-          <Text variant="txt" tone="secondary">
+          <Text variant="body" tone="secondary">
             {t('drawer.guestLead')}
           </Text>
           <Button
@@ -253,10 +255,32 @@ export default function CompteScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
+          {/* En-tête de profil : qui est connecté, d'un coup d'œil. */}
+          {user ? (
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: theme.space.lg,
+                paddingHorizontal: theme.space.xl,
+                paddingTop: theme.space.xl,
+              }}
+            >
+              <Avatar name={user.fullName} uri={user.avatarUrl} size="xl" />
+              <View style={{ flex: 1, gap: theme.space.xs }}>
+                <Text variant="h2" numberOfLines={1}>
+                  {user.fullName}
+                </Text>
+                <Text variant="dataSm" tone="secondary" numberOfLines={1}>
+                  {user.phone}
+                </Text>
+              </View>
+            </View>
+          ) : null}
+
           <View
             style={{
               paddingHorizontal: theme.space.xl,
-              paddingTop: theme.space.xl,
               gap: theme.space.lg,
             }}
           >
@@ -349,23 +373,10 @@ export default function CompteScreen() {
                   */
                   trailing={
                     pendingVerification ? (
-                      <View
-                        style={{
-                          backgroundColor: theme.colors.highlight,
-                          paddingHorizontal: theme.space.sm,
-                          paddingVertical: 3,
-                        }}
-                      >
-                        <Text
-                          variant="lblb"
-                          style={{ color: theme.colors.onHighlight }}
-                        >
-                          {t('myGarage.pendingBadge')}
-                        </Text>
-                      </View>
+                      <Badge label={t('myGarage.pendingBadge')} tone="warning" />
                     ) : (
                       <Text
-                        variant="numSm"
+                        variant="dataSm"
                         tone={myGarage.isActive ? 'success' : 'warning'}
                       >
                         {t(myGarage.isActive ? 'garage.open' : 'garage.closed')}

@@ -6,6 +6,7 @@ import { useTheme } from '../theme/ThemeProvider';
 import { ChamferView } from './ChamferView';
 import { Text } from './Text';
 import { useReducedMotion } from './useReducedMotion';
+import { fixedColors } from '../theme/tokens';
 
 export type SosButtonProps = {
   title: string;
@@ -138,12 +139,12 @@ export function SosButton({ title, subtitle, onPress, disabled = false }: SosBut
           <WaveIcon pulse={pulse} animated={!reducedMotion && !disabled} />
 
           <View style={{ flex: 1 }}>
-            <Text variant="btn" tone="inverse" numberOfLines={1} adjustsFontSizeToFit>
+            <Text variant="label" tone="onPrimary" numberOfLines={1} adjustsFontSizeToFit>
               {title}
             </Text>
             <Text
-              variant="txt"
-              tone="inverse"
+              variant="body"
+              tone="onPrimary"
               numberOfLines={1}
               adjustsFontSizeToFit
               style={{ opacity: 0.85 }}
@@ -156,7 +157,7 @@ export function SosButton({ title, subtitle, onPress, disabled = false }: SosBut
             <Path
               d="M9 5l7 7-7 7"
               fill="none"
-              stroke="#FFFFFF"
+              stroke={theme.colors.onPrimary}
               strokeWidth={2.5}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -185,7 +186,7 @@ function WaveIcon({ pulse, animated }: { pulse: Animated.Value; animated: boolea
             height: ICON,
             borderRadius: ICON / 2,
             borderWidth: 1.5,
-            borderColor: '#FFFFFF',
+            borderColor: fixedColors.onBrand,
             opacity: pulse.interpolate({
               inputRange: [0, 0.15, 1],
               outputRange: [0, 0.55, 0],
@@ -198,8 +199,8 @@ function WaveIcon({ pulse, animated }: { pulse: Animated.Value; animated: boolea
       ) : null}
 
       <Svg width={26} height={26} viewBox="0 0 40 40">
-        <Circle cx={20} cy={20} r={17.4} fill="none" stroke="#FFFFFF" strokeWidth={5.2} />
-        <Circle cx={20} cy={20} r={6.5} fill="#FFFFFF" />
+        <Circle cx={20} cy={20} r={17.4} fill="none" stroke={fixedColors.onBrand} strokeWidth={5.2} />
+        <Circle cx={20} cy={20} r={6.5} fill={fixedColors.onBrand} />
       </Svg>
     </View>
   );

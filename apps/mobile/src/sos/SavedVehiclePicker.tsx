@@ -2,7 +2,7 @@ import { Pressable, View } from 'react-native';
 import { VEHICLE_LABELS, type Vehicle } from '@geocras/shared';
 import { useI18n } from '../i18n/I18nProvider';
 import { useTheme } from '../theme/ThemeProvider';
-import { MIN_TOUCH_TARGET } from '../theme/tokens';
+import { radius, MIN_TOUCH_TARGET } from '../theme/tokens';
 import { ChamferView } from '../ui/ChamferView';
 import { CarIcon, CheckIcon, MotoIcon, TruckIcon, VehicleOtherIcon } from '../ui/icons';
 import { PlateTag } from '../ui/PlateTag';
@@ -67,10 +67,10 @@ export function SavedVehiclePicker({
               <Icon color={active ? theme.colors.surface : theme.colors.inkSecondary} size={22} />
             }
           >
-            <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+            <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
               {title}
             </Text>
-            <Text variant="numSm" tone="muted" numberOfLines={1}>
+            <Text variant="dataSm" tone="muted" numberOfLines={1}>
               {VEHICLE_LABELS[vehicle.type][locale]}
               {vehicle.year ? ` · ${vehicle.year}` : ''}
               {vehicle.isDefault ? ` · ${t('settings.vehicleDefault')}` : ''}
@@ -95,10 +95,10 @@ export function SavedVehiclePicker({
           />
         }
       >
-        <Text variant="h2b" numberOfLines={1} ellipsizeMode="tail">
+        <Text variant="h3" numberOfLines={1} ellipsizeMode="tail">
           {t('sos.otherVehicle')}
         </Text>
-        <Text variant="txt" tone="muted" numberOfLines={1}>
+        <Text variant="body" tone="muted" numberOfLines={1}>
           {t('sos.otherVehicleHint')}
         </Text>
       </Row>
@@ -165,7 +165,7 @@ function Row({
         style={{
           width: 22,
           height: 22,
-          borderRadius: 11,
+          borderRadius: radius.pill,
           alignItems: 'center',
           justifyContent: 'center',
           backgroundColor: active ? theme.colors.ink : 'transparent',
@@ -173,7 +173,7 @@ function Row({
           borderColor: theme.colors.rule,
         }}
       >
-        {active ? <CheckIcon color={theme.colors.surface} size={13} /> : null}
+        {active ? <CheckIcon color={theme.colors.onPrimary} size={13} /> : null}
       </View>
     </Pressable>
   );

@@ -14,6 +14,7 @@ import { useTheme } from '../../../src/theme/ThemeProvider';
 import { tabBarHeight, tabIndicator, MIN_TOUCH_TARGET } from '../../../src/theme/tokens';
 import {
   DrivingTabIcon,
+  HomeTabIcon,
   JobsTabIcon,
   MapTabIcon,
   type TabIconProps,
@@ -24,6 +25,7 @@ import { useReducedMotion } from '../../../src/ui/useReducedMotion';
 import type { TranslationKey } from '../../../src/i18n/translations';
 
 const LABELS: Record<string, TranslationKey> = {
+  accueil: 'tab.home',
   carte: 'tab.map',
   conduite: 'tab.driving',
   interventions: 'tab.jobs',
@@ -37,6 +39,7 @@ const LABELS: Record<string, TranslationKey> = {
  * restent affichés : un pictogramme sans texte se devine, il ne se lit pas.
  */
 const ICONS: Record<string, (props: TabIconProps) => ReactNode> = {
+  accueil: HomeTabIcon,
   carte: MapTabIcon,
   conduite: DrivingTabIcon,
   interventions: JobsTabIcon,
@@ -110,6 +113,8 @@ export default function TabsLayout() {
       }
       screenOptions={{ headerShown: false }}
     >
+      {/* L'accueil sans carte ouvre l'app ; la carte reste à un onglet. */}
+      <Tabs.Screen name="accueil" />
       <Tabs.Screen name="carte" />
       <Tabs.Screen name="conduite" />
       {/*
@@ -250,7 +255,7 @@ function GeoCrasTabBar({
               marginTop: -1,
               width: tabIndicator.width,
               height: tabIndicator.height,
-              backgroundColor: theme.colors.primary,
+              backgroundColor: theme.colors.primaryVivid,
             }}
           />
         </Animated.View>
@@ -357,7 +362,7 @@ function TabItem({
     }).start();
   };
 
-  const tint = focused ? theme.colors.primary : theme.colors.tabInactive;
+  const tint = focused ? theme.colors.primaryText : theme.colors.tabInactive;
 
   return (
     <Pressable
@@ -418,7 +423,7 @@ function TabItem({
                 justifyContent: 'center',
               }}
             >
-              <Text variant="numSm" tone="inverse">
+              <Text variant="dataSm" tone="onPrimary">
                 {badge}
               </Text>
             </ChamferView>

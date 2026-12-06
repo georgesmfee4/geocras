@@ -5,25 +5,70 @@
  * **aucune couleur en dur dans un composant**. Si une valeur manque ici, on
  * l'ajoute ici — on ne l'écrit pas dans un `StyleSheet.create`.
  *
- * La palette est reprise telle quelle du cahier des charges : elle est
- * déclarée non négociable, y compris le parti pris du blanc chaud (aucun gris
- * bleuté nulle part, pas même dans les ombres).
+ * Direction « Signal » de DESIGN_SYSTEM.md : la palette d'origine (rouge, blanc
+ * chaud, encre anthracite), recalée pour tenir le contraste WCAG AA. Les ratios
+ * cités en commentaire sont calculés, pas estimés. Aucun gris bleuté nulle
+ * part, pas même dans les ombres.
  */
 
-import { plexType, typeBebas } from './typography';
+import { plexMono, plexSans } from './typography';
 
 const lightColors = {
-  primary: '#E53935',
-  primaryDark: '#C62A26',
+  /**
+   * Aplats, boutons, texte primaire.
+   *
+   * `#D32F2F` et non plus `#E53935` : du blanc sur l'ancien rouge plafonnait à
+   * 4,23:1, sous le seuil AA du texte courant — or c'est le libellé de chaque
+   * bouton d'action. Ici 4,98:1, et 4,53:1 en texte rouge sur le fond de page.
+   */
+  primary: '#D32F2F',
+  /**
+   * Rouge vif d'origine, gardé pour ce qui n'est pas du texte : écussons
+   * certifiés, filet de section, tracé d'itinéraire, splash. C'est lui qu'on
+   * reconnaît de loin sur la carte.
+   */
+  primaryVivid: '#E53935',
+  /** État appuyé, et texte posé sur `primaryTint` (6,5:1 sur blanc). */
+  primaryDark: '#B3261E',
   primaryTint: '#FCECEA',
+  /** Texte rouge sur fond clair ou teinté : 5,1:1 sur le fond de page. */
+  primaryText: '#C62828',
+  /** Encre posée sur un aplat primaire ou succès. Blanche dans les deux thèmes. */
+  onPrimary: '#FFFFFF',
   background: '#F6F4EF',
   surface: '#FFFFFF',
+  /** Surface posée sur une surface (feuille au-dessus d'une feuille). */
+  surfaceRaised: '#FFFFFF',
   ink: '#1C1A17',
+  /** 5,38:1 sur blanc. */
   inkSecondary: '#6E6A62',
-  muted: '#A39D91',
+  /**
+   * Méta discrète. `#857F73` (3,98:1) au lieu de `#A39D91` (2,70:1) : l'ancien
+   * ton était employé en texte et disparaissait au soleil. À réserver aux
+   * textes courts et secondaires ; un paragraphe passe en `inkSecondary`.
+   */
+  muted: '#857F73',
+  /** Décor seulement — icône désactivée, pictogramme de fond. Jamais du texte. */
+  disabled: '#A39D91',
   rule: '#E8E4DB',
-  success: '#2F8F5B',
+  /** Bordure de champ inactif. */
+  fieldBorder: '#D6D1C6',
+  /** Fond de champ de saisie. */
+  fieldFill: '#FAF9F6',
+  /** Tuile derrière un pictogramme de liste (menu, réglages). */
+  iconTile: '#F1EEE7',
+  /** Succès en texte et en icône : 5,32:1 sur blanc. */
+  success: '#1F7A4D',
+  /** Aplat de succès sous un texte `onPrimary` (5,32:1). */
+  successFill: '#1F7A4D',
+  /** Aplat d'avertissement — pastille, étoile, bord d'encart. Texte encre dessus. */
   warning: '#E0A32E',
+  /** Avertissement en texte : l'aplat ne tient que 2,2:1 sur blanc. */
+  warningText: '#9A6200',
+  /** Erreur : toujours accompagnée d'une icône, le primaire étant rouge aussi. */
+  error: '#B3261E',
+  /** Lien, information neutre. */
+  info: '#2D6FD6',
   /**
    * Position de l'utilisateur.
    *
@@ -47,7 +92,8 @@ const lightColors = {
   userPositionDeep: '#8A5E00',
   /** Libellé des intitulés de section — ni encre, ni discret. */
   sectionLabel: '#8A8578',
-  tabInactive: '#B5AFA3',
+  /** Onglet inactif : 3,98:1, l'ancien `#B5AFA3` tombait sous 2:1. */
+  tabInactive: '#857F73',
   /** Voile du haut de carte, pour que la recherche reste lisible. */
   scrim: 'rgba(246, 244, 239, 0.92)',
   /**
@@ -134,6 +180,14 @@ const lightColors = {
    * de densité en basculant de thème alors qu'il ne le devrait pas.
    */
   onHeroMuted: '#A8A196',
+  /** Texte secondaire sur bandeau sombre (sous-titre, adresse). */
+  onHeroSecondary: 'rgba(255, 255, 255, 0.72)',
+  /** Libellés discrets sur bandeau sombre (« ETA », « DISTANCE »). */
+  onHeroTertiary: 'rgba(255, 255, 255, 0.55)',
+  /** Piste de progression et contours sur bandeau sombre. */
+  onHeroTrack: 'rgba(255, 255, 255, 0.22)',
+  /** Filets et fonds de pastille sur bandeau sombre. */
+  onHeroRule: 'rgba(255, 255, 255, 0.14)',
   shadow: '#1C1A17',
 };
 
@@ -148,23 +202,39 @@ const lightColors = {
 export type Colors = { readonly [K in keyof typeof lightColors]: string };
 
 const darkColors: Colors = {
-  primary: '#E53935',
-  primaryDark: '#C62A26',
+  // Même aplat qu'en clair : le texte blanc dessus tient 4,98:1.
+  primary: '#D32F2F',
+  primaryVivid: '#E53935',
+  // En sombre, le texte rouge doit s'éclaircir pour se lire (6,2:1 sur surface).
+  primaryDark: '#FF6B63',
   primaryTint: '#2A1513',
+  primaryText: '#FF6B63',
+  onPrimary: '#FFFFFF',
   background: '#121110',
   surface: '#1C1A18',
+  // En sombre l'ombre ne porte plus : la hiérarchie passe par un cran de surface.
+  surfaceRaised: '#262320',
   ink: '#FFFFFF',
   inkSecondary: '#BDB7AB',
   muted: '#8C867A',
+  disabled: '#5A554D',
   rule: '#2A2724',
-  success: '#2F8F5B',
+  fieldBorder: '#3A3632',
+  fieldFill: '#171614',
+  iconTile: '#262320',
+  // Texte vert éclairci (7,7:1) ; l'aplat, lui, reste foncé pour porter du blanc.
+  success: '#5BBF8A',
+  successFill: '#1F7A4D',
   warning: '#E0A32E',
+  warningText: '#E8B04A',
+  error: '#FF8A80',
+  info: '#7AA7FF',
   userPosition: '#F5B301',
   // Sur fond sombre, la contrainte s'inverse : c'est le jaune sombre qui
   // disparaîtrait. On éclaircit au lieu d'assombrir.
   userPositionDeep: '#FFCB4D',
   sectionLabel: '#8A8578',
-  tabInactive: '#565149',
+  tabInactive: '#8C867A',
   scrim: 'rgba(18, 17, 16, 0.92)',
   // Plus dense qu’en clair : sur un fond déjà sombre, un voile à 55 % ne
   // détache plus la feuille de ce qui reste derrière.
@@ -183,6 +253,10 @@ const darkColors: Colors = {
   hero: '#1F1C19',
   onHero: '#FFFFFF',
   onHeroMuted: '#A8A196',
+  onHeroSecondary: 'rgba(255, 255, 255, 0.72)',
+  onHeroTertiary: 'rgba(255, 255, 255, 0.55)',
+  onHeroTrack: 'rgba(255, 255, 255, 0.22)',
+  onHeroRule: 'rgba(255, 255, 255, 0.14)',
   shadow: '#000000',
 };
 
@@ -194,24 +268,102 @@ export const palette: Record<ColorScheme, Colors> = {
 };
 
 /**
- * Couleurs du fond de carte. Communes aux deux thèmes : le style de carte
- * MapLibre est un document JSON unique, et basculer tout le rendu cartographique
- * en sombre demanderait un second style complet — hors périmètre v1.
+ * Neutres chauds, de 50 à 900 — la rampe de référence du design system.
+ *
+ * Les rôles de `palette` y puisent ; un composant passe par les rôles, pas par
+ * la rampe, pour rester juste dans les deux thèmes.
  */
-export const mapColors = {
-  land: '#EFEBE2',
-  road: '#FEFBF0',
-  roadCasing: '#E2DDD1',
-  water: '#BBD5EA',
-  vegetation: '#D9E6C8',
-  building: '#E6E1D6',
+export const gray = {
+  50: '#FAF9F6',
+  100: '#F6F4EF',
+  200: '#E8E4DB',
+  300: '#D6D1C6',
+  400: '#A39D91',
+  500: '#857F73',
+  600: '#6E6A62',
+  700: '#4F4B45',
+  800: '#2E2B27',
+  900: '#1C1A17',
 } as const;
 
-/** Dégradé radial du splash. */
-export const splashGradient = ['#F1544F', '#E53935', '#BF2723'] as const;
+/**
+ * Couleurs du fond de carte, en clair et en sombre.
+ *
+ * Un seul tracé de couches dans `map/style.ts`, deux jeux de couleurs ici. Le
+ * sombre sert au thème sombre et à la conduite de nuit : une carte crème sous
+ * une interface noire éblouit et casse l'adaptation de l'œil.
+ */
+export type MapColors = {
+  readonly land: string;
+  readonly road: string;
+  readonly roadMajor: string;
+  readonly roadCasing: string;
+  readonly roadCasingMajor: string;
+  readonly water: string;
+  readonly vegetation: string;
+  readonly building: string;
+  readonly buildingOutline: string;
+  readonly label: string;
+  readonly placeLabel: string;
+  readonly labelHalo: string;
+};
+
+export const mapPalette: Record<ColorScheme, MapColors> = {
+  light: {
+    land: '#EFEBE2',
+    road: '#FEFBF0',
+    roadMajor: '#FFFFFF',
+    roadCasing: '#E2DDD1',
+    roadCasingMajor: '#D8D2C4',
+    water: '#BBD5EA',
+    vegetation: '#D9E6C8',
+    building: '#E6E1D6',
+    buildingOutline: '#DCD6C9',
+    label: '#6E6A62',
+    placeLabel: '#857F73',
+    labelHalo: 'rgba(254, 251, 240, 0.9)',
+  },
+  dark: {
+    land: '#1A1816',
+    road: '#2A2723',
+    roadMajor: '#3E3933',
+    roadCasing: '#141311',
+    roadCasingMajor: '#0E0D0C',
+    water: '#1A2630',
+    vegetation: '#1E2419',
+    building: '#22201D',
+    buildingOutline: '#2A2724',
+    label: '#8C867A',
+    placeLabel: '#A39D91',
+    labelHalo: 'rgba(18, 17, 16, 0.9)',
+  },
+};
+
+/**
+ * Fond de carte clair, pour les illustrations qui imitent la carte.
+ * @deprecated Préférer `mapPalette[scheme]`, qui suit le thème.
+ */
+export const mapColors = mapPalette.light;
+
+/** Dégradé radial du splash, clair et sombre. */
+export const splashGradient = {
+  light: ['#F1544F', '#E53935', '#BF2723'],
+  dark: ['#2A1513', '#1A1412', '#121110'],
+} as const;
+
+/**
+ * Couleurs fixes, identiques dans les deux thèmes, pour les rares rendus qui
+ * s'exécutent hors du `ThemeProvider` ou dans un `StyleSheet` statique : écran
+ * d'attente des polices, disque du mode conduite.
+ */
+export const fixedColors = {
+  brand: '#E53935',
+  onBrand: '#FFFFFF',
+} as const;
 
 /** Échelle d'espacement, multiples de 4. */
 export const space = {
+  xxs: 2,
   xs: 4,
   sm: 8,
   md: 12,
@@ -219,6 +371,10 @@ export const space = {
   xl: 20,
   xxl: 24,
   xxxl: 32,
+  huge: 40,
+  giant: 48,
+  /** Marge latérale d'écran. */
+  screen: 16,
 } as const;
 
 /**
@@ -230,11 +386,39 @@ export const space = {
  */
 export const radius = {
   none: 0,
+  /** Champs, badges. */
+  xs: 2,
   field: 2,
   chip: 2,
+  /** Cartes de lieu, cartes flottantes. */
+  sm: 4,
+  /** Photos dans une carte, tuiles. */
+  md: 8,
   sheet: 20,
   sheetLarge: 22,
+  /** Pastilles, chips, boutons flottants de carte, barre de recherche. */
   pill: 999,
+} as const;
+
+/**
+ * Élévations e0 → e4. La couleur vient de `colors.shadow` (chaude en clair).
+ * En sombre l'ombre ne se voit plus : la hiérarchie passe par `surfaceRaised`.
+ */
+export const elevation = {
+  e0: { shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0, shadowRadius: 0, elevation: 0 },
+  e1: { shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.08, shadowRadius: 3, elevation: 1 },
+  e2: { shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 8, elevation: 3 },
+  e3: { shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.12, shadowRadius: 16, elevation: 6 },
+  e4: { shadowOffset: { width: 0, height: -4 }, shadowOpacity: 0.16, shadowRadius: 24, elevation: 12 },
+} as const;
+
+/** Tailles d'icônes. */
+export const iconSize = {
+  inline: 16,
+  list: 20,
+  standard: 24,
+  tab: 28,
+  empty: 32,
 } as const;
 
 /**
@@ -326,141 +510,26 @@ export const MAP_PITCH_3D = 52;
 /** Cible tactile minimale imposée par le cahier des charges. */
 export const MIN_TOUCH_TARGET = 44;
 
+/** Cibles tactiles : minimum, confort (boutons principaux et de carte), SOS. */
+export const touch = {
+  min: MIN_TOUCH_TARGET,
+  comfort: 48,
+  sos: 64,
+} as const;
+
 /**
- * Familles de caractères.
+ * Familles de caractères — IBM Plex Sans et IBM Plex Mono, rien d'autre.
  *
- * `sans` est passée d'Inter à IBM Plex Sans **sans toucher à une seule
- * dimension** : chaque variante garde sa taille, son interligne et son
- * interlettrage, seul le fichier de police change. C'est la façon la moins
- * risquée de faire apparaître la nouvelle police partout — aucune hauteur de
- * conteneur ne bouge, aucun texte ne change de gabarit. Reste l'écart de
- * chasse, IBM Plex Sans étant environ 4 % plus large qu'Inter.
- *
- * Deux graisses n'existent pas dans les trois fichiers embarqués, et sont
- * rabattues sur la plus proche :
- *
- * - **500 → 600.** Les deux variantes concernées, `caption` et `baseline`,
- *   sont des libellés de 11 px. À cette taille on arrondit vers le haut : le
- *   produit doit rester lisible en plein soleil, et un 400 y disparaît.
- * - **800 → 700.** `display` et `title` font 28 et 20 px. À cette taille on
- *   arrondit vers le bas — un titre n'a pas besoin d'être plus gras que le
- *   reste, il est déjà plus grand. Charger un huitième fichier de police pour
- *   deux variantes ne se justifiait pas.
- *
- * Conséquence assumée : `title` et `heading` partagent désormais la graisse
- * 700, leur hiérarchie tient à la taille. C'était déjà le cas entre `heading`
- * et `sectionLabel`.
+ * L'échelle elle-même vit dans `typography.ts`. Ces alias ne servent qu'aux
+ * rares rendus hors `<Text>` (wordmark).
  */
 export const fonts = {
-  sans: {
-    regular: 'IBMPlexSans_400Regular',
-    medium: 'IBMPlexSans_600SemiBold',
-    semibold: 'IBMPlexSans_600SemiBold',
-    bold: 'IBMPlexSans_700Bold',
-    extrabold: 'IBMPlexSans_700Bold',
-  },
-  /** Chasse étroite, réservée aux adresses longues et aux libellés contraints. */
-  condensed: {
-    semibold: 'IBMPlexSansCondensed_600SemiBold',
-  },
-  /**
-   * IBM Plex Mono pour TOUTE donnée mesurée : distances, ETA, vitesse, notes,
-   * points, plaques, précision GPS, horodatages, numéros de version.
-   * Jamais l'inverse — de l'Inter sur un chiffre casse l'identité.
-   */
-  mono: {
-    regular: 'IBMPlexMono_400Regular',
-    medium: 'IBMPlexMono_500Medium',
-    semibold: 'IBMPlexMono_600SemiBold',
-    bold: 'IBMPlexMono_700Bold',
-  },
+  sans: plexSans,
+  mono: plexMono,
 } as const;
 
-/** React Native exprime `letterSpacing` en points, pas en em. */
-export function em(fontSize: number, factor: number): number {
-  return Math.round(fontSize * factor * 100) / 100;
-}
-
-export type TextVariant = keyof typeof type;
-
-export const type = {
-  // — Bebas Neue — titres, sous-titres, libellés de section, textes de boutons.
-  // Aucune clé ne recouvre les échelles ci-dessous : les niveaux Bebas portent
-  // tous un nom distinct (`h1b`, `btn`, `tab`…), pour qu'un écran non repris
-  // continue de résoudre exactement ce qu'il demandait.
-  ...typeBebas,
-
-  ...plexType,
-
-  // — Inter — échelle historique, remplacée écran par écran par `plexType`.
-  // Elle reste tant que tous les appels n'ont pas basculé : la retirer avant
-  // ferait tomber en police système chaque `<Text variant="body">` non repris.
-  display: { fontFamily: fonts.sans.extrabold, fontSize: 28, lineHeight: 34 },
-  title: { fontFamily: fonts.sans.extrabold, fontSize: 20, lineHeight: 26 },
-  heading: { fontFamily: fonts.sans.bold, fontSize: 17, lineHeight: 22 },
-  body: { fontFamily: fonts.sans.regular, fontSize: 15, lineHeight: 21 },
-  bodyStrong: { fontFamily: fonts.sans.semibold, fontSize: 15, lineHeight: 21 },
-  small: { fontFamily: fonts.sans.regular, fontSize: 13, lineHeight: 18 },
-  /** Libellé de puce de filtre : assez ferme pour porter, assez court pour tenir. */
-  smallStrong: { fontFamily: fonts.sans.semibold, fontSize: 13, lineHeight: 18 },
-  caption: { fontFamily: fonts.sans.medium, fontSize: 11, lineHeight: 15 },
-
-  /** Intitulé de section : 10 px, majuscules, .16em. */
-  sectionLabel: {
-    fontFamily: fonts.sans.bold,
-    fontSize: 10,
-    lineHeight: 13,
-    letterSpacing: em(10, 0.16),
-    textTransform: 'uppercase' as const,
-  },
-
-  /** Onglet : 10 px, poids 700, .04em. */
-  tabLabel: {
-    fontFamily: fonts.sans.bold,
-    fontSize: 10,
-    lineHeight: 13,
-    letterSpacing: em(10, 0.04),
-    textTransform: 'uppercase' as const,
-  },
-
-  /** Baseline du splash : 11 px, majuscules, .22em. */
-  baseline: {
-    fontFamily: fonts.sans.medium,
-    fontSize: 11,
-    lineHeight: 15,
-    letterSpacing: em(11, 0.22),
-    textTransform: 'uppercase' as const,
-  },
-
-  // — IBM Plex Mono : toute donnée mesurée —
-  mono: { fontFamily: fonts.mono.regular, fontSize: 13, lineHeight: 18 },
-  monoSmall: { fontFamily: fonts.mono.regular, fontSize: 11, lineHeight: 15 },
-  monoStrong: { fontFamily: fonts.mono.semibold, fontSize: 13, lineHeight: 18 },
-
-  /** Vitesse du mode conduite : 104 px de mono. */
-  speed: { fontFamily: fonts.mono.bold, fontSize: 104, lineHeight: 112 },
-
-  /** Unité sous la vitesse : 11 px, .28em. */
-  speedUnit: {
-    fontFamily: fonts.mono.medium,
-    fontSize: 11,
-    lineHeight: 15,
-    letterSpacing: em(11, 0.28),
-    textTransform: 'uppercase' as const,
-  },
-
-  /** Pied de page : 9,5 px, .16em. */
-  footnote: {
-    fontFamily: fonts.mono.regular,
-    fontSize: 9.5,
-    lineHeight: 13,
-    letterSpacing: em(9.5, 0.16),
-    textTransform: 'uppercase' as const,
-  },
-} as const;
-
-export type { PlexVariant, BebasVariant } from './typography';
-export { BEBAS_FAMILY, BEBAS_FALLBACK_FAMILY, BEBAS_VARIANTS } from './typography';
+export { type, MONO_VARIANTS } from './typography';
+export type { TextVariant, ScaleVariant } from './typography';
 
 /** Filet rouge de 14 × 2 px qui précède chaque intitulé de section. */
 export const sectionRule = { width: 14, height: 2 } as const;
@@ -473,3 +542,32 @@ export const tabBarHeight = 82;
 // Le tiroir occupe désormais tout l'écran : il n'y a plus de ratio de largeur
 // à régler. `DRAWER_WIDTH_RATIO` a été retiré plutôt que laissé à 0,81 — un
 // jeton que plus personne ne lit finit par être repris de travers.
+
+/**
+ * Tuiles « De quoi avez-vous besoin ? » de l'accueil.
+ *
+ * Une teinte pastel par besoin, et un accent plus soutenu pour le rond fléché :
+ * la couleur aide à retrouver une tuile sans relire son nom. Les pastels
+ * restent chauds — sable, pêche, menthe, lin — pour ne pas casser le blanc
+ * chaud de l'app, et aucun n'est rouge : le rouge reste au SOS.
+ *
+ * Les accents sont choisis pour porter une flèche blanche à 3:1 au moins
+ * (élément graphique, WCAG 1.4.11).
+ */
+export type NeedKey = 'towing' | 'engine' | 'battery' | 'tyre';
+export type NeedColors = Record<NeedKey, { fill: string; accent: string }>;
+
+export const needPalette: Record<'light' | 'dark', NeedColors> = {
+  light: {
+    towing: { fill: '#FBEBD3', accent: '#B86A00' },
+    engine: { fill: '#E3EEE4', accent: '#2F7A4E' },
+    battery: { fill: '#E6E9F5', accent: '#3F55B5' },
+    tyre: { fill: '#EFE7F1', accent: '#7A4A8C' },
+  },
+  dark: {
+    towing: { fill: '#2B2216', accent: '#E0A32E' },
+    engine: { fill: '#1A261E', accent: '#5BBF8A' },
+    battery: { fill: '#1C2030', accent: '#8C9EF0' },
+    tyre: { fill: '#251C28', accent: '#C49AD6' },
+  },
+};

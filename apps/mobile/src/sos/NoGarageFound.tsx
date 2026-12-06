@@ -134,8 +134,8 @@ export function NoGarageFound({
         </View>
 
         <View style={{ flex: 1, gap: 4 }}>
-          <Text variant="heading">{t('results.empty')}</Text>
-          <Text variant="txt" tone="secondary">
+          <Text variant="h3">{t('results.empty')}</Text>
+          <Text variant="body" tone="secondary">
             {t('results.emptyLead')}
           </Text>
         </View>
@@ -159,14 +159,14 @@ export function NoGarageFound({
             entraient en concurrence pour la même largeur, et c'est le nom —
             la seule information utile — qui se faisait couper.
           */}
-          <Text variant="lblb" style={{ color: theme.colors.sectionLabel }}>
+          <Text variant="overline" style={{ color: theme.colors.sectionLabel }}>
             {t('results.nearestOutside')}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-            <Text variant="h2b" numberOfLines={1} style={{ flex: 1 }}>
+            <Text variant="h3" numberOfLines={1} style={{ flex: 1 }}>
               {fallbackName}
             </Text>
-            <Text variant="num" tone="primary">
+            <Text variant="data" tone="primary">
               {formatDistance(fallbackDistanceM)}
             </Text>
           </View>

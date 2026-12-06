@@ -56,12 +56,12 @@ export function Callout({
         plein soleil — c'est la même raison qui a fait naître `userPositionDeep`.
       */}
       <View style={{ paddingTop: 1 }}>
-        <Glyph color={tone === 'danger' ? theme.colors.primary : theme.colors.ink} size={18} />
+        <Glyph color={tone === 'danger' ? theme.colors.primaryText : theme.colors.ink} size={18} />
       </View>
 
       <View style={{ flex: 1, gap: 2 }}>
-        {title ? <Text variant="h2b">{title}</Text> : null}
-        <Text variant="txt" tone={tone === 'danger' ? 'primary' : 'secondary'}>
+        {title ? <Text variant="h3">{title}</Text> : null}
+        <Text variant="body" tone={tone === 'danger' ? 'primary' : 'secondary'}>
           {children}
         </Text>
       </View>

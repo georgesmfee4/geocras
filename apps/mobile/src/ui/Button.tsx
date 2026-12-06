@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -7,11 +8,22 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
-import { MIN_TOUCH_TARGET } from '../theme/tokens';
+import { touch } from '../theme/tokens';
 import { ChamferView, type ChamferVariant } from './ChamferView';
-import { Text } from './Text';
+import type { IconProps } from './icons';
+import { Text, type TextTone } from './Text';
 
-export type ButtonVariant = 'primary' | 'outline' | 'success' | 'danger';
+/**
+ * - `primary` : l'action de l'écran, rouge plein, angle coupé.
+ * - `secondary` : action forte non urgente, aplat encre.
+ * - `outline` : action secondaire, contour encre.
+ * - `ghost` : lien d'action, sans fond ni contour.
+ * - `pill` : bouton d'action posé sur la carte ou dans une carte flottante.
+ * - `success` : confirmation positive, vert plein, angle coupé.
+ * - `danger` : action destructive, contour rouge (jamais un aplat : l'aplat
+ *   rouge est réservé à l'appel à l'aide).
+ */
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'pill' | 'success' | 'danger';
 export type ButtonSize = 'regular' | 'large';
 
 export type ButtonProps = Omit<PressableProps, 'style' | 'children'> & {
@@ -22,27 +34,29 @@ export type ButtonProps = Omit<PressableProps, 'style' | 'children'> & {
   size?: ButtonSize;
   loading?: boolean;
   fullWidth?: boolean;
+  /** Pictogramme placé avant le libellé ; reçoit la couleur du libellé. */
+  icon?: (props: IconProps) => ReactNode;
   /**
-   * Force la variante de coupe.
-   *
-   * Par défaut elle se déduit de la largeur, ce qui suffit tant qu'un bouton
-   * est soit pleine largeur soit court. Entre les deux — un bouton de deux
-   * cents points posé au milieu d'une page — `standard` emporte un quart de sa
-   * longueur, et il faut pouvoir demander `subtle` sans passer par une
-   * exception dans le composant.
+   * Force la variante de coupe des boutons chamfrés (`primary`, `success`).
+   * Par défaut elle se déduit de la largeur.
    */
   chamfer?: ChamferVariant;
   style?: StyleProp<ViewStyle>;
 };
 
+const HEIGHT = { regular: 52, large: 64 } as const;
+const COMPACT_HEIGHT = touch.min;
+
 /**
  * Bouton d'action.
  *
- * Toujours chamfré : le cahier des charges impose l'angle coupé sur les boutons
- * d'action. La variante `wide` du chamfer s'active automatiquement en pleine
- * largeur, où une coupe standard serait disproportionnée.
+ * L'angle coupé est réservé aux aplats d'action (`primary`, `success`) : c'est
+ * la règle du cahier des charges, et elle fait de la coupe un repère — l'œil
+ * apprend que le bloc coupé est celui qui agit. La variante `wide` s'active
+ * automatiquement en pleine largeur.
  *
- * La hauteur minimale respecte la cible tactile de 44 px — le produit s'utilise
+ * Hauteurs : 52 (standard), 64 (`large`), 44 pour `ghost` et `pill`. La hauteur
+ * minimale respecte la cible tactile de 44 px — le produit s'utilise
  * debout au bord d'une route, pas assis à un bureau.
  */
 export function Button({
@@ -52,6 +66,7 @@ export function Button({
   size = 'regular',
   loading = false,
   fullWidth = false,
+  icon,
   chamfer,
   disabled,
   style,
@@ -59,27 +74,80 @@ export function Button({
 }: ButtonProps) {
   const theme = useTheme();
   const isDisabled = disabled === true || loading;
+  const compact = variant === 'ghost' || variant === 'pill';
+  const height = compact ? COMPACT_HEIGHT : HEIGHT[size];
 
-  const height = size === 'large' ? 64 : MIN_TOUCH_TARGET + 4;
+  const chamfered = variant === 'primary' || variant === 'success';
 
-  const fills: Record<ButtonVariant, string> = {
+  const fill: Record<ButtonVariant, string> = {
     primary: theme.colors.primary,
+    secondary: theme.colors.ink,
     outline: 'transparent',
-    success: theme.colors.success,
+    ghost: 'transparent',
+    pill: theme.colors.surface,
+    success: theme.colors.successFill,
     danger: 'transparent',
   };
 
-  /**
-   * `danger` : contour et libellé rouges sur fond transparent.
-   *
-   * Le rouge plein appartient déjà à `primary`, qui est la couleur du SOS.
-   * Peindre une déconnexion du même aplat la mettrait au même niveau qu'un
-   * appel à l'aide au bord d'une route — c'est l'inverse de la hiérarchie
-   * qu'on veut. Le contour dit « attention », l'aplat dirait « urgence ».
-   */
-  const outlined = variant === 'outline' || variant === 'danger';
-  const stroke = variant === 'danger' ? theme.colors.primary : theme.colors.ink;
-  const labelTone = variant === 'danger' ? 'primary' : outlined ? 'ink' : 'inverse';
+  const tone: Record<ButtonVariant, TextTone> = {
+    primary: 'onPrimary',
+    secondary: 'onInk',
+    outline: 'ink',
+    ghost: 'primary',
+    pill: 'ink',
+    success: 'onPrimary',
+    danger: 'primary',
+  };
+
+  const border =
+    variant === 'outline'
+      ? theme.colors.ink
+      : variant === 'danger'
+        ? theme.colors.primaryText
+        : null;
+
+  const labelColor: Record<ButtonVariant, string> = {
+    primary: theme.colors.onPrimary,
+    secondary: theme.colors.background,
+    outline: theme.colors.ink,
+    ghost: theme.colors.primaryText,
+    pill: theme.colors.ink,
+    success: theme.colors.onPrimary,
+    danger: theme.colors.primaryText,
+  };
+
+  const content = loading ? (
+    <ActivityIndicator color={labelColor[variant]} />
+  ) : (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
+      {icon?.({ color: labelColor[variant], size: compact ? 18 : 20 })}
+      <View style={{ flexShrink: 1 }}>
+        {/* `numberOfLines={1}` : le titre et le sous-titre du bouton SOS
+            tiennent chacun sur une ligne. */}
+        <Text
+          variant={compact ? 'labelSm' : 'label'}
+          tone={tone[variant]}
+          numberOfLines={1}
+          ellipsizeMode="tail"
+        >
+          {label}
+        </Text>
+        {sublabel ? (
+          <Text variant="bodySm" tone={tone[variant]} numberOfLines={1} style={{ opacity: 0.85 }}>
+            {sublabel}
+          </Text>
+        ) : null}
+      </View>
+    </View>
+  );
+
+  const contentStyle: ViewStyle = {
+    minHeight: height,
+    justifyContent: 'center',
+    alignItems: sublabel ? 'flex-start' : 'center',
+    paddingHorizontal: variant === 'ghost' ? theme.space.sm : compact ? theme.space.lg : theme.space.xl,
+    paddingVertical: compact ? theme.space.sm : theme.space.md,
+  };
 
   return (
     <Pressable
@@ -94,37 +162,31 @@ export function Button({
       ]}
       {...rest}
     >
-      <ChamferView
-        variant={chamfer ?? (fullWidth ? 'wide' : 'standard')}
-        fill={fills[variant]}
-        borderColor={stroke}
-        borderWidth={outlined ? 1.5 : 0}
-        style={{ minHeight: height }}
-        contentStyle={{
-          minHeight: height,
-          justifyContent: 'center',
-          alignItems: sublabel ? 'flex-start' : 'center',
-          paddingHorizontal: theme.space.xl,
-          paddingVertical: theme.space.md,
-        }}
-      >
-        {loading ? (
-          <ActivityIndicator color={outlined ? stroke : theme.colors.surface} />
-        ) : (
-          <View>
-            {/* `numberOfLines={1}` : le cahier des charges impose que le titre
-                et le sous-titre du bouton SOS tiennent chacun sur une ligne. */}
-            <Text variant="btn" tone={labelTone} numberOfLines={1} ellipsizeMode="tail">
-              {label}
-            </Text>
-            {sublabel ? (
-              <Text variant="txt" tone={labelTone} numberOfLines={1} style={{ opacity: 0.85 }}>
-                {sublabel}
-              </Text>
-            ) : null}
-          </View>
-        )}
-      </ChamferView>
+      {chamfered ? (
+        <ChamferView
+          variant={chamfer ?? (fullWidth ? 'wide' : 'standard')}
+          fill={fill[variant]}
+          style={{ minHeight: height }}
+          contentStyle={contentStyle}
+        >
+          {content}
+        </ChamferView>
+      ) : (
+        <View
+          style={[
+            contentStyle,
+            {
+              backgroundColor: fill[variant],
+              borderWidth: border ? 1.5 : 0,
+              borderColor: border ?? 'transparent',
+              borderRadius: variant === 'pill' ? theme.radius.pill : theme.radius.none,
+            },
+            variant === 'pill' ? { shadowColor: theme.colors.shadow, ...theme.elevation.e2 } : null,
+          ]}
+        >
+          {content}
+        </View>
+      )}
     </Pressable>
   );
 }

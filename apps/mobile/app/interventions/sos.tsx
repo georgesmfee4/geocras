@@ -62,12 +62,12 @@ export default function SosListScreen() {
           connection === 'live' ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.xs }}>
               <BlinkingDot size={7} color={theme.colors.success} />
-              <Text variant="numSm" tone="muted">
+              <Text variant="dataSm" tone="muted">
                 {t('jobs.listening')}
               </Text>
             </View>
           ) : (
-            <Text variant="numSm" tone="muted">
+            <Text variant="dataSm" tone="muted">
               {t('tracking.degraded')}
             </Text>
           )
@@ -90,7 +90,7 @@ export default function SosListScreen() {
       >
         {jobs.isLoading ? (
           <View style={{ paddingVertical: theme.space.xxxl, alignItems: 'center' }}>
-            <ActivityIndicator color={theme.colors.primary} />
+            <ActivityIndicator color={theme.colors.primaryText} />
           </View>
         ) : null}
 
@@ -164,10 +164,10 @@ function EmptyQueue() {
       }}
     >
       <BlinkingDot size={10} color={theme.colors.success} />
-      <Text variant="h1b" style={{ textAlign: 'center' }}>
+      <Text variant="h1" style={{ textAlign: 'center' }}>
         {t('jobs.emptyTitle')}
       </Text>
-      <Text variant="txt" tone="secondary" style={{ textAlign: 'center' }}>
+      <Text variant="body" tone="secondary" style={{ textAlign: 'center' }}>
         {t('jobs.emptyLead')}
       </Text>
     </View>
