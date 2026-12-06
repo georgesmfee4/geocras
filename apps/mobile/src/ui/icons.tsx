@@ -769,3 +769,61 @@ export function CloseIcon({ color, size = 22 }: IconProps) {
     </Svg>
   );
 }
+
+/**
+ * Onglet Accueil : un pignon de maison, simple contour. Plein quand l'onglet
+ * est actif, comme les autres pictogrammes de la barre.
+ */
+export function HomeTabIcon({ color, size = 22, active = false }: TabIconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d="M3.5 10.6 12 3.6l8.5 7V20.4h-5.6v-5.8H9.1v5.8H3.5z"
+        fill={active ? color : 'none'}
+        stroke={color}
+        strokeWidth={active ? 1 : 2}
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+/** Batterie : boîtier, deux bornes, signes plus et moins. */
+export function BatteryIcon({ color, size = 22 }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Rect x={3} y={7} width={18} height={12} fill="none" stroke={color} strokeWidth={2} />
+      <Line x1={7} y1={4.5} x2={7} y2={7} stroke={color} strokeWidth={2.4} />
+      <Line x1={17} y1={4.5} x2={17} y2={7} stroke={color} strokeWidth={2.4} />
+      <Line x1={6} y1={13} x2={10} y2={13} stroke={color} strokeWidth={2} />
+      <Line x1={8} y1={11} x2={8} y2={15} stroke={color} strokeWidth={2} />
+      <Line x1={14} y1={13} x2={18} y2={13} stroke={color} strokeWidth={2} />
+    </Svg>
+  );
+}
+
+/** Pneu : deux cercles concentriques et le moyeu. */
+export function TyreIcon({ color, size = 22 }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Circle cx={12} cy={12} r={9} fill="none" stroke={color} strokeWidth={2} />
+      <Circle cx={12} cy={12} r={4.4} fill="none" stroke={color} strokeWidth={2} />
+      <Circle cx={12} cy={12} r={1.4} fill={color} />
+    </Svg>
+  );
+}
+
+/** Mécanique : clé plate en diagonale. */
+export function WrenchIcon({ color, size = 22 }: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path
+        d="M14.7 3.4a5 5 0 0 0-5.9 6.5L3.4 15.3a2.1 2.1 0 0 0 3 3l5.4-5.4a5 5 0 0 0 6.5-5.9l-3 3-2.6-.5-.5-2.6z"
+        fill="none"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
